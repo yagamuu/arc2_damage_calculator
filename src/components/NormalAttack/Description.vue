@@ -1,28 +1,26 @@
 <template>
   <v-container>
-    <v-simple-table>
-      <template v-slot:default>
-        <thead>
-          <tr>
-            <th class="text-center">最終ダメージ</th>
-            <th class="text-center" v-for="(item, i) in 8" :key="i">
-              パターン{{ i + 1 }}<br />
-              ({{ skillPatternProbability(i).toFixed(2) }}%)
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, i) in 6" :key="i">
-            <td class="text-center">{{ i }}</td>
-            <td class="text-center" v-for="(item2, j) in 8" :key="j">
-              <template v-if="isVisibleDamage(j)">{{
-                sharedState.damageResult[j][i]
-              }}</template>
-            </td>
-          </tr>
-        </tbody>
-      </template>
-    </v-simple-table>
+    <v-table>
+      <thead>
+        <tr>
+          <th class="text-center">最終ダメージ</th>
+          <th class="text-center" v-for="(item, i) in 8" :key="i">
+            パターン{{ i + 1 }}<br />
+            ({{ skillPatternProbability(i).toFixed(2) }}%)
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(item, i) in 6" :key="i">
+          <td class="text-center">{{ i }}</td>
+          <td class="text-center" v-for="(item2, j) in 8" :key="j">
+            <template v-if="isVisibleDamage(j)">{{
+              sharedState.damageResult[j][i]
+            }}</template>
+          </td>
+        </tr>
+      </tbody>
+    </v-table>
     <v-row>
       <v-col cols="12" lg="6">
         <description-unit-data target="attack" />

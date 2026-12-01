@@ -1,18 +1,18 @@
 <template>
   <v-container>
-    <v-expansion-panels multiple focusable hover :value="open">
-      <v-expansion-panel v-for="(panel, i) in panels" :key="i">
-        <v-expansion-panel-header>{{ panel.header }}</v-expansion-panel-header>
-        <v-expansion-panel-content>
+    <v-expansion-panels v-model="open" multiple>
+      <v-expansion-panel v-for="(panel, i) in panels" :key="i" :value="i">
+        <v-expansion-panel-title>{{ panel.header }}</v-expansion-panel-title>
+        <v-expansion-panel-text>
           <component :is="panel.component" />
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
   </v-container>
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, markRaw } from "vue";
 import InputData from "./NormalAttack/InputData.vue";
 import Description from "./NormalAttack/Description.vue";
 
@@ -22,8 +22,9 @@ export default defineComponent({
     return {
       open: [0],
       panels: [
-        { header: "データ入力", component: InputData },
-        { header: "データ詳細", component: Description }
+        // data() の値は reactive になるため、コンポーネント自体は markRaw で除外する
+        { header: "データ入力", component: markRaw(InputData) },
+        { header: "データ詳細", component: markRaw(Description) }
       ]
     };
   }

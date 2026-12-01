@@ -1,12 +1,12 @@
 <template>
   <v-container>
     <v-card-actions>
-      <v-btn color="info" disabled
-        ><v-icon left>mdi-magnify</v-icon
+      <v-btn color="info" variant="elevated" disabled
+        ><v-icon start>mdi-magnify</v-icon
         >マップデータからユニットを選択(未実装)</v-btn
       >
-      <v-btn color="info" @click="initUnitData"
-        ><v-icon left>mdi-autorenew</v-icon>入力項目のリセット</v-btn
+      <v-btn color="info" variant="elevated" @click="initUnitData"
+        ><v-icon start>mdi-autorenew</v-icon>入力項目のリセット</v-btn
       >
     </v-card-actions>
     <v-row>
@@ -17,8 +17,8 @@
         <input-data-form target="defense" />
       </v-col>
       <v-col cols="12" lg="2">
-        <v-card outlined tile class="mb-4">
-          <v-toolbar dense color="teal">
+        <v-card border tile class="mb-4">
+          <v-toolbar density="compact" color="teal">
             <v-toolbar-title
               ><v-icon class="mr-2">mdi-calculator</v-icon
               >計算結果</v-toolbar-title
@@ -40,17 +40,17 @@
                 type="number"
                 min="0"
                 max="32767"
-                style="max-width:350px;"
+                style="max-width: 350px"
                 label="入力値以上のダメージが発生する確率"
                 v-model="damage"
                 :messages="damageProbabilityMessage"
-                dense
+                density="compact"
               ></v-text-field
             ></v-card-text>
           </v-sheet>
         </v-card>
-        <v-card outlined tile>
-          <v-toolbar dense>
+        <v-card border tile>
+          <v-toolbar density="compact">
             <v-toolbar-title
               ><v-icon class="mr-2">mdi-content-save</v-icon
               >データ保存</v-toolbar-title
@@ -61,19 +61,26 @@
               <v-text-field
                 label="データ名"
                 v-model="dataName"
-                dense
+                density="compact"
               ></v-text-field>
               <v-autocomplete
                 label="保存したデータ"
-                item-text="dataName"
+                item-title="dataName"
                 :items="normalAttack.storeData"
                 v-model="selectedData"
-                dense
+                density="compact"
               ></v-autocomplete>
-              <v-card-actions>
-                <v-btn color="red" @click="saveData">保存</v-btn>
-                <v-btn color="info" @click="loadData">読込</v-btn>
-                <v-btn color="grey" @click="deleteData">削除</v-btn>
+              <!-- Vuetify 3 以降のカードは、はみ出した部分を表示しないため、ボタンを折り返す -->
+              <v-card-actions class="flex-wrap">
+                <v-btn color="red" variant="elevated" @click="saveData"
+                  >保存</v-btn
+                >
+                <v-btn color="info" variant="elevated" @click="loadData"
+                  >読込</v-btn
+                >
+                <v-btn color="grey" variant="elevated" @click="deleteData"
+                  >削除</v-btn
+                >
               </v-card-actions>
             </v-card-text>
           </v-sheet>
@@ -82,9 +89,11 @@
     </v-row>
     <v-snackbar v-model="snackbar">
       {{ snackbarText }}
-      <v-btn color="pink" text @click="snackbar = false">
-        Close
-      </v-btn>
+      <template v-slot:actions>
+        <v-btn color="pink" variant="text" @click="snackbar = false">
+          Close
+        </v-btn>
+      </template>
     </v-snackbar>
   </v-container>
 </template>
