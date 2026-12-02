@@ -1,14 +1,13 @@
 <template>
-  <v-card outlined tile>
-    <v-toolbar dense :color="toolBarColor">
+  <v-card border tile>
+    <v-toolbar density="compact" :color="toolBarColor">
       <v-toolbar-title
         ><v-icon class="mr-2">{{ titleIcon }}</v-icon
         >{{ title }}</v-toolbar-title
       >
-      <v-spacer></v-spacer>
-      <v-tooltip top>
-        <template v-slot:activator="{ on }">
-          <v-btn icon v-on="on" @click="swapUnitData">
+      <v-tooltip location="top">
+        <template v-slot:activator="{ props: activatorProps }">
+          <v-btn icon v-bind="activatorProps" @click="swapUnitData">
             <v-icon>mdi-swap-vertical</v-icon>
           </v-btn>
         </template>
@@ -17,20 +16,20 @@
     </v-toolbar>
     <v-sheet tile>
       <v-card-text>
-        <v-subheader class="pl-0">基礎パラメーター</v-subheader>
-        <v-row dense>
+        <v-list-subheader class="pl-0">基礎パラメーター</v-list-subheader>
+        <v-row density="compact">
           <v-col cols="12" sm="4" lg="4">
             <v-autocomplete
               :items="unitNameList"
               v-model="unitName"
               label="ユニット"
-              dense
+              density="compact"
             ></v-autocomplete>
           </v-col>
           <v-col cols="6" sm="4" lg="4">
             <input-data-form-text-field
               label="Lv"
-              :value.sync="lv"
+              v-model:value="lv"
               :min="1"
               :max="1000"
               tooltip="現在のLvを入力してください"
@@ -43,20 +42,20 @@
               label="登場Lv"
               :min="1"
               :max="1000"
-              :value.sync="appearanceLv"
-              :checkbox.sync="appearanceLvCheckbox"
+              v-model:value="appearanceLv"
+              v-model:checkbox="appearanceLvCheckbox"
               tooltip="ユニットの加入時点のLvを入力してください"
             />
           </v-col>
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-col cols="6" sm="3" lg="3" v-if="target === 'attack'">
             <input-data-form-text-field
               hasCheckbox
               checkboxTooltip="任意の基本攻撃力内部値を設定したい場合チェックしてください"
               label="基本攻撃力内部値"
-              :value.sync="baseAttack"
-              :checkbox.sync="baseAttackCheckbox"
+              v-model:value="baseAttack"
+              v-model:checkbox="baseAttackCheckbox"
               :min="1"
               :max="2499"
               :messages="baseAttackMessage"
@@ -68,8 +67,8 @@
               hasCheckbox
               checkboxTooltip="任意の基本防御力内部値を設定したい場合チェックしてください"
               label="基本防御力内部値"
-              :value.sync="baseDefense"
-              :checkbox.sync="baseDefenseCheckbox"
+              v-model:value="baseDefense"
+              v-model:checkbox="baseDefenseCheckbox"
               :min="1"
               :max="2499"
               :messages="baseDefenseMessage"
@@ -78,42 +77,42 @@
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="target === 'attack'">
             <v-select
-              item-text="name"
+              item-title="name"
               item-value="effect"
               :items="formItems.attackBuff"
               v-model="attackBuff"
               label="攻撃力上昇or低下"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="target === 'defense'">
             <v-select
-              item-text="name"
+              item-title="name"
               item-value="effect"
               :items="formItems.defenseBuff"
               v-model="defenseBuff"
               label="防御力上昇or低下"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="3" lg="3">
             <v-select
-              item-text="name"
+              item-title="name"
               item-value="effect"
               :items="formItems.debuff"
               v-model="debuff"
               label="ヘモジーor石化"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-col cols="12" sm="3" lg="3">
             <v-switch
               label="ウィークエネミー"
               v-model="isWeekEnemy"
               inset
-              dense
+              density="compact"
               hide-details
               class="mt-0"
             ></v-switch>
@@ -123,7 +122,7 @@
               label="毒"
               v-model="isPoison"
               inset
-              dense
+              density="compact"
               hide-details
               class="mt-0"
             ></v-switch>
@@ -133,16 +132,16 @@
               label="反撃"
               v-model="isCounter"
               inset
-              dense
+              density="compact"
               hide-details
               class="mt-0"
             ></v-switch>
           </v-col>
         </v-row>
-        <v-subheader class="pl-0">装備補正</v-subheader>
+        <v-list-subheader class="pl-0">装備補正</v-list-subheader>
         <v-row
-          dense
-          style="min-height:52px;"
+          density="compact"
+          style="min-height: 52px"
           v-if="target === 'attack' || isEquipableArmor"
         >
           <v-col cols="12" sm="3" lg="3" v-if="target === 'attack'">
@@ -151,7 +150,7 @@
               label="武器非装備or刀破斬"
               v-model="isNoWeapon"
               inset
-              dense
+              density="compact"
               hide-details
             ></v-switch>
           </v-col>
@@ -166,7 +165,7 @@
               label="防具非装備"
               v-model="isNoArmor"
               inset
-              dense
+              density="compact"
               hide-details
             ></v-switch>
           </v-col>
@@ -176,15 +175,15 @@
             lg="3"
             v-if="target === 'attack' && !isNoWeapon"
           >
-            <v-tooltip top>
-              <template v-slot:activator="{ on }">
+            <v-tooltip location="top">
+              <template v-slot:activator="{ props: activatorProps }">
                 <v-switch
                   class="mt-0"
                   label="クリティカル"
                   v-model="isCritical"
-                  v-on="on"
+                  v-bind="activatorProps"
                   inset
-                  dense
+                  density="compact"
                   hide-details
                 ></v-switch>
               </template>
@@ -199,15 +198,15 @@
             lg="3"
             v-if="target === 'attack' && !isNoWeapon"
           >
-            <v-tooltip top>
-              <template v-slot:activator="{ on }">
+            <v-tooltip location="top">
+              <template v-slot:activator="{ props: activatorProps }">
                 <v-switch
                   class="mt-0"
                   label="飛行敵ダメ増"
                   v-model="isBonusToFlyable"
-                  v-on="on"
+                  v-bind="activatorProps"
                   inset
-                  dense
+                  density="compact"
                   hide-details
                 ></v-switch>
               </template>
@@ -217,11 +216,11 @@
             </v-tooltip>
           </v-col>
         </v-row>
-        <v-row dense v-if="target === 'attack'">
+        <v-row density="compact" v-if="target === 'attack'">
           <v-col cols="12" sm="3" lg="3" v-if="!isNoWeapon">
             <input-data-form-text-field
               label="武器ATT"
-              :value.sync="weaponAttack"
+              v-model:value="weaponAttack"
               :min="0"
               :max="499.8"
               tooltip="装備武器のATTを入力してください"
@@ -229,34 +228,34 @@
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="!isNoWeapon">
             <v-select
-              item-text="name"
+              item-title="name"
               item-value="element"
               v-model="weaponElement"
               :items="formItems.weaponElement"
               label="武器属性"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="3" lg="3">
             <input-data-form-text-field
               label="他装備ATT"
-              :value.sync="equipmentAttack"
+              v-model:value="equipmentAttack"
               :min="0"
               :max="499.8"
               tooltip="装備特殊効果「装備すると攻撃力上昇」を持つアイテムを装備している場合、<br />その上昇値を入力してください"
             />
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="!isNoWeapon">
-            <v-tooltip top>
-              <template v-slot:activator="{ on }">
+            <v-tooltip location="top">
+              <template v-slot:activator="{ props: activatorProps }">
                 <v-select
-                  item-text="name"
+                  item-title="name"
                   item-value="id"
                   :items="formItems.slayerAndGuard"
                   v-model="equipmentSlayer"
                   label="スレイヤー装備"
-                  v-on="on"
-                  dense
+                  v-bind="activatorProps"
+                  density="compact"
                 ></v-select>
               </template>
               <span
@@ -265,11 +264,11 @@
             </v-tooltip>
           </v-col>
         </v-row>
-        <v-row dense v-if="target === 'defense'">
+        <v-row density="compact" v-if="target === 'defense'">
           <v-col cols="12" sm="3" lg="3" v-if="!isNoArmor && isEquipableArmor">
             <input-data-form-text-field
               label="防具1DEF"
-              :value.sync="armorDefense1"
+              v-model:value="armorDefense1"
               :min="0"
               :max="499.8"
               tooltip="装備防具のDEFを入力してください(中央)"
@@ -278,7 +277,7 @@
           <v-col cols="12" sm="3" lg="3" v-if="!isNoArmor && isEquipableArmor">
             <input-data-form-text-field
               label="防具2DEF"
-              :value.sync="armorDefense2"
+              v-model:value="armorDefense2"
               :min="0"
               :max="499.8"
               tooltip="装備防具のDEFを入力してください(下段)"
@@ -287,23 +286,23 @@
           <v-col cols="12" sm="3" lg="3">
             <input-data-form-text-field
               label="他装備DEF"
-              :value.sync="equipmentDefense"
+              v-model:value="equipmentDefense"
               :min="0"
               :max="499.8"
               tooltip="装備特殊効果「装備すると防御力上昇」を持つアイテムを装備している場合、<br />その上昇値を入力してください"
             />
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="!isNoArmor && isEquipableArmor">
-            <v-tooltip top>
-              <template v-slot:activator="{ on }">
+            <v-tooltip location="top">
+              <template v-slot:activator="{ props: activatorProps }">
                 <v-select
-                  item-text="name"
+                  item-title="name"
                   item-value="id"
                   :items="formItems.slayerAndGuard"
                   v-model="equipmentGuard"
                   label="ガード装備"
-                  v-on="on"
-                  dense
+                  v-bind="activatorProps"
+                  density="compact"
                 ></v-select>
               </template>
               <span
@@ -312,14 +311,14 @@
             </v-tooltip>
           </v-col>
         </v-row>
-        <v-subheader class="pl-0">その他</v-subheader>
-        <v-row dense v-if="target === 'attack'">
+        <v-list-subheader class="pl-0">その他</v-list-subheader>
+        <v-row density="compact" v-if="target === 'attack'">
           <v-col cols="12" sm="3" lg="3" v-if="!isNoWeapon">
             <v-select
               :items="formItems.skillLevel"
               v-model="weaponSkillLv"
               label="熟練Lv"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="isCounter">
@@ -327,7 +326,7 @@
               :items="formItems.counterLevel"
               v-model="counterLv"
               label="反撃Lv"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="!isCounter">
@@ -335,29 +334,34 @@
               :items="formItems.charge"
               v-model="charge"
               label="チャージ"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="3" lg="3">
             <v-select
-              item-text="name"
+              item-title="name"
               item-value="effect"
               :items="formItems.direction"
               v-model="direction"
               label="攻撃方向"
-              dense
+              density="compact"
             ></v-select>
           </v-col>
         </v-row>
-        <v-row dense v-if="target === 'defense'">
+        <v-row density="compact" v-if="target === 'defense'">
           <v-col cols="12" sm="4" lg="4">
-            <v-switch label="瀕死" inset dense v-model="isDying"></v-switch>
+            <v-switch
+              label="瀕死"
+              inset
+              density="compact"
+              v-model="isDying"
+            ></v-switch>
           </v-col>
           <v-col cols="12" sm="4" lg="4" v-if="isAbleManipWeekElement">
             <v-switch
               :label="attackElement + '属性弱点'"
               inset
-              dense
+              density="compact"
               v-model="isWeekElement"
             ></v-switch>
           </v-col>
@@ -365,7 +369,7 @@
             <v-switch
               :label="attackElement + '属性耐性'"
               inset
-              dense
+              density="compact"
               v-model="isResistElement"
             ></v-switch>
           </v-col>

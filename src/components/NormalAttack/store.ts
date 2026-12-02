@@ -1,3 +1,4 @@
+import { reactive } from "vue";
 import { StateCheckboxInterface } from "@/types";
 import {
   NormalAttackStateUnitData,
@@ -40,7 +41,9 @@ const initUnitData = (): NormalAttackStateUnitData => {
   };
 };
 
-const state: NormalAttackStateInterface = {
+// Vue 2 では data() に渡したオブジェクトがその場でリアクティブになったが、Vue 3 ではならない。
+// Store が state を直接書き換えても画面が更新されるよう、state 自体をリアクティブにする
+const state: NormalAttackStateInterface = reactive({
   unitData: {
     attack: initUnitData(),
     defense: initUnitData()
@@ -58,7 +61,7 @@ const state: NormalAttackStateInterface = {
     }
   },
   damageResult: initDamageResult()
-};
+});
 
 export default {
   state,
