@@ -1,7 +1,10 @@
 <template>
-  <v-container>
+  <v-container class="pt-1">
+    <!-- Vuetify 4 はパネル本文とコンテナの上の余白が広く、列の上の余白がないため、ボタンが下に寄る。
+         Vuetify 2 と同じく、ボタンの上下の余白が 20px ずつになるよう、コンテナの上の余白を減らし、
+         ボタン行の下に余白を足す -->
     <!-- 狭い画面でボタンがはみ出して切れないよう折り返す -->
-    <v-card-actions class="flex-wrap">
+    <v-card-actions class="flex-wrap mb-3">
       <v-btn color="info" variant="elevated" disabled
         ><v-icon start>mdi-magnify</v-icon
         >マップデータからユニットを選択(未実装)</v-btn
