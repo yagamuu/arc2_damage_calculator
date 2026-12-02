@@ -71,8 +71,9 @@
                 v-model="selectedData"
                 density="compact"
               ></v-autocomplete>
-              <!-- Vuetify 3 以降のカードは、はみ出した部分を表示しないため、ボタンを折り返す -->
-              <v-card-actions class="flex-wrap">
+              <!-- ボタン 3 つは左右の余白があると枠に収まらない。Vuetify 2 では枠からはみ出して表示されたが、
+                   Vuetify 3 以降のカードは、はみ出した部分を表示しないため、余白をなくし、狭い画面では折り返す -->
+              <v-card-actions class="flex-wrap px-0">
                 <v-btn color="red" variant="elevated" @click="saveData"
                   >保存</v-btn
                 >
