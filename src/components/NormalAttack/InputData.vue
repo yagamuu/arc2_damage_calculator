@@ -1,6 +1,7 @@
 <template>
   <v-container>
-    <v-card-actions>
+    <!-- 狭い画面でボタンがはみ出して切れないよう折り返す -->
+    <v-card-actions class="flex-wrap">
       <v-btn color="info" variant="elevated" disabled
         ><v-icon start>mdi-magnify</v-icon
         >マップデータからユニットを選択(未実装)</v-btn
