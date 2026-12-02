@@ -5,171 +5,195 @@
       >{{ title }}</v-card-title
     >
     <v-divider></v-divider>
-    <v-list dense>
+    <v-list density="compact">
       <v-list-item>
-        <v-list-item-content>ユニット名</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.name
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">ユニット名</div>
+          <div class="w-50">{{ unitData.name }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>クラス名</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.className
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">クラス名</div>
+          <div class="w-50">{{ unitData.className }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>属性</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.element
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">属性</div>
+          <div class="w-50">{{ unitData.element }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>武器種1</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          weaponType(unitData.weaponType1, unitData.weaponSkillLv1)
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">武器種1</div>
+          <div class="w-50">
+            {{ weaponType(unitData.weaponType1, unitData.weaponSkillLv1) }}
+          </div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>武器種2</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          weaponType(unitData.weaponType2, unitData.weaponSkillLv2)
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">武器種2</div>
+          <div class="w-50">
+            {{ weaponType(unitData.weaponType2, unitData.weaponSkillLv2) }}
+          </div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>武器種3</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          weaponType(unitData.weaponType3, unitData.weaponSkillLv3)
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">武器種3</div>
+          <div class="w-50">
+            {{ weaponType(unitData.weaponType3, unitData.weaponSkillLv3) }}
+          </div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>初期装備1</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          defaultEquipment(
-            unitData.defaultEquipment1,
-            unitData.defaultEquipmentAttack1
-          )
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">初期装備1</div>
+          <div class="w-50">
+            {{
+              defaultEquipment(
+                unitData.defaultEquipment1,
+                unitData.defaultEquipmentAttack1
+              )
+            }}
+          </div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>初期装備2</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          defaultEquipment(
-            unitData.defaultEquipment2,
-            unitData.defaultEquipmentAttack2
-          )
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">初期装備2</div>
+          <div class="w-50">
+            {{
+              defaultEquipment(
+                unitData.defaultEquipment2,
+                unitData.defaultEquipmentAttack2
+              )
+            }}
+          </div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>初期装備3</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          defaultEquipment(
-            unitData.defaultEquipment3,
-            unitData.defaultEquipmentAttack3
-          )
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">初期装備3</div>
+          <div class="w-50">
+            {{
+              defaultEquipment(
+                unitData.defaultEquipment3,
+                unitData.defaultEquipmentAttack3
+              )
+            }}
+          </div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>HP</v-list-item-content>
-        <v-list-item-content class="align-end">{{ hp }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">HP</div>
+          <div class="w-50">{{ hp }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>MP</v-list-item-content>
-        <v-list-item-content class="align-end">{{ mp }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">MP</div>
+          <div class="w-50">{{ mp }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>攻撃力</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          attack
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">攻撃力</div>
+          <div class="w-50">{{ attack }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>防御力</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          defense
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">防御力</div>
+          <div class="w-50">{{ defense }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>魔力</v-list-item-content>
-        <v-list-item-content class="align-end">{{ magic }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">魔力</div>
+          <div class="w-50">{{ magic }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>敏捷力</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          agility
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">敏捷力</div>
+          <div class="w-50">{{ agility }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>基本移動力</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.basicMove
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">基本移動力</div>
+          <div class="w-50">{{ unitData.basicMove }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>基本魔防御</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.basicMagicDefense
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">基本魔防御</div>
+          <div class="w-50">{{ unitData.basicMagicDefense }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>基本回避率</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.basicDodge
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">基本回避率</div>
+          <div class="w-50">{{ unitData.basicDodge }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>基本防御率</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.basicGuard
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">基本防御率</div>
+          <div class="w-50">{{ unitData.basicGuard }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>ステータス異常タイプ</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.conditionType
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">ステータス異常タイプ</div>
+          <div class="w-50">{{ unitData.conditionType }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>ラヴィッシュ成功率</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.ravishRate
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">ラヴィッシュ成功率</div>
+          <div class="w-50">{{ unitData.ravishRate }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>盗めるアイテム</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.stealableItem
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">盗めるアイテム</div>
+          <div class="w-50">{{ unitData.stealableItem }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>落とすアイテム</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.droppableItem
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">落とすアイテム</div>
+          <div class="w-50">{{ unitData.droppableItem }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>ダメージ補正(正面)</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.frontDamegeScale
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">ダメージ補正(正面)</div>
+          <div class="w-50">{{ unitData.frontDamegeScale }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>ダメージ補正(左右)</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.sideDamegeScale
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">ダメージ補正(左右)</div>
+          <div class="w-50">{{ unitData.sideDamegeScale }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>ダメージ補正(背後)</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.backDamegeScale
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">ダメージ補正(背後)</div>
+          <div class="w-50">{{ unitData.backDamegeScale }}</div>
+        </div>
       </v-list-item>
       <v-list-item>
-        <v-list-item-content>装備特殊効果追加タイプ</v-list-item-content>
-        <v-list-item-content class="align-end">{{
-          unitData.equipmentEffectType
-        }}</v-list-item-content>
+        <div class="d-flex">
+          <div class="w-50">装備特殊効果追加タイプ</div>
+          <div class="w-50">{{ unitData.equipmentEffectType }}</div>
+        </div>
       </v-list-item>
     </v-list>
   </v-card>
