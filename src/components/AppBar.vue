@@ -7,7 +7,7 @@
       v-model="isDarkTheme"
       class="flex-grow-0"
       hide-details
-      inset
+      inset="material"
       label="ダークモード"
     ></v-switch>
     <v-btn

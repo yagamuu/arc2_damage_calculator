@@ -111,7 +111,7 @@
             <v-switch
               label="ウィークエネミー"
               v-model="isWeekEnemy"
-              inset
+              inset="material"
               density="compact"
               hide-details
               class="mt-0"
@@ -121,7 +121,7 @@
             <v-switch
               label="毒"
               v-model="isPoison"
-              inset
+              inset="material"
               density="compact"
               hide-details
               class="mt-0"
@@ -131,7 +131,7 @@
             <v-switch
               label="反撃"
               v-model="isCounter"
-              inset
+              inset="material"
               density="compact"
               hide-details
               class="mt-0"
@@ -149,7 +149,7 @@
               class="mt-0"
               label="武器非装備or刀破斬"
               v-model="isNoWeapon"
-              inset
+              inset="material"
               density="compact"
               hide-details
             ></v-switch>
@@ -164,7 +164,7 @@
               class="mt-0"
               label="防具非装備"
               v-model="isNoArmor"
-              inset
+              inset="material"
               density="compact"
               hide-details
             ></v-switch>
@@ -182,7 +182,7 @@
                   label="クリティカル"
                   v-model="isCritical"
                   v-bind="activatorProps"
-                  inset
+                  inset="material"
                   density="compact"
                   hide-details
                 ></v-switch>
@@ -205,7 +205,7 @@
                   label="飛行敵ダメ増"
                   v-model="isBonusToFlyable"
                   v-bind="activatorProps"
-                  inset
+                  inset="material"
                   density="compact"
                   hide-details
                 ></v-switch>
@@ -352,7 +352,7 @@
           <v-col cols="12" sm="4" lg="4">
             <v-switch
               label="瀕死"
-              inset
+              inset="material"
               density="compact"
               v-model="isDying"
             ></v-switch>
@@ -360,7 +360,7 @@
           <v-col cols="12" sm="4" lg="4" v-if="isAbleManipWeekElement">
             <v-switch
               :label="attackElement + '属性弱点'"
-              inset
+              inset="material"
               density="compact"
               v-model="isWeekElement"
             ></v-switch>
@@ -368,7 +368,7 @@
           <v-col cols="12" sm="4" lg="4" v-if="isAbleManipResistElement">
             <v-switch
               :label="attackElement + '属性耐性'"
-              inset
+              inset="material"
               density="compact"
               v-model="isResistElement"
             ></v-switch>
