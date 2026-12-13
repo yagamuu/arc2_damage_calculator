@@ -1,6 +1,10 @@
 <template>
-  <v-container>
-    <v-card-actions>
+  <v-container class="pt-1">
+    <!-- Vuetify 4 はパネル本文とコンテナの上の余白が広く、列の上の余白がないため、ボタンが下に寄る。
+         Vuetify 2 と同じく、ボタンの上下の余白が 20px ずつになるよう、コンテナの上の余白を減らし、
+         ボタン行の下に余白を足す -->
+    <!-- 狭い画面でボタンがはみ出して切れないよう折り返す -->
+    <v-card-actions class="flex-wrap mb-3">
       <v-btn color="info" variant="elevated" disabled
         ><v-icon start>mdi-magnify</v-icon
         >マップデータからユニットを選択(未実装)</v-btn
@@ -60,8 +64,9 @@
                 v-model="selectedData"
                 density="compact"
               ></v-autocomplete>
-              <!-- Vuetify 3 以降のカードは、はみ出した部分を表示しないため、ボタンを折り返す -->
-              <v-card-actions class="flex-wrap">
+              <!-- ボタン 3 つは左右の余白があると枠に収まらない。Vuetify 2 では枠からはみ出して表示されたが、
+                   Vuetify 3 以降のカードは、はみ出した部分を表示しないため、余白をなくし、狭い画面では折り返す -->
+              <v-card-actions class="flex-wrap px-0">
                 <v-btn color="red" variant="elevated" @click="saveData"
                   >保存</v-btn
                 >
