@@ -174,19 +174,19 @@
       <v-list-item>
         <div class="d-flex">
           <div class="w-50">ダメージ補正(正面)</div>
-          <div class="w-50">{{ unitData.frontDamegeScale }}</div>
+          <div class="w-50">{{ unitData.frontDamageScale }}</div>
         </div>
       </v-list-item>
       <v-list-item>
         <div class="d-flex">
           <div class="w-50">ダメージ補正(左右)</div>
-          <div class="w-50">{{ unitData.sideDamegeScale }}</div>
+          <div class="w-50">{{ unitData.sideDamageScale }}</div>
         </div>
       </v-list-item>
       <v-list-item>
         <div class="d-flex">
           <div class="w-50">ダメージ補正(背後)</div>
-          <div class="w-50">{{ unitData.backDamegeScale }}</div>
+          <div class="w-50">{{ unitData.backDamageScale }}</div>
         </div>
       </v-list-item>
       <v-list-item>

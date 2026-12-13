@@ -133,8 +133,8 @@ export const Mixin = defineComponent({
     setMagicBuff(magicBuff: number, key: string) {
       store.setMagicBuffAction(magicBuff, key);
     },
-    setIsWeekEnemy(isWeekEnemy: boolean, key: string) {
-      store.setIsWeekEnemyAction(isWeekEnemy, key);
+    setIsWeakEnemy(isWeakEnemy: boolean, key: string) {
+      store.setIsWeakEnemyAction(isWeakEnemy, key);
     },
     setIsPoison(isPoison: boolean, key: string) {
       store.setIsPoisonAction(isPoison, key);
@@ -166,8 +166,8 @@ export const Mixin = defineComponent({
     setEquipmentGuard(equipmentGuard: number, key: string) {
       store.setEquipmentGuardAction(equipmentGuard, key);
     },
-    setIsWeekElement(isWeekElement: boolean, key: string) {
-      store.setIsWeekElementAction(isWeekElement, key);
+    setIsWeakElement(isWeakElement: boolean, key: string) {
+      store.setIsWeakElementAction(isWeakElement, key);
     },
     setIsResistElement(isResistElement: boolean, key: string) {
       store.setIsResistElementAction(isResistElement, key);
@@ -353,9 +353,9 @@ export const Mixin = defineComponent({
       const magicDefense = baseMagicDefense + equipmentMagicDefense;
 
       // 属性弱点
-      let isWeekElement = false;
-      if (store.state.unitData.defense.isWeekElement) {
-        isWeekElement = true;
+      let isWeakElement = false;
+      if (store.state.unitData.defense.isWeakElement) {
+        isWeakElement = true;
       }
 
       // 属性耐性
@@ -395,7 +395,7 @@ export const Mixin = defineComponent({
         magicDefense,
         isSlayer,
         isGuard,
-        isWeekElement,
+        isWeakElement,
         isResistElement
       );
       this.setDamageResult(damage);

@@ -148,15 +148,15 @@ export type TheSlayerSchema = string;
 /**
  * An explanation about the purpose of this instance.
  */
-export type TheFrontdamegescaleSchema = number;
+export type TheFrontdamagescaleSchema = number;
 /**
  * An explanation about the purpose of this instance.
  */
-export type TheSidedamegescaleSchema = number;
+export type TheSidedamagescaleSchema = number;
 /**
  * An explanation about the purpose of this instance.
  */
-export type TheBackdamegescaleSchema = number;
+export type TheBackdamagescaleSchema = number;
 /**
  * An explanation about the purpose of this instance.
  */
@@ -385,9 +385,9 @@ export interface UnitData {
   isFlyable: TheIsflyableSchema;
   isUndead: TheIsundeadSchema;
   slayer: TheSlayerSchema;
-  frontDamegeScale: TheFrontdamegescaleSchema;
-  sideDamegeScale: TheSidedamegescaleSchema;
-  backDamegeScale: TheBackdamegescaleSchema;
+  frontDamageScale: TheFrontdamagescaleSchema;
+  sideDamageScale: TheSidedamagescaleSchema;
+  backDamageScale: TheBackdamagescaleSchema;
   equipmentEffectType: TheEquipmenteffecttypeSchema;
   bookNumber: TheBooknumberSchema;
   internalNumber: TheInternalnumberSchema;

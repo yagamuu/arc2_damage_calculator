@@ -75,8 +75,8 @@ export const Mixin = defineComponent({
     setDefenseBuff(defenseBuff: number, key: string) {
       store.setDefenseBuffAction(defenseBuff, key);
     },
-    setIsWeekEnemy(isWeekEnemy: boolean, key: string) {
-      store.setIsWeekEnemyAction(isWeekEnemy, key);
+    setIsWeakEnemy(isWeakEnemy: boolean, key: string) {
+      store.setIsWeakEnemyAction(isWeakEnemy, key);
     },
     setIsPoison(isPoison: boolean, key: string) {
       store.setIsPoisonAction(isPoison, key);
@@ -135,8 +135,8 @@ export const Mixin = defineComponent({
     setIsDying(isDying: boolean, key: string) {
       store.setIsDyingAction(isDying, key);
     },
-    setIsWeekElement(isWeekElement: boolean, key: string) {
-      store.setIsWeekElementAction(isWeekElement, key);
+    setIsWeakElement(isWeakElement: boolean, key: string) {
+      store.setIsWeakElementAction(isWeakElement, key);
     },
     setIsResistElement(isResistElement: boolean, key: string) {
       store.setIsResistElementAction(isResistElement, key);
@@ -271,15 +271,15 @@ export const Mixin = defineComponent({
           ? "飛行敵"
           : attackElement;
 
-      let isWeekElement = false;
+      let isWeakElement = false;
       if (
         !isNoWeapon &&
         store.state.unitData.attack.isBonusToFlyable &&
         defenseUnitData?.isFlyable
       ) {
-        isWeekElement = true;
-      } else if (store.state.unitData.defense.isWeekElement) {
-        isWeekElement = true;
+        isWeakElement = true;
+      } else if (store.state.unitData.defense.isWeakElement) {
+        isWeakElement = true;
       }
 
       let isResistElement = false;
@@ -294,13 +294,13 @@ export const Mixin = defineComponent({
       let directionPow = 1;
       switch (store.state.unitData.attack.direction) {
         case 0:
-          directionPow = defenseUnitData?.frontDamegeScale!;
+          directionPow = defenseUnitData?.frontDamageScale!;
           break;
         case 1:
-          directionPow = defenseUnitData?.sideDamegeScale!;
+          directionPow = defenseUnitData?.sideDamageScale!;
           break;
         case 2:
-          directionPow = defenseUnitData?.backDamegeScale!;
+          directionPow = defenseUnitData?.backDamageScale!;
           break;
       }
 
@@ -329,7 +329,7 @@ export const Mixin = defineComponent({
         store.state.unitData.attack.baseAttack,
         defense,
         store.state.unitData.defense.isDying,
-        isWeekElement
+        isWeakElement
       );
       const damage = normalAttack.calcConditionDamage(
         addDamage,

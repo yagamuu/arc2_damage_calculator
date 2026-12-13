@@ -16,7 +16,7 @@ const initUnitData = (): NormalAttackStateUnitData => {
     debuff: 0,
     attackBuff: 0,
     defenseBuff: 0,
-    isWeekEnemy: false,
+    isWeakEnemy: false,
     isPoison: false,
     isNoWeapon: false,
     isNoArmor: false,
@@ -35,7 +35,7 @@ const initUnitData = (): NormalAttackStateUnitData => {
     charge: 0,
     direction: 0,
     isDying: false,
-    isWeekElement: false,
+    isWeakElement: false,
     isResistElement: false,
     isCounter: false
   };
@@ -105,8 +105,8 @@ export default {
   setDefenseBuffAction(defenseBuff: number, key: string) {
     this.state.unitData[key].defenseBuff = defenseBuff;
   },
-  setIsWeekEnemyAction(isWeekEnemy: boolean, key: string) {
-    this.state.unitData[key].isWeekEnemy = isWeekEnemy;
+  setIsWeakEnemyAction(isWeakEnemy: boolean, key: string) {
+    this.state.unitData[key].isWeakEnemy = isWeakEnemy;
   },
   setIsPoisonAction(isPoison: boolean, key: string) {
     this.state.unitData[key].isPoison = isPoison;
@@ -162,8 +162,8 @@ export default {
   setIsDyingAction(isDying: boolean, key: string) {
     this.state.unitData[key].isDying = isDying;
   },
-  setIsWeekElementAction(isWeekElement: boolean, key: string) {
-    this.state.unitData[key].isWeekElement = isWeekElement;
+  setIsWeakElementAction(isWeakElement: boolean, key: string) {
+    this.state.unitData[key].isWeakElement = isWeakElement;
   },
   setIsResistElementAction(isResistElement: boolean, key: string) {
     this.state.unitData[key].isResistElement = isResistElement;

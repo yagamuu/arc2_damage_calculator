@@ -6,8 +6,9 @@ import abilityAttackSample from "./saved-data/abilityAttack.json";
 
 type StorageKey = "normalAttack" | "abilityAttack";
 
-// 保存データの見本は、docs/ を操作して「保存」したときに localStorage に入った文字列をそのまま置いている。
-// 移行後もこの形式を読めることを確かめるため、手で組み立てたり整形したりしない。
+// 保存データの見本は、docs/ を操作して「保存」したときに localStorage に入った文字列をもとに、
+// #93 で綴りを直したキー名（isWeakEnemy・isWeakElement）だけを置き換えている。
+// 移行後もこの形式を読めることを確かめるため、それ以外は手で組み立てたり整形したりしない。
 // アプリは JSON.stringify で保存しているので、読み込んだ見本を JSON.stringify し直すと保存時の文字列に戻る
 const savedDataSamples: Record<StorageKey, string> = {
   normalAttack: JSON.stringify(normalAttackSample),
