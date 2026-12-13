@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR-0004
 ---
 
 # Vue 3 移行ではいったん Options API にし、Mixin と Store を残す
