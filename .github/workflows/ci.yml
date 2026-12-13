@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [master, migrate/vue3]
+    branches: [master]
 
 permissions:
   contents: read
@@ -21,17 +21,17 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
       - run: npm run test:unit
-      # 公開物の docs/ は移行の完了時（#46 段階3）にだけ更新するため、git の管理対象外の
-      # .ci-build/ にビルドし、E2E もそれに対して実行する
+      # GitHub Pages は master の docs/ をそのまま配信するため、docs/ は公開するときにだけ更新し、
+      # CI では書き換えない。git の管理対象外の .ci-build/ にビルドし、E2E もそれに対して実行する
       - run: npm run build:temp
+      - name: docs/ が変更されていないことを確認
+        run: test -z "$(git status --porcelain -- docs)"
       # GitHub Pages は既定で Jekyll を通し、Jekyll は _ で始まるファイルを公開しない。Vite が
       # _ 始まりのファイルを出力しても配信されるよう、public/.nojekyll で Jekyll を止めている
       # 出典: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll
       #       https://github.blog/news-insights/the-library/bypassing-jekyll-on-github-pages/
       - name: ビルドに .nojekyll が含まれることを確認
         run: test -f .ci-build/.nojekyll
-      - name: docs/ が変更されていないことを確認
-        run: test -z "$(git status --porcelain -- docs)"
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
         env:
