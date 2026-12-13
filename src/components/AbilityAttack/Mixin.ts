@@ -1,7 +1,8 @@
 import { defineComponent } from "vue";
 import store from "./store";
-import * as calc from "@/util/calc";
-import * as find from "@/util/find";
+import * as parameter from "@/domain/parameter";
+import * as abilityAttack from "@/domain/abilityAttack";
+import * as masterData from "@/domain/masterData";
 import unitDataList from "@/assets/unitData.json";
 import classDataList from "@/assets/classData.json";
 import initUnitLvList from "@/assets/initUnitLv.json";
@@ -30,8 +31,10 @@ export const Mixin = defineComponent({
       if (this.sharedState.unitData.attack.unitName === "ヂークベック") {
         return this.abilityNameList;
       }
-      const unitData = find.unitData(this.sharedState.unitData.attack.unitName);
-      const classData = find.classData(unitData.className);
+      const unitData = masterData.unitData(
+        this.sharedState.unitData.attack.unitName
+      );
+      const classData = masterData.classData(unitData.className);
 
       const list = [
         unitData.abilityName1,
@@ -221,48 +224,51 @@ export const Mixin = defineComponent({
         return;
       }
       if (store.state.checkbox[key].baseAttack === false) {
-        const baseAttack = calc.calcParameter(
+        const baseAttack = parameter.calcParameter(
           classData.baseAttack,
           store.state.unitData[key].appearanceLv,
           classData?.hasAppearanceLvAttackBonus,
           store.state.unitData[key].lv,
           classData?.growAttack
         );
-        store.setBaseAttackAction(calc.fixValue(baseAttack, 1, 2499), key);
+        store.setBaseAttackAction(parameter.fixValue(baseAttack, 1, 2499), key);
       }
       if (store.state.checkbox[key].baseDefense === false) {
-        const baseDefense = calc.calcParameter(
+        const baseDefense = parameter.calcParameter(
           classData.baseDefense,
           store.state.unitData[key].appearanceLv,
           classData?.hasAppearanceLvDefenseBonus,
           store.state.unitData[key].lv,
           classData?.growDefense
         );
-        store.setBaseDefenseAction(calc.fixValue(baseDefense, 1, 2499), key);
+        store.setBaseDefenseAction(
+          parameter.fixValue(baseDefense, 1, 2499),
+          key
+        );
       }
       if (store.state.checkbox[key].baseMagic === false) {
-        const baseMagic = calc.calcParameter(
+        const baseMagic = parameter.calcParameter(
           classData.baseMagic,
           store.state.unitData[key].appearanceLv,
           classData?.hasAppearanceLvMagicBonus,
           store.state.unitData[key].lv,
           classData?.growMagic
         );
-        store.setBaseMagicAction(calc.fixValue(baseMagic, 1, 2499), key);
+        store.setBaseMagicAction(parameter.fixValue(baseMagic, 1, 2499), key);
       }
     },
     updateDamageResult() {
-      const attackUnitData = find.unitData(
+      const attackUnitData = masterData.unitData(
         store.state.unitData.attack.unitName
       );
-      const attackClassData = find.classData(attackUnitData.className);
+      const attackClassData = masterData.classData(attackUnitData.className);
 
-      const defenseUnitData = find.unitData(
+      const defenseUnitData = masterData.unitData(
         store.state.unitData.defense.unitName
       );
-      const defenseClassData = find.classData(defenseUnitData.className);
+      const defenseClassData = masterData.classData(defenseUnitData.className);
 
-      const abilityData = find.abilityData(
+      const abilityData = masterData.abilityData(
         store.state.unitData.attack.abilityName
       );
 
@@ -270,25 +276,25 @@ export const Mixin = defineComponent({
       let difference = 0;
       // 最終攻撃値/能力差値
       if (abilityData.type === "攻撃力") {
-        const baseAttack = calc.calcBasicAttack(
+        const baseAttack = parameter.calcBasicAttack(
           store.state,
           attackUnitData!,
           attackClassData!
         );
-        const attack = calc.calcAttack(baseAttack, store.state);
+        const attack = parameter.calcAttack(baseAttack, store.state);
         power = Math.floor(attack / 5);
 
-        const baseMagic = calc.calcBasicMagic(
+        const baseMagic = parameter.calcBasicMagic(
           store.state.unitData.attack,
           attackUnitData!,
           attackClassData!
         );
-        const magic = calc.calcMagic(
+        const magic = parameter.calcMagic(
           baseMagic,
           store.state.unitData.attack.equipmentMagic
         );
 
-        const baseDefense = calc.calcBasicDefense(
+        const baseDefense = parameter.calcBasicDefense(
           store.state,
           defenseUnitData!,
           defenseClassData!
@@ -296,27 +302,31 @@ export const Mixin = defineComponent({
         const isNoArmor =
           store.state.unitData.defense.isNoArmor ||
           !defenseUnitData?.isEquipableArmor;
-        const defense = calc.calcDefense(baseDefense, store.state, isNoArmor);
+        const defense = parameter.calcDefense(
+          baseDefense,
+          store.state,
+          isNoArmor
+        );
 
         difference = magic - defense;
       } else {
-        const attackerBaseMagic = calc.calcBasicMagic(
+        const attackerBaseMagic = parameter.calcBasicMagic(
           store.state.unitData.attack,
           attackUnitData!,
           attackClassData!
         );
-        const attackerMagic = calc.calcMagic(
+        const attackerMagic = parameter.calcMagic(
           attackerBaseMagic,
           store.state.unitData.attack.equipmentMagic
         );
         power = Math.floor(attackerMagic / 5);
 
-        const defenderBaseMagic = calc.calcBasicMagic(
+        const defenderBaseMagic = parameter.calcBasicMagic(
           store.state.unitData.defense,
           defenseUnitData!,
           defenseClassData!
         );
-        const defenderMagic = calc.calcMagic(
+        const defenderMagic = parameter.calcMagic(
           defenderBaseMagic,
           store.state.unitData.defense.equipmentMagic
         );
@@ -335,7 +345,7 @@ export const Mixin = defineComponent({
 
       //魔防御
       const baseMagicDefense = defenseUnitData.basicMagicDefense;
-      const equipmentMagicDefense = calc.fixValue(
+      const equipmentMagicDefense = parameter.fixValue(
         store.state.unitData.defense.equipmentMagicDefense,
         0,
         5
@@ -362,20 +372,22 @@ export const Mixin = defineComponent({
       // スレイヤー武器
       const isSlayer =
         !store.state.unitData.attack.isNoWeapon &&
-        find.slayerAndGuard(store.state.unitData.attack.equipmentSlayer) ===
-          defenseUnitData?.slayer
+        masterData.slayerAndGuard(
+          store.state.unitData.attack.equipmentSlayer
+        ) === defenseUnitData?.slayer
           ? true
           : false;
 
       // ガード防具
       const isGuard =
         !store.state.unitData.defense.isNoArmor &&
-        find.slayerAndGuard(store.state.unitData.defense.equipmentGuard) ===
-          attackUnitData?.slayer
+        masterData.slayerAndGuard(
+          store.state.unitData.defense.equipmentGuard
+        ) === attackUnitData?.slayer
           ? true
           : false;
 
-      const damage = calc.calcAbilityDamage(
+      const damage = abilityAttack.calcAbilityDamage(
         power,
         abilityData.power,
         mp,

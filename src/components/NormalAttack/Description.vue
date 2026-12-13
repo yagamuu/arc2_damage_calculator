@@ -36,7 +36,7 @@
 import { defineComponent } from "vue";
 import DescriptionUnitData from "./Description/DescriptionUnitData.vue";
 import store from "./store";
-import * as calc from "@/util/calc";
+import * as normalAttack from "@/domain/normalAttack";
 
 export default defineComponent({
   components: { DescriptionUnitData },
@@ -64,8 +64,8 @@ export default defineComponent({
       return this.sharedState.unitData.attack.counterLv;
     },
     skillPattern() {
-      const skillPattern = calc.skillPattern;
-      const counterSkillPattern = calc.counterSkillPattern;
+      const skillPattern = normalAttack.skillPattern;
+      const counterSkillPattern = normalAttack.counterSkillPattern;
 
       if (this.isCounter) {
         return counterSkillPattern[this.counterLv];
@@ -82,7 +82,7 @@ export default defineComponent({
       return this.skillPattern[this.skillLv][index] > 0 ? true : false;
     },
     skillPatternProbability(index: number) {
-      return calc.skillPatternProbability(
+      return normalAttack.skillPatternProbability(
         this.skillLv,
         index,
         this.isCritical,

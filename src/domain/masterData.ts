@@ -1,11 +1,11 @@
 import { UnitData, ClassData, AbilityData } from "@/types";
-import * as formItems from "@/assets/formItems";
+import * as formOptions from "./formOptions";
 import unitDataList from "@/assets/unitData.json";
 import classDataList from "@/assets/classData.json";
 import abilityDataList from "@/assets/abilityData.json";
 
 export const slayerAndGuard = (id: number): string => {
-  const data = formItems.slayerAndGuard.find(data => data.id === id);
+  const data = formOptions.slayerAndGuard.find(data => data.id === id);
   return data?.name ? data.name : "無";
 };
 

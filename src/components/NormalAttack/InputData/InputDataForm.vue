@@ -79,7 +79,7 @@
             <v-select
               item-title="name"
               item-value="effect"
-              :items="formItems.attackBuff"
+              :items="formOptions.attackBuff"
               v-model="attackBuff"
               label="攻撃力上昇or低下"
               density="compact"
@@ -89,7 +89,7 @@
             <v-select
               item-title="name"
               item-value="effect"
-              :items="formItems.defenseBuff"
+              :items="formOptions.defenseBuff"
               v-model="defenseBuff"
               label="防御力上昇or低下"
               density="compact"
@@ -99,7 +99,7 @@
             <v-select
               item-title="name"
               item-value="effect"
-              :items="formItems.debuff"
+              :items="formOptions.debuff"
               v-model="debuff"
               label="ヘモジーor石化"
               density="compact"
@@ -231,7 +231,7 @@
               item-title="name"
               item-value="element"
               v-model="weaponElement"
-              :items="formItems.weaponElement"
+              :items="formOptions.weaponElement"
               label="武器属性"
               density="compact"
             ></v-select>
@@ -251,7 +251,7 @@
                 <v-select
                   item-title="name"
                   item-value="id"
-                  :items="formItems.slayerAndGuard"
+                  :items="formOptions.slayerAndGuard"
                   v-model="equipmentSlayer"
                   label="スレイヤー装備"
                   v-bind="activatorProps"
@@ -298,7 +298,7 @@
                 <v-select
                   item-title="name"
                   item-value="id"
-                  :items="formItems.slayerAndGuard"
+                  :items="formOptions.slayerAndGuard"
                   v-model="equipmentGuard"
                   label="ガード装備"
                   v-bind="activatorProps"
@@ -315,7 +315,7 @@
         <v-row density="compact" v-if="target === 'attack'">
           <v-col cols="12" sm="3" lg="3" v-if="!isNoWeapon">
             <v-select
-              :items="formItems.skillLevel"
+              :items="formOptions.skillLevel"
               v-model="weaponSkillLv"
               label="熟練Lv"
               density="compact"
@@ -323,7 +323,7 @@
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="isCounter">
             <v-select
-              :items="formItems.counterLevel"
+              :items="formOptions.counterLevel"
               v-model="counterLv"
               label="反撃Lv"
               density="compact"
@@ -331,7 +331,7 @@
           </v-col>
           <v-col cols="12" sm="3" lg="3" v-if="!isCounter">
             <v-select
-              :items="formItems.charge"
+              :items="formOptions.charge"
               v-model="charge"
               label="チャージ"
               density="compact"
@@ -341,7 +341,7 @@
             <v-select
               item-title="name"
               item-value="effect"
-              :items="formItems.direction"
+              :items="formOptions.direction"
               v-model="direction"
               label="攻撃方向"
               density="compact"
@@ -382,9 +382,9 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import InputDataFormTextField from "@/components/Common/InputDataFormTextField.vue";
-import * as formItems from "@/assets/formItems";
-import * as calc from "@/util/calc";
-import * as find from "@/util/find";
+import * as formOptions from "@/domain/formOptions";
+import * as parameter from "@/domain/parameter";
+import * as masterData from "@/domain/masterData";
 import { Mixin } from "../Mixin";
 
 export default defineComponent({
@@ -409,11 +409,11 @@ export default defineComponent({
     toolBarColor() {
       return this.target === "attack" ? "red" : "indigo";
     },
-    formItems() {
-      return formItems;
+    formOptions() {
+      return formOptions;
     },
     baseAttackMessage() {
-      const unitData = find.unitData(
+      const unitData = masterData.unitData(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -424,7 +424,7 @@ export default defineComponent({
       return "修正値x" + unitData?.basicAttackModifier;
     },
     baseDefenseMessage() {
-      const unitData = find.unitData(
+      const unitData = masterData.unitData(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -435,7 +435,7 @@ export default defineComponent({
       return "修正値x" + unitData?.basicDefenseModifier;
     },
     isEquipableArmor() {
-      const unitData = find.unitData(
+      const unitData = masterData.unitData(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -458,7 +458,7 @@ export default defineComponent({
       return true;
     },
     isAbleManipResistElement() {
-      const unitData = find.unitData(
+      const unitData = masterData.unitData(
         this.sharedState.unitData.defense.unitName
       );
 
@@ -477,10 +477,12 @@ export default defineComponent({
       return true;
     },
     attackElement() {
-      const unitData = find.unitData(this.sharedState.unitData.attack.unitName);
+      const unitData = masterData.unitData(
+        this.sharedState.unitData.attack.unitName
+      );
       return this.sharedState.unitData.attack.weaponElement !== 0 &&
         !this.sharedState.unitData.attack.isNoWeapon
-        ? formItems.weaponElement[
+        ? formOptions.weaponElement[
             this.sharedState.unitData.attack.weaponElement
           ].name
         : unitData?.element;
@@ -498,7 +500,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].lv;
       },
       set(lv: number) {
-        lv = calc.fixValue(lv, 1, 1000);
+        lv = parameter.fixValue(lv, 1, 1000);
         this.setLv(lv, this.target);
       }
     },
@@ -507,7 +509,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].appearanceLv;
       },
       set(appearanceLv: number) {
-        appearanceLv = calc.fixValue(appearanceLv, 1, 1000);
+        appearanceLv = parameter.fixValue(appearanceLv, 1, 1000);
         this.setAppearanceLv(appearanceLv, this.target);
       }
     },
@@ -524,7 +526,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].baseAttack;
       },
       set(baseAttack: number) {
-        baseAttack = calc.fixValue(baseAttack, 1, 2499);
+        baseAttack = parameter.fixValue(baseAttack, 1, 2499);
         this.setBaseAttack(baseAttack, this.target);
       }
     },
@@ -541,7 +543,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].baseDefense;
       },
       set(baseDefense: number) {
-        baseDefense = calc.fixValue(baseDefense, 1, 2499);
+        baseDefense = parameter.fixValue(baseDefense, 1, 2499);
         this.setBaseDefense(baseDefense, this.target);
       }
     },
@@ -638,7 +640,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].weaponAttack;
       },
       set(weaponAttack: number) {
-        weaponAttack = calc.fixValue(weaponAttack * 5, 0, 2499) / 5;
+        weaponAttack = parameter.fixValue(weaponAttack * 5, 0, 2499) / 5;
         this.setWeaponAttack(weaponAttack, this.target);
       }
     },
@@ -655,7 +657,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].equipmentAttack;
       },
       set(equipmentAttack: number) {
-        equipmentAttack = calc.fixValue(equipmentAttack * 5, 0, 2499) / 5;
+        equipmentAttack = parameter.fixValue(equipmentAttack * 5, 0, 2499) / 5;
         this.setEquipmentAttack(equipmentAttack, this.target);
       }
     },
@@ -672,7 +674,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].armorDefense1;
       },
       set(armorDefense1: number) {
-        armorDefense1 = calc.fixValue(armorDefense1 * 5, 0, 2499) / 5;
+        armorDefense1 = parameter.fixValue(armorDefense1 * 5, 0, 2499) / 5;
         this.setArmorDefense1(armorDefense1, this.target);
       }
     },
@@ -681,7 +683,7 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].armorDefense2;
       },
       set(armorDefense2: number) {
-        armorDefense2 = calc.fixValue(armorDefense2 * 5, 0, 2499) / 5;
+        armorDefense2 = parameter.fixValue(armorDefense2 * 5, 0, 2499) / 5;
         this.setArmorDefense2(armorDefense2, this.target);
       }
     },
@@ -690,7 +692,8 @@ export default defineComponent({
         return this.sharedState.unitData[this.target].equipmentDefense;
       },
       set(equipmentDefense: number) {
-        equipmentDefense = calc.fixValue(equipmentDefense * 5, 0, 2499) / 5;
+        equipmentDefense =
+          parameter.fixValue(equipmentDefense * 5, 0, 2499) / 5;
         this.setEquipmentDefense(equipmentDefense, this.target);
       }
     },

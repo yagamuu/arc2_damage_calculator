@@ -1,11 +1,12 @@
 import { defineComponent } from "vue";
 import store from "./store";
-import * as calc from "@/util/calc";
-import * as find from "@/util/find";
+import * as parameter from "@/domain/parameter";
+import * as normalAttack from "@/domain/normalAttack";
+import * as masterData from "@/domain/masterData";
+import * as formOptions from "@/domain/formOptions";
 import unitDataList from "@/assets/unitData.json";
 import classDataList from "@/assets/classData.json";
 import initUnitLvList from "@/assets/initUnitLv.json";
-import * as formItems from "@/assets/formItems";
 import { ClassData, StateCheckboxInterface } from "@/types";
 import { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
 
@@ -165,24 +166,27 @@ export const Mixin = defineComponent({
         return;
       }
       if (store.state.checkbox[key].baseAttack === false) {
-        const baseAttack = calc.calcParameter(
+        const baseAttack = parameter.calcParameter(
           classData.baseAttack,
           store.state.unitData[key].appearanceLv,
           classData?.hasAppearanceLvAttackBonus,
           store.state.unitData[key].lv,
           classData?.growAttack
         );
-        store.setBaseAttackAction(calc.fixValue(baseAttack, 1, 2499), key);
+        store.setBaseAttackAction(parameter.fixValue(baseAttack, 1, 2499), key);
       }
       if (store.state.checkbox[key].baseDefense === false) {
-        const baseDefense = calc.calcParameter(
+        const baseDefense = parameter.calcParameter(
           classData.baseDefense,
           store.state.unitData[key].appearanceLv,
           classData?.hasAppearanceLvDefenseBonus,
           store.state.unitData[key].lv,
           classData?.growDefense
         );
-        store.setBaseDefenseAction(calc.fixValue(baseDefense, 1, 2499), key);
+        store.setBaseDefenseAction(
+          parameter.fixValue(baseDefense, 1, 2499),
+          key
+        );
       }
 
       if (
@@ -206,7 +210,7 @@ export const Mixin = defineComponent({
     },
     updateLvAndCheckboxFromUnitName(key: string) {
       const unitName = store.state.unitData[key].unitName;
-      const unitData = find.unitData(unitName);
+      const unitData = masterData.unitData(unitName);
 
       const initUnitLv = unitData?.bookLv
         ? unitData?.bookLv
@@ -223,25 +227,25 @@ export const Mixin = defineComponent({
       store.setAppearanceLvCheckboxAction(isCheckAppearAppearanceLv, key);
     },
     updateDamageResult() {
-      const attackUnitData = find.unitData(
+      const attackUnitData = masterData.unitData(
         store.state.unitData.attack.unitName
       );
-      const attackClassData = find.classData(attackUnitData.className);
+      const attackClassData = masterData.classData(attackUnitData.className);
 
-      const defenseUnitData = find.unitData(
+      const defenseUnitData = masterData.unitData(
         store.state.unitData.defense.unitName
       );
-      const defenseClassData = find.classData(defenseUnitData.className);
+      const defenseClassData = masterData.classData(defenseUnitData.className);
 
-      const baseAttack = calc.calcBasicAttack(
+      const baseAttack = parameter.calcBasicAttack(
         store.state,
         attackUnitData!,
         attackClassData!
       );
 
-      const attack = calc.calcAttack(baseAttack, store.state);
+      const attack = parameter.calcAttack(baseAttack, store.state);
 
-      const baseDefense = calc.calcBasicDefense(
+      const baseDefense = parameter.calcBasicDefense(
         store.state,
         defenseUnitData!,
         defenseClassData!
@@ -250,12 +254,16 @@ export const Mixin = defineComponent({
       const isNoArmor =
         store.state.unitData.defense.isNoArmor ||
         !defenseUnitData?.isEquipableArmor;
-      const defense = calc.calcDefense(baseDefense, store.state, isNoArmor);
+      const defense = parameter.calcDefense(
+        baseDefense,
+        store.state,
+        isNoArmor
+      );
 
       const isNoWeapon = store.state.unitData.attack.isNoWeapon;
       let attackElement =
         store.state.unitData.attack.weaponElement !== 0 && !isNoWeapon
-          ? formItems.weaponElement[store.state.unitData.attack.weaponElement]
+          ? formOptions.weaponElement[store.state.unitData.attack.weaponElement]
               .name
           : attackUnitData?.element;
       attackElement =
@@ -298,22 +306,24 @@ export const Mixin = defineComponent({
 
       const isSlayer =
         !isNoWeapon &&
-        find.slayerAndGuard(store.state.unitData.attack.equipmentSlayer) ===
-          defenseUnitData?.slayer
+        masterData.slayerAndGuard(
+          store.state.unitData.attack.equipmentSlayer
+        ) === defenseUnitData?.slayer
           ? true
           : false;
       const isGuard =
         !store.state.unitData.defense.isNoArmor &&
-        find.slayerAndGuard(store.state.unitData.defense.equipmentGuard) ===
-          attackUnitData?.slayer
+        masterData.slayerAndGuard(
+          store.state.unitData.defense.equipmentGuard
+        ) === attackUnitData?.slayer
           ? true
           : false;
 
-      const basicDamage = calc.calcBasicDamage(
+      const basicDamage = normalAttack.calcBasicDamage(
         attack,
         store.state.unitData.attack.baseAttack
       );
-      const addDamage = calc.calcAddDamage(
+      const addDamage = normalAttack.calcAddDamage(
         basicDamage,
         attack,
         store.state.unitData.attack.baseAttack,
@@ -321,7 +331,7 @@ export const Mixin = defineComponent({
         store.state.unitData.defense.isDying,
         isWeekElement
       );
-      const damage = calc.calcConditionDamage(
+      const damage = normalAttack.calcConditionDamage(
         addDamage,
         isResistElement,
         directionPow,

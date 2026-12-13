@@ -107,8 +107,8 @@
 import { defineComponent } from "vue";
 import InputDataForm from "./InputData/InputDataForm.vue";
 import { Mixin } from "./Mixin";
-import * as find from "@/util/find";
-import * as calc from "@/util/calc";
+import * as masterData from "@/domain/masterData";
+import * as normalAttack from "@/domain/normalAttack";
 import { NormalAttackStateInterface } from "@/types/NormalAttack/State";
 import clone from "clone";
 
@@ -137,8 +137,8 @@ export default defineComponent({
   },
   computed: {
     skillPattern() {
-      const skillPattern = calc.skillPattern;
-      const counterSkillPattern = calc.counterSkillPattern;
+      const skillPattern = normalAttack.skillPattern;
+      const counterSkillPattern = normalAttack.counterSkillPattern;
 
       if (this.sharedState.unitData.attack.isCounter) {
         return counterSkillPattern[this.sharedState.unitData.attack.counterLv];
@@ -186,7 +186,7 @@ export default defineComponent({
       this.sharedState.damageResult.forEach((value, index) => {
         result +=
           ((value.reduce((pre, current) => pre + current) / 6) *
-            calc.skillPatternProbability(
+            normalAttack.skillPatternProbability(
               skillLv,
               index,
               isCritical,
@@ -198,7 +198,7 @@ export default defineComponent({
       return Math.floor(result);
     },
     guard() {
-      const defenseUnitData = find.unitData(
+      const defenseUnitData = masterData.unitData(
         this.sharedState.unitData.defense.unitName
       );
       const basicGuard = defenseUnitData.basicGuard;
@@ -228,7 +228,7 @@ export default defineComponent({
         return 0;
       }
 
-      const defenseUnitData = find.unitData(
+      const defenseUnitData = masterData.unitData(
         this.sharedState.unitData.defense.unitName
       );
       const basicDodge = defenseUnitData.basicDodge;
@@ -265,7 +265,7 @@ export default defineComponent({
       let result = 0;
       this.sharedState.damageResult.forEach((damageArray, index) => {
         const skillPatternProbability =
-          calc.skillPatternProbability(
+          normalAttack.skillPatternProbability(
             skillLv,
             index,
             isCritical,

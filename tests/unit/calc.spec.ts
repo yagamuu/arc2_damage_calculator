@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
-import * as calc from "@/util/calc";
-import * as find from "@/util/find";
+import * as parameter from "@/domain/parameter";
+import * as normalAttack from "@/domain/normalAttack";
+import * as abilityAttack from "@/domain/abilityAttack";
+import * as masterData from "@/domain/masterData";
 import type {
   NormalAttackStateInterface,
   NormalAttackStateUnitData
@@ -55,7 +57,7 @@ const normalAttackState = (
     attack: { appearanceLv: true, baseAttack: false, baseDefense: false },
     defense: { appearanceLv: true, baseAttack: false, baseDefense: false }
   },
-  damageResult: calc.initDamageResult()
+  damageResult: normalAttack.initDamageResult()
 });
 
 // 方向の倍率・スレイヤー・ガードは、Mixin がユニットデータと入力を突き合わせて決める値で計算関数の外の責務。
@@ -75,28 +77,31 @@ const calcNormalAttackDamage = (
   }: Partial<DerivedConditions> = {}
 ): number[][] => {
   const { attack: attackSide, defense: defenseSide } = state.unitData;
-  const attackUnit = find.unitData(attackSide.unitName);
-  const defenseUnit = find.unitData(defenseSide.unitName);
+  const attackUnit = masterData.unitData(attackSide.unitName);
+  const defenseUnit = masterData.unitData(defenseSide.unitName);
 
-  const attack = calc.calcAttack(
-    calc.calcBasicAttack(
+  const attack = parameter.calcAttack(
+    parameter.calcBasicAttack(
       state,
       attackUnit,
-      find.classData(attackUnit.className)
+      masterData.classData(attackUnit.className)
     ),
     state
   );
-  const defense = calc.calcDefense(
-    calc.calcBasicDefense(
+  const defense = parameter.calcDefense(
+    parameter.calcBasicDefense(
       state,
       defenseUnit,
-      find.classData(defenseUnit.className)
+      masterData.classData(defenseUnit.className)
     ),
     state,
     defenseSide.isNoArmor
   );
-  const basicDamage = calc.calcBasicDamage(attack, attackSide.baseAttack);
-  const addDamage = calc.calcAddDamage(
+  const basicDamage = normalAttack.calcBasicDamage(
+    attack,
+    attackSide.baseAttack
+  );
+  const addDamage = normalAttack.calcAddDamage(
     basicDamage,
     attack,
     attackSide.baseAttack,
@@ -104,7 +109,7 @@ const calcNormalAttackDamage = (
     defenseSide.isDying,
     defenseSide.isWeekElement
   );
-  return calc.calcConditionDamage(
+  return normalAttack.calcConditionDamage(
     addDamage,
     defenseSide.isResistElement,
     directionPow,
@@ -135,7 +140,7 @@ const toshDefenseSide: Partial<NormalAttackStateUnitData> = {
   appearanceLv: 46,
   baseDefense: 105
 };
-const tosh = find.unitData("トッシュ");
+const tosh = masterData.unitData("トッシュ");
 
 describe("通常攻撃", () => {
   describe("攻撃側の攻撃力", () => {
@@ -512,7 +517,7 @@ const abilityAttackState = (
       baseMagic: false
     }
   },
-  damageResult: calc.initAbilityDamageResult()
+  damageResult: abilityAttack.initAbilityDamageResult()
 });
 
 // 画面の特殊能力タブで攻撃側にトッシュを選んで保存したときの値（基本防御力内部値は画面に出ないため保存データから取った）
@@ -526,9 +531,13 @@ const toshAbilityAttackSide: Partial<AbilityAttackStateUnitData> = {
 };
 
 const calcMagicOf = (unitData: AbilityAttackStateUnitData): number => {
-  const unit = find.unitData(unitData.unitName);
-  return calc.calcMagic(
-    calc.calcBasicMagic(unitData, unit, find.classData(unit.className)),
+  const unit = masterData.unitData(unitData.unitName);
+  return parameter.calcMagic(
+    parameter.calcBasicMagic(
+      unitData,
+      unit,
+      masterData.classData(unit.className)
+    ),
     unitData.equipmentMagic
   );
 };
@@ -541,27 +550,27 @@ const calcAbilityAttackDamage = (
   }: Partial<Pick<DerivedConditions, "isSlayer" | "isGuard">> = {}
 ): number[] => {
   const { attack: attackSide, defense: defenseSide } = state.unitData;
-  const attackUnit = find.unitData(attackSide.unitName);
-  const defenseUnit = find.unitData(defenseSide.unitName);
-  const ability = find.abilityData(attackSide.abilityName);
+  const attackUnit = masterData.unitData(attackSide.unitName);
+  const defenseUnit = masterData.unitData(defenseSide.unitName);
+  const ability = masterData.abilityData(attackSide.abilityName);
   const attackerMagic = calcMagicOf(attackSide);
 
   let power: number;
   let difference: number;
   if (ability.type === "攻撃力") {
-    const attack = calc.calcAttack(
-      calc.calcBasicAttack(
+    const attack = parameter.calcAttack(
+      parameter.calcBasicAttack(
         state,
         attackUnit,
-        find.classData(attackUnit.className)
+        masterData.classData(attackUnit.className)
       ),
       state
     );
-    const defense = calc.calcDefense(
-      calc.calcBasicDefense(
+    const defense = parameter.calcDefense(
+      parameter.calcBasicDefense(
         state,
         defenseUnit,
-        find.classData(defenseUnit.className)
+        masterData.classData(defenseUnit.className)
       ),
       state,
       defenseSide.isNoArmor
@@ -576,7 +585,7 @@ const calcAbilityAttackDamage = (
   const magicDefense =
     defenseUnit.basicMagicDefense + defenseSide.equipmentMagicDefense;
 
-  return calc.calcAbilityDamage(
+  return abilityAttack.calcAbilityDamage(
     power,
     ability.power,
     mp,
