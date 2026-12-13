@@ -192,7 +192,7 @@
           <v-col cols="12" sm="4" lg="4">
             <v-switch
               label="ウィークエネミー"
-              v-model="isWeekEnemy"
+              v-model="isWeakEnemy"
               inset="material"
               density="compact"
               hide-details
@@ -376,17 +376,17 @@
           class="pl-0"
           v-if="
             target === 'defense' &&
-            (isAbleManipWeekElement || isAbleManipResistElement)
+            (isAbleManipWeakElement || isAbleManipResistElement)
           "
           >その他</v-list-subheader
         >
         <v-row density="compact" v-if="target === 'defense'">
-          <v-col cols="12" sm="4" lg="4" v-if="isAbleManipWeekElement">
+          <v-col cols="12" sm="4" lg="4" v-if="isAbleManipWeakElement">
             <v-switch
               :label="attackElement + '属性弱点'"
               inset="material"
               density="compact"
-              v-model="isWeekElement"
+              v-model="isWeakElement"
             ></v-switch>
           </v-col>
           <v-col cols="12" sm="4" lg="4" v-if="isAbleManipResistElement">
@@ -520,7 +520,7 @@ export default defineComponent({
 
       return true;
     },
-    isAbleManipWeekElement() {
+    isAbleManipWeakElement() {
       return this.attackElement !== null;
     },
     isAbleManipResistElement() {
@@ -670,12 +670,12 @@ export default defineComponent({
         this.setMagicBuff(magicBuff, this.target);
       }
     },
-    isWeekEnemy: {
+    isWeakEnemy: {
       get() {
-        return this.sharedState.unitData[this.target].isWeekEnemy;
+        return this.sharedState.unitData[this.target].isWeakEnemy;
       },
-      set(isWeekEnemy: boolean) {
-        this.setIsWeekEnemy(isWeekEnemy, this.target);
+      set(isWeakEnemy: boolean) {
+        this.setIsWeakEnemy(isWeakEnemy, this.target);
       }
     },
     isPoison: {
@@ -764,12 +764,12 @@ export default defineComponent({
         this.setEquipmentGuard(equipmentGuard, this.target);
       }
     },
-    isWeekElement: {
+    isWeakElement: {
       get() {
-        return this.sharedState.unitData[this.target].isWeekElement;
+        return this.sharedState.unitData[this.target].isWeakElement;
       },
-      set(isWeekElement: boolean) {
-        this.setIsWeekElement(isWeekElement, this.target);
+      set(isWeakElement: boolean) {
+        this.setIsWeakElement(isWeakElement, this.target);
       }
     },
     isResistElement: {

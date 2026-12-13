@@ -15,7 +15,7 @@ export const initAbilityDamageResult = (): number[] => {
  * @param {number} difference 能力差補正
  * @param {boolean} isSlayer スレイヤー装備補正
  * @param {boolean} isGuard ガード装備補正
- * @param {boolean} isWeekElement 属性弱点
+ * @param {boolean} isWeakElement 属性弱点
  * @param {boolean} isResistElement 属性耐性
  * @return {number[]} 計算結果
  */
@@ -27,13 +27,13 @@ export const calcAbilityDamage = (
   magicDefense: number,
   isSlayer: boolean,
   isGuard: boolean,
-  isWeekElement: boolean,
+  isWeakElement: boolean,
   isResistElement: boolean
 ): number[] => {
   const damageResult = initAbilityDamageResult();
   const slayerPow = isSlayer ? 1.5 : 1;
   const guardPow = isGuard ? 0.5 : 0;
-  const weekElementPow = isWeekElement ? 1.25 : 1;
+  const weakElementPow = isWeakElement ? 1.25 : 1;
   const resistElementPow = isResistElement ? 0.8 : 1;
 
   if (difference > 100) {
@@ -56,7 +56,7 @@ export const calcAbilityDamage = (
     damage = damage + differenceDamage;
     damage = Math.floor(damage * slayerPow);
     damage = damage - Math.floor(damage * guardPow);
-    damage = Math.floor(damage * weekElementPow);
+    damage = Math.floor(damage * weakElementPow);
     damage = Math.floor((damage * Math.round(resistElementPow * 10)) / 10);
     damage = damage - Math.floor((damage * magicDefense) / 16);
 

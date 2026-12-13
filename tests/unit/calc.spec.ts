@@ -21,7 +21,7 @@ const initialArcUnitData = (): NormalAttackStateUnitData => ({
   debuff: 0,
   attackBuff: 0,
   defenseBuff: 0,
-  isWeekEnemy: false,
+  isWeakEnemy: false,
   isPoison: false,
   isNoWeapon: false,
   isNoArmor: false,
@@ -40,7 +40,7 @@ const initialArcUnitData = (): NormalAttackStateUnitData => ({
   charge: 0,
   direction: 0,
   isDying: false,
-  isWeekElement: false,
+  isWeakElement: false,
   isResistElement: false,
   isCounter: false
 });
@@ -107,7 +107,7 @@ const calcNormalAttackDamage = (
     attackSide.baseAttack,
     defense,
     defenseSide.isDying,
-    defenseSide.isWeekElement
+    defenseSide.isWeakElement
   );
   return normalAttack.calcConditionDamage(
     addDamage,
@@ -181,7 +181,7 @@ describe("通常攻撃", () => {
 
     it("ウィークエネミーを受けると、基本攻撃力内部値ではなくLvから求めた攻撃力になる", () => {
       const damage = calcNormalAttackDamage(
-        normalAttackState({ isWeekEnemy: true })
+        normalAttackState({ isWeakEnemy: true })
       );
 
       expect(patternsOf(damage, 1, 2)).toEqual({
@@ -259,7 +259,7 @@ describe("通常攻撃", () => {
 
     it("ウィークエネミーを受けると、基本防御力内部値ではなくLvから求めた防御力になる", () => {
       const damage = calcNormalAttackDamage(
-        normalAttackState(armedAttackSide, { isWeekEnemy: true })
+        normalAttackState(armedAttackSide, { isWeakEnemy: true })
       );
 
       expect(patternsOf(damage, 1, 2)).toEqual({
@@ -301,7 +301,7 @@ describe("通常攻撃", () => {
       const damage = calcNormalAttackDamage(
         normalAttackState(
           { ...armedAttackSide, weaponElement: 1 },
-          { isWeekElement: true }
+          { isWeakElement: true }
         )
       );
 
@@ -338,7 +338,7 @@ describe("通常攻撃", () => {
     it("防御側(トッシュ)の正面から攻撃すると、トッシュの正面のダメージ倍率(0.5倍)がかかる", () => {
       const damage = calcNormalAttackDamage(
         normalAttackState({ direction: 0 }, toshDefenseSide),
-        { directionPow: tosh.frontDamegeScale }
+        { directionPow: tosh.frontDamageScale }
       );
 
       expect(patternsOf(damage, 1, 2)).toEqual({
@@ -350,7 +350,7 @@ describe("通常攻撃", () => {
     it("防御側(トッシュ)の左右から攻撃すると、トッシュの左右のダメージ倍率(1倍)がかかる", () => {
       const damage = calcNormalAttackDamage(
         normalAttackState({ direction: 1 }, toshDefenseSide),
-        { directionPow: tosh.sideDamegeScale }
+        { directionPow: tosh.sideDamageScale }
       );
 
       expect(patternsOf(damage, 1, 2)).toEqual({
@@ -362,7 +362,7 @@ describe("通常攻撃", () => {
     it("防御側(トッシュ)の背後から攻撃すると、トッシュの背後のダメージ倍率(1.5倍)がかかる", () => {
       const damage = calcNormalAttackDamage(
         normalAttackState({ direction: 2 }, toshDefenseSide),
-        { directionPow: tosh.backDamegeScale }
+        { directionPow: tosh.backDamageScale }
       );
 
       expect(patternsOf(damage, 1, 2)).toEqual({
@@ -451,9 +451,9 @@ describe("通常攻撃", () => {
             direction: 2,
             weaponSkillLv: 15
           },
-          { ...toshDefenseSide, baseDefense: 1, isWeekElement: true }
+          { ...toshDefenseSide, baseDefense: 1, isWeakElement: true }
         ),
-        { directionPow: tosh.backDamegeScale, isSlayer: true }
+        { directionPow: tosh.backDamageScale, isSlayer: true }
       );
 
       expect(patternsOf(damage, 3, 4, 8)).toEqual({
@@ -474,7 +474,7 @@ const initialArcAbilityUnitData = (): AbilityAttackStateUnitData => ({
   debuff: 0,
   attackBuff: 0,
   defenseBuff: 0,
-  isWeekEnemy: false,
+  isWeakEnemy: false,
   isPoison: false,
   isNoWeapon: false,
   isNoArmor: false,
@@ -485,7 +485,7 @@ const initialArcAbilityUnitData = (): AbilityAttackStateUnitData => ({
   armorDefense2: 0,
   equipmentDefense: 0,
   equipmentGuard: 0,
-  isWeekElement: false,
+  isWeakElement: false,
   isResistElement: false,
   abilityName: "バーングラウンド",
   abilityLv: 1,
@@ -593,7 +593,7 @@ const calcAbilityAttackDamage = (
     magicDefense,
     isSlayer,
     isGuard,
-    defenseSide.isWeekElement,
+    defenseSide.isWeakElement,
     defenseSide.isResistElement
   );
 };
@@ -676,7 +676,7 @@ describe("特殊能力", () => {
 
     it("ウィークエネミーを受けると、基本魔力内部値ではなくLvから求めた魔力になる", () => {
       const damage = calcAbilityAttackDamage(
-        abilityAttackState({ isWeekEnemy: true })
+        abilityAttackState({ isWeakEnemy: true })
       );
 
       expect(damageCountsOf(damage)).toEqual({ 7: 42, 8: 6 });
@@ -778,7 +778,7 @@ describe("特殊能力", () => {
 
     it("属性弱点のときは、ダメージが1.25倍になる", () => {
       const damage = calcAbilityAttackDamage(
-        abilityAttackState({}, { isWeekElement: true })
+        abilityAttackState({}, { isWeakElement: true })
       );
 
       expect(damageCountsOf(damage)).toEqual({

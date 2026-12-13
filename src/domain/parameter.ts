@@ -50,7 +50,7 @@ export const calcParameter = (
  * @param {number} growValue 成長値
  * @return {number} 計算結果
  */
-export const calcParameterWithWeekEnemy = (
+export const calcParameterWithWeakEnemy = (
   baseValue: number,
   hasAppearanceLvBonus: boolean,
   lv: number,
@@ -80,9 +80,9 @@ export const calcBasicAttack = <T extends StateInterface>(
     2499
   );
   // ウィークエネミー
-  if (state.unitData.attack.isWeekEnemy) {
+  if (state.unitData.attack.isWeakEnemy) {
     basicAttack = fixValue(
-      calcParameterWithWeekEnemy(
+      calcParameterWithWeakEnemy(
         classData?.baseAttack!,
         classData?.hasAppearanceLvAttackBonus!,
         state.unitData.attack.lv,
@@ -158,9 +158,9 @@ export const calcBasicDefense = <T extends StateInterface>(
     2499
   );
   // ウィークエネミー
-  if (state.unitData.defense.isWeekEnemy) {
+  if (state.unitData.defense.isWeakEnemy) {
     basicDefense = fixValue(
-      calcParameterWithWeekEnemy(
+      calcParameterWithWeakEnemy(
         classData?.baseDefense!,
         classData?.hasAppearanceLvDefenseBonus!,
         state.unitData.defense.lv,
@@ -240,9 +240,9 @@ export const calcBasicMagic = (
     2499
   );
   // ウィークエネミー
-  if (stateUnitData.isWeekEnemy) {
+  if (stateUnitData.isWeakEnemy) {
     basicMagic = fixValue(
-      calcParameterWithWeekEnemy(
+      calcParameterWithWeakEnemy(
         classData?.baseMagic!,
         classData?.hasAppearanceLvMagicBonus!,
         stateUnitData.lv,

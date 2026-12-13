@@ -162,7 +162,7 @@ export const calcBasicDamage = (
  * @param {number} baseAttack 基本攻撃力内部値
  * @param {number} defense 最終防御力
  * @param {boolean} isDying 瀕死
- * @param {boolean} isWeekElement 属性弱点
+ * @param {boolean} isWeakElement 属性弱点
  * @return {number[][]} 計算結果(number[i][j],iがコンボパターン,jが乱数部分)
  */
 export const calcAddDamage = (
@@ -171,11 +171,11 @@ export const calcAddDamage = (
   baseAttack: number,
   defense: number,
   isDying: boolean,
-  isWeekElement: boolean
+  isWeakElement: boolean
 ): number[][] => {
   const damageResult = initDamageResult();
   const dyingPow = isDying ? 1.25 : 1;
-  const weekElementPow = isWeekElement ? 1.25 : 1;
+  const weakElementPow = isWeakElement ? 1.25 : 1;
   for (let i = 0; i < 8; i++) {
     let addDamage = Math.floor(
       3 *
@@ -187,7 +187,7 @@ export const calcAddDamage = (
     if (addDamage < 0) {
       addDamage = 0;
     }
-    addDamage = Math.floor(addDamage * weekElementPow);
+    addDamage = Math.floor(addDamage * weakElementPow);
     for (let j = 0; j < 6; j++) {
       //基本ダメージに追加ダメージを加算する
       damageResult[i][j] = damageList[i][j] + addDamage;

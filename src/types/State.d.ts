@@ -7,7 +7,7 @@ export interface StateUnitData {
   debuff: number;
   attackBuff: number;
   defenseBuff: number;
-  isWeekEnemy: boolean;
+  isWeakEnemy: boolean;
   isPoison: boolean;
   isNoWeapon: boolean;
   isNoArmor: boolean;
@@ -18,7 +18,7 @@ export interface StateUnitData {
   armorDefense2: number;
   equipmentDefense: number;
   equipmentGuard: number;
-  isWeekElement: boolean;
+  isWeakElement: boolean;
   isResistElement: boolean;
 }
 

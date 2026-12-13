@@ -16,7 +16,7 @@ const initUnitData = (): AbilityAttackStateUnitData => {
     debuff: 0,
     attackBuff: 0,
     defenseBuff: 0,
-    isWeekEnemy: false,
+    isWeakEnemy: false,
     isPoison: false,
     isNoWeapon: false,
     isNoArmor: false,
@@ -27,7 +27,7 @@ const initUnitData = (): AbilityAttackStateUnitData => {
     armorDefense2: 0,
     equipmentDefense: 0,
     equipmentGuard: 0,
-    isWeekElement: false,
+    isWeakElement: false,
     isResistElement: false,
     abilityName: "バーングラウンド",
     abilityLv: 1,
@@ -104,8 +104,8 @@ export default {
   setDefenseBuffAction(defenseBuff: number, key: string) {
     this.state.unitData[key].defenseBuff = defenseBuff;
   },
-  setIsWeekEnemyAction(isWeekEnemy: boolean, key: string) {
-    this.state.unitData[key].isWeekEnemy = isWeekEnemy;
+  setIsWeakEnemyAction(isWeakEnemy: boolean, key: string) {
+    this.state.unitData[key].isWeakEnemy = isWeakEnemy;
   },
   setIsPoisonAction(isPoison: boolean, key: string) {
     this.state.unitData[key].isPoison = isPoison;
@@ -137,8 +137,8 @@ export default {
   setEquipmentGuardAction(equipmentGuard: number, key: string) {
     this.state.unitData[key].equipmentGuard = equipmentGuard;
   },
-  setIsWeekElementAction(isWeekElement: boolean, key: string) {
-    this.state.unitData[key].isWeekElement = isWeekElement;
+  setIsWeakElementAction(isWeakElement: boolean, key: string) {
+    this.state.unitData[key].isWeakElement = isWeakElement;
   },
   setIsResistElementAction(isResistElement: boolean, key: string) {
     this.state.unitData[key].isResistElement = isResistElement;
