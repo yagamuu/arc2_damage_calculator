@@ -1,21 +1,20 @@
 <template>
-  <v-layout>
-    <v-tooltip top v-if="hasCheckbox">
-      <template v-slot:activator="{ on }">
+  <div class="d-flex">
+    <v-tooltip location="top" v-if="hasCheckbox">
+      <template v-slot:activator="{ props: activatorProps }">
         <v-checkbox
-          class="shrink mt-0"
-          v-on="on"
+          class="flex-grow-0 mt-0"
+          v-bind="activatorProps"
           v-model="inputDataCheckbox"
-          dense
+          density="compact"
         ></v-checkbox>
       </template>
       <span>{{ checkboxTooltip }}</span>
     </v-tooltip>
-    <v-tooltip top>
-      <template v-slot:activator="{ on }">
+    <v-tooltip location="top">
+      <template v-slot:activator="{ props: activatorProps }">
         <v-text-field
           :label="label"
-          :value="value"
           v-model="inputData"
           @keydown="validateForm"
           @keyup="validateForm"
@@ -24,83 +23,72 @@
           :min="min"
           :max="max"
           :messages="messages"
-          v-on="on"
+          v-bind="activatorProps"
           :disabled="isDisabled"
-          dense
+          density="compact"
         ></v-text-field>
       </template>
       <span v-html="tooltip"></span>
     </v-tooltip>
-  </v-layout>
+  </div>
 </template>
 
 <script lang="ts">
-import { Component, Prop, Vue } from "vue-property-decorator";
+import { defineComponent } from "vue";
 
-@Component({
-  components: {}
-})
-export default class InputDataFormTextField extends Vue {
-  @Prop({ type: Boolean, default: false })
-  hasCheckbox!: boolean;
-
-  @Prop({ type: String, default: "" })
-  checkboxTooltip!: string;
-
-  @Prop({ type: String, default: "" })
-  label!: string;
-
-  @Prop({ type: Number, default: 0 })
-  min!: number;
-
-  @Prop({ type: Number, default: 0 })
-  max!: number;
-
-  @Prop({ type: String, default: "" })
-  messages!: string;
-
-  @Prop({ type: String, default: "" })
-  tooltip!: string;
-
-  @Prop({ type: Number, default: 0 })
-  value!: number;
-
-  @Prop({ type: Boolean, default: false })
-  checkbox!: boolean;
-
-  enabled = false;
-
-  get isDisabled() {
-    return this.hasCheckbox === true && this.inputDataCheckbox === false;
-  }
-
-  get inputData() {
-    return this.value;
-  }
-
-  set inputData(value) {
-    this.$emit("update:value", value);
-  }
-
-  get inputDataCheckbox() {
-    return this.checkbox;
-  }
-
-  set inputDataCheckbox(value) {
-    this.$emit("update:checkbox", value);
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  validateForm(event: any) {
-    if (event.target.value > this.max) {
-      event.target.value = this.max;
-      event.preventDefault();
+export default defineComponent({
+  components: {},
+  props: {
+    hasCheckbox: { type: Boolean, default: false },
+    checkboxTooltip: { type: String, default: "" },
+    label: { type: String, default: "" },
+    min: { type: Number, default: 0 },
+    max: { type: Number, default: 0 },
+    messages: { type: String, default: "" },
+    tooltip: { type: String, default: "" },
+    value: { type: Number, default: 0 },
+    checkbox: { type: Boolean, default: false }
+  },
+  emits: ["update:value", "update:checkbox"],
+  data() {
+    return {
+      enabled: false
+    };
+  },
+  computed: {
+    isDisabled(): boolean {
+      return this.hasCheckbox === true && this.inputDataCheckbox === false;
+    },
+    inputData: {
+      get(): number {
+        return this.value;
+      },
+      set(value: number) {
+        this.$emit("update:value", value);
+      }
+    },
+    inputDataCheckbox: {
+      get(): boolean {
+        return this.checkbox;
+      },
+      set(value: boolean) {
+        this.$emit("update:checkbox", value);
+      }
     }
+  },
+  methods: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    validateForm(event: any) {
+      if (event.target.value > this.max) {
+        event.target.value = this.max;
+        event.preventDefault();
+      }
 
-    if (event.target.value < this.min) {
-      event.target.value = this.min;
-      event.preventDefault();
+      if (event.target.value < this.min) {
+        event.target.value = this.min;
+        event.preventDefault();
+      }
     }
   }
-}
+});
 </script>

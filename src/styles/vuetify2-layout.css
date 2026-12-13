@@ -1,0 +1,38 @@
+/*
+ * Vuetify 4 に移行してもレイアウトが崩れないよう、寸法の一部を Vuetify 2 の値に戻す。
+ * Vuetify 4 の CSS はカスケードレイヤーの中にあるため、ここでの指定が優先される。
+ */
+
+/*
+ * コンテナの最大幅と、それが切り替わる画面幅。Vuetify 4 では、例えば幅 1280px の画面で
+ * 1185px から 1000px に狭くなり、入力欄のラベルや値が折り返したり省略されたりする
+ */
+.v-container:not(.v-container--fluid) {
+  max-width: 100%;
+}
+
+@media (min-width: 960px) {
+  .v-container:not(.v-container--fluid) {
+    max-width: 900px;
+  }
+}
+
+@media (min-width: 1264px) {
+  .v-container:not(.v-container--fluid) {
+    max-width: 1185px;
+  }
+}
+
+@media (min-width: 1904px) {
+  .v-container:not(.v-container--fluid) {
+    max-width: 1785px;
+  }
+}
+
+/*
+ * スイッチとラベルの間隔。Vuetify 4 のスイッチは本体が 4px 大きく、ラベルとの間隔も 2px 広いため、
+ * 狭い列ではラベルが 1 文字ずつ縦に折り返す。本体とラベルの間隔を合わせて Vuetify 2 と同じ 56px にする
+ */
+.v-switch .v-selection-control .v-label {
+  padding-inline-start: 4px;
+}
