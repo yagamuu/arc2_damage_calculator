@@ -4,7 +4,7 @@ import {
   NormalAttackStateUnitData,
   NormalAttackStateInterface
 } from "@/types/NormalAttack/State";
-import { initDamageResult } from "@/util/calc";
+import { initDamageResult } from "@/domain/normalAttack";
 
 const initUnitData = (): NormalAttackStateUnitData => {
   return {

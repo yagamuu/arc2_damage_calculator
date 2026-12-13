@@ -4,7 +4,7 @@ import {
   AbilityAttackStateCheckboxInterface,
   AbilityAttackStateInterface
 } from "@/types/AbilityAttack/State";
-import { initAbilityDamageResult } from "@/util/calc";
+import { initAbilityDamageResult } from "@/domain/abilityAttack";
 
 const initUnitData = (): AbilityAttackStateUnitData => {
   return {

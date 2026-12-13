@@ -202,8 +202,8 @@
 <script lang="ts">
 import { defineComponent } from "vue";
 import store from "../store";
-import * as find from "@/util/find";
-import * as calc from "@/util/calc";
+import * as masterData from "@/domain/masterData";
+import * as parameter from "@/domain/parameter";
 
 export default defineComponent({
   components: {},
@@ -221,16 +221,18 @@ export default defineComponent({
   },
   computed: {
     unitData() {
-      return find.unitData(this.sharedState.unitData[this.target].unitName);
+      return masterData.unitData(
+        this.sharedState.unitData[this.target].unitName
+      );
     },
     classData() {
-      return find.classData(this.unitData.className);
+      return masterData.classData(this.unitData.className);
     },
     hp() {
       if (this.classData === undefined) {
         return 0;
       }
-      return calc.calcParameter(
+      return parameter.calcParameter(
         this.classData?.baseHitPoint,
         store.state.unitData[this.target].appearanceLv,
         this.classData?.hasAppearanceLvHitPointBonus,
@@ -242,7 +244,7 @@ export default defineComponent({
       if (this.classData === undefined) {
         return 0;
       }
-      return calc.calcParameter(
+      return parameter.calcParameter(
         this.classData.baseMagicPoint,
         store.state.unitData[this.target].appearanceLv,
         this.classData?.hasAppearanceLvMagicPointBonus,
@@ -252,7 +254,7 @@ export default defineComponent({
     },
     attack() {
       return (
-        calc.fixValue(
+        parameter.fixValue(
           this.sharedState.unitData[this.target].baseAttack *
             this.unitData.basicAttackModifier,
           1,
@@ -262,7 +264,7 @@ export default defineComponent({
     },
     defense() {
       return (
-        calc.fixValue(
+        parameter.fixValue(
           this.sharedState.unitData[this.target].baseDefense *
             this.unitData.basicDefenseModifier,
           1,
@@ -272,7 +274,7 @@ export default defineComponent({
     },
     magic() {
       return (
-        calc.fixValue(
+        parameter.fixValue(
           this.sharedState.unitData[this.target].baseMagic *
             this.unitData.basicMagicModifier,
           1,
@@ -284,7 +286,7 @@ export default defineComponent({
       if (this.classData === undefined) {
         return 0;
       }
-      const baseAgility = calc.calcParameter(
+      const baseAgility = parameter.calcParameter(
         this.classData.baseAgility,
         store.state.unitData[this.target].appearanceLv,
         false,

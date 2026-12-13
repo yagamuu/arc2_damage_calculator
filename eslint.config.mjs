@@ -46,5 +46,23 @@ export default defineConfigWithVueTs(
       "@typescript-eslint/no-explicit-any": "warn",
       "no-useless-assignment": "warn"
     }
+  },
+  {
+    // 計算・判定を Vue の外で単体テストできるよう、ドメイン層から画面側への依存を禁じる（#91）
+    name: "app/domain-layer",
+    files: ["src/domain/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["vue", "vuetify", "vuetify/*", "@/components/*", "*.vue"],
+              message: "src/domain は Vue と画面側のモジュールに依存しない"
+            }
+          ]
+        }
+      ]
+    }
   }
 );
