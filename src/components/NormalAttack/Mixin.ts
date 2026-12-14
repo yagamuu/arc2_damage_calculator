@@ -7,6 +7,11 @@ import * as formOptions from "@/domain/formOptions";
 import type { Side, StateCheckboxInterface } from "@/types";
 import { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
 
+const linkedSideOf = (key: Side) => ({
+  input: store.state.unitData[key],
+  checkbox: store.state.checkbox[key]
+});
+
 export const Mixin = defineComponent({
   data() {
     return {
@@ -30,20 +35,23 @@ export const Mixin = defineComponent({
       store.swapUnitDataAction();
     },
     setUnitName(unitName: string, key: Side) {
-      store.setUnitNameAction(unitName, key);
-      this.updateLvAndCheckboxFromUnitName(key);
-      this.updateParam(key);
+      const updated = normalAttack.selectNormalAttackUnit(
+        linkedSideOf(key),
+        unitName
+      );
+      Object.assign(store.state.unitData[key], updated.input);
+      Object.assign(store.state.checkbox[key], updated.checkbox);
     },
     setLv(lv: number, key: Side) {
-      store.setLvAction(lv, key);
-      if (store.state.checkbox[key].appearanceLv == false) {
-        store.setAppearanceLvAction(lv, key);
-      }
-      this.updateParam(key);
+      const updated = normalAttack.updateNormalAttackLv(linkedSideOf(key), lv);
+      Object.assign(store.state.unitData[key], updated);
     },
     setAppearanceLv(appearanceLv: number, key: Side) {
-      store.setAppearanceLvAction(appearanceLv, key);
-      this.updateParam(key);
+      const updated = normalAttack.updateNormalAttackAppearanceLv(
+        linkedSideOf(key),
+        appearanceLv
+      );
+      Object.assign(store.state.unitData[key], updated);
     },
     setAppearanceLvCheckbox(appearanceLv: boolean, key: Side) {
       store.setAppearanceLvCheckboxAction(appearanceLv, key);
@@ -149,76 +157,6 @@ export const Mixin = defineComponent({
       defense: StateCheckboxInterface
     ) {
       store.setCheckboxAllAction(attack, defense);
-    },
-    updateParam(key: Side) {
-      const unitData = masterData.findUnit(store.state.unitData[key].unitName);
-      if (unitData === undefined) {
-        return;
-      }
-      const classData = masterData.findClass(unitData.className);
-      if (classData === undefined) {
-        return;
-      }
-      if (store.state.checkbox[key].baseAttack === false) {
-        const baseAttack = parameter.calcParameter(
-          classData.baseAttack,
-          store.state.unitData[key].appearanceLv,
-          classData.hasAppearanceLvAttackBonus,
-          store.state.unitData[key].lv,
-          classData.growAttack
-        );
-        store.setBaseAttackAction(parameter.fixValue(baseAttack, 1, 2499), key);
-      }
-      if (store.state.checkbox[key].baseDefense === false) {
-        const baseDefense = parameter.calcParameter(
-          classData.baseDefense,
-          store.state.unitData[key].appearanceLv,
-          classData.hasAppearanceLvDefenseBonus,
-          store.state.unitData[key].lv,
-          classData.growDefense
-        );
-        store.setBaseDefenseAction(
-          parameter.fixValue(baseDefense, 1, 2499),
-          key
-        );
-      }
-
-      if (
-        classData.counterLv3 &&
-        store.state.unitData[key].lv >= classData.counterLv3
-      ) {
-        store.setCounterLvAction(3, key);
-      } else if (
-        classData.counterLv2 &&
-        store.state.unitData[key].lv >= classData.counterLv2
-      ) {
-        store.setCounterLvAction(2, key);
-      } else if (
-        classData.counterLv1 &&
-        store.state.unitData[key].lv >= classData.counterLv1
-      ) {
-        store.setCounterLvAction(1, key);
-      } else {
-        store.setCounterLvAction(0, key);
-      }
-    },
-    updateLvAndCheckboxFromUnitName(key: Side) {
-      const unitName = store.state.unitData[key].unitName;
-      const unitData = masterData.findUnit(unitName);
-
-      const initUnitLv = unitData?.bookLv
-        ? unitData.bookLv
-        : masterData.findInitialLv(unitName);
-
-      if (!initUnitLv) {
-        return;
-      }
-
-      store.setLvAction(initUnitLv, key);
-      store.setAppearanceLvAction(initUnitLv, key);
-
-      const isCheckAppearAppearanceLv = unitData?.bookLv ? false : true;
-      store.setAppearanceLvCheckboxAction(isCheckAppearAppearanceLv, key);
     },
     updateDamageResult() {
       const attackUnitData = masterData.findUnit(

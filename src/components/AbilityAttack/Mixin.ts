@@ -9,6 +9,11 @@ import {
   AbilityAttackStateCheckboxInterface
 } from "@/types/AbilityAttack/State";
 
+const linkedSideOf = (key: Side) => ({
+  input: store.state.unitData[key],
+  checkbox: store.state.checkbox[key]
+});
+
 export const Mixin = defineComponent({
   data() {
     return {
@@ -74,9 +79,12 @@ export const Mixin = defineComponent({
       store.swapUnitDataAction();
     },
     setUnitName(unitName: string, key: Side) {
-      store.setUnitNameAction(unitName, key);
-      this.updateLvAndCheckboxFromUnitName(key);
-      this.updateParam(key);
+      const updated = abilityAttack.selectAbilityAttackUnit(
+        linkedSideOf(key),
+        unitName
+      );
+      Object.assign(store.state.unitData[key], updated.input);
+      Object.assign(store.state.checkbox[key], updated.checkbox);
 
       if (key === "attack") {
         this.setAbilityName(this.abilityList[0], "attack");
@@ -89,15 +97,18 @@ export const Mixin = defineComponent({
       store.setAbilityLvAction(abilityLv, key);
     },
     setLv(lv: number, key: Side) {
-      store.setLvAction(lv, key);
-      if (store.state.checkbox[key].appearanceLv == false) {
-        store.setAppearanceLvAction(lv, key);
-      }
-      this.updateParam(key);
+      const updated = abilityAttack.updateAbilityAttackLv(
+        linkedSideOf(key),
+        lv
+      );
+      Object.assign(store.state.unitData[key], updated);
     },
     setAppearanceLv(appearanceLv: number, key: Side) {
-      store.setAppearanceLvAction(appearanceLv, key);
-      this.updateParam(key);
+      const updated = abilityAttack.updateAbilityAttackAppearanceLv(
+        linkedSideOf(key),
+        appearanceLv
+      );
+      Object.assign(store.state.unitData[key], updated);
     },
     setAppearanceLvCheckbox(appearanceLv: boolean, key: Side) {
       store.setAppearanceLvCheckboxAction(appearanceLv, key);
@@ -191,68 +202,6 @@ export const Mixin = defineComponent({
       defense: AbilityAttackStateCheckboxInterface
     ) {
       store.setCheckboxAllAction(attack, defense);
-    },
-    updateLvAndCheckboxFromUnitName(key: Side) {
-      const unitName = store.state.unitData[key].unitName;
-      const unitData = masterData.findUnit(unitName);
-
-      if (unitData?.bookLv) {
-        store.setLvAction(unitData.bookLv, key);
-        store.setAppearanceLvAction(unitData.bookLv, key);
-        store.setAppearanceLvCheckboxAction(false, key);
-        return;
-      }
-
-      const initUnitLv = masterData.findInitialLv(unitName);
-      if (!initUnitLv) {
-        return;
-      }
-      store.setLvAction(initUnitLv, key);
-      store.setAppearanceLvAction(initUnitLv, key);
-      store.setAppearanceLvCheckboxAction(true, key);
-    },
-    updateParam(key: Side) {
-      const unitData = masterData.findUnit(store.state.unitData[key].unitName);
-      if (unitData === undefined) {
-        return;
-      }
-      const classData = masterData.findClass(unitData.className);
-      if (classData === undefined) {
-        return;
-      }
-      if (store.state.checkbox[key].baseAttack === false) {
-        const baseAttack = parameter.calcParameter(
-          classData.baseAttack,
-          store.state.unitData[key].appearanceLv,
-          classData.hasAppearanceLvAttackBonus,
-          store.state.unitData[key].lv,
-          classData.growAttack
-        );
-        store.setBaseAttackAction(parameter.fixValue(baseAttack, 1, 2499), key);
-      }
-      if (store.state.checkbox[key].baseDefense === false) {
-        const baseDefense = parameter.calcParameter(
-          classData.baseDefense,
-          store.state.unitData[key].appearanceLv,
-          classData.hasAppearanceLvDefenseBonus,
-          store.state.unitData[key].lv,
-          classData.growDefense
-        );
-        store.setBaseDefenseAction(
-          parameter.fixValue(baseDefense, 1, 2499),
-          key
-        );
-      }
-      if (store.state.checkbox[key].baseMagic === false) {
-        const baseMagic = parameter.calcParameter(
-          classData.baseMagic,
-          store.state.unitData[key].appearanceLv,
-          classData.hasAppearanceLvMagicBonus,
-          store.state.unitData[key].lv,
-          classData.growMagic
-        );
-        store.setBaseMagicAction(parameter.fixValue(baseMagic, 1, 2499), key);
-      }
     },
     updateDamageResult() {
       const attackUnitData = masterData.findUnit(
