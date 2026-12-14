@@ -81,15 +81,6 @@ export default {
     this.state.unitData.attack = attack;
     this.state.unitData.defense = defense;
   },
-  setUnitNameAction(unitName: string, key: Side) {
-    this.state.unitData[key].unitName = unitName;
-  },
-  setLvAction(lv: number, key: Side) {
-    this.state.unitData[key].lv = lv;
-  },
-  setAppearanceLvAction(appearanceLv: number, key: Side) {
-    this.state.unitData[key].appearanceLv = appearanceLv;
-  },
   setBaseAttackAction(baseAttack: number, key: Side) {
     this.state.unitData[key].baseAttack = baseAttack;
   },

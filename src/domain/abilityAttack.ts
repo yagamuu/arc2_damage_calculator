@@ -1,3 +1,16 @@
+import type {
+  AbilityAttackStateUnitData,
+  AbilityAttackStateCheckboxInterface
+} from "@/types/AbilityAttack/State";
+import {
+  applyInitialLv,
+  applyLv,
+  calculateAutoBaseParameter,
+  findClassOfUnit,
+  recalculateBaseAttackAndDefense,
+  type LinkedSide
+} from "./linkedInput";
+
 /**
  * 初期化ダメージ配列(特殊能力)を取得
  * @return {number[]} ダメージ配列
@@ -64,3 +77,57 @@ export const calcAbilityDamage = (
   }
   return damageResult;
 };
+
+type AbilityAttackSide = LinkedSide<
+  AbilityAttackStateUnitData,
+  AbilityAttackStateCheckboxInterface
+>;
+
+const recalculateLinkedParameters = (
+  side: AbilityAttackSide
+): AbilityAttackStateUnitData => {
+  const classData = findClassOfUnit(side.input.unitName);
+  if (!classData) {
+    return side.input;
+  }
+  return {
+    ...recalculateBaseAttackAndDefense(side.input, side.checkbox, classData),
+    baseMagic: side.checkbox.baseMagic
+      ? side.input.baseMagic
+      : calculateAutoBaseParameter(
+          classData.baseMagic,
+          classData.hasAppearanceLvMagicBonus,
+          classData.growMagic,
+          side.input
+        )
+  };
+};
+
+export const selectAbilityAttackUnit = (
+  side: AbilityAttackSide,
+  unitName: string
+): AbilityAttackSide => {
+  const withInitialLv = applyInitialLv({
+    ...side,
+    input: { ...side.input, unitName }
+  });
+  return {
+    ...withInitialLv,
+    input: recalculateLinkedParameters(withInitialLv)
+  };
+};
+
+export const updateAbilityAttackLv = (
+  side: AbilityAttackSide,
+  lv: number
+): AbilityAttackStateUnitData =>
+  recalculateLinkedParameters({ ...side, input: applyLv(side, lv) });
+
+export const updateAbilityAttackAppearanceLv = (
+  side: AbilityAttackSide,
+  appearanceLv: number
+): AbilityAttackStateUnitData =>
+  recalculateLinkedParameters({
+    ...side,
+    input: { ...side.input, appearanceLv }
+  });

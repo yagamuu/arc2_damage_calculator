@@ -1,3 +1,13 @@
+import type { ClassData, StateCheckboxInterface } from "@/types";
+import type { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
+import {
+  applyInitialLv,
+  applyLv,
+  findClassOfUnit,
+  recalculateBaseAttackAndDefense,
+  type LinkedSide
+} from "./linkedInput";
+
 // チャージ補正
 export const chargePowList = [
   1,
@@ -272,3 +282,66 @@ export const skillPatternProbability = (
   }
   return skillPattern[skillLv][index];
 };
+
+type NormalAttackSide = LinkedSide<
+  NormalAttackStateUnitData,
+  StateCheckboxInterface
+>;
+
+export const calculateCounterLv = (
+  classData: ClassData,
+  lv: number
+): number => {
+  if (classData.counterLv3 && lv >= classData.counterLv3) {
+    return 3;
+  }
+  if (classData.counterLv2 && lv >= classData.counterLv2) {
+    return 2;
+  }
+  if (classData.counterLv1 && lv >= classData.counterLv1) {
+    return 1;
+  }
+  return 0;
+};
+
+const recalculateLinkedParameters = (
+  side: NormalAttackSide
+): NormalAttackStateUnitData => {
+  const classData = findClassOfUnit(side.input.unitName);
+  if (!classData) {
+    return side.input;
+  }
+  return {
+    ...recalculateBaseAttackAndDefense(side.input, side.checkbox, classData),
+    counterLv: calculateCounterLv(classData, side.input.lv)
+  };
+};
+
+export const selectNormalAttackUnit = (
+  side: NormalAttackSide,
+  unitName: string
+): NormalAttackSide => {
+  const withInitialLv = applyInitialLv({
+    ...side,
+    input: { ...side.input, unitName }
+  });
+  return {
+    ...withInitialLv,
+    input: recalculateLinkedParameters(withInitialLv)
+  };
+};
+
+export const updateNormalAttackLv = (
+  side: NormalAttackSide,
+  lv: number
+): NormalAttackStateUnitData =>
+  recalculateLinkedParameters({ ...side, input: applyLv(side, lv) });
+
+export const updateNormalAttackAppearanceLv = (
+  side: NormalAttackSide,
+  appearanceLv: number
+): NormalAttackStateUnitData =>
+  recalculateLinkedParameters({
+    ...side,
+    input: { ...side.input, appearanceLv }
+  });
