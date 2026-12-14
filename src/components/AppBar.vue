@@ -13,12 +13,12 @@
     <v-btn
       color="primary"
       variant="elevated"
-      @click.stop="dialog = true"
+      @click.stop="isDialogOpen = true"
       class="ml-3"
     >
       クレジット
     </v-btn>
-    <v-dialog v-model="dialog" max-width="640">
+    <v-dialog v-model="isDialogOpen" max-width="640">
       <v-card>
         <v-card-title class="text-headline-medium">クレジット</v-card-title>
 
@@ -41,7 +41,11 @@
         <v-card-actions>
           <v-spacer></v-spacer>
 
-          <v-btn color="green-darken-1" variant="text" @click="dialog = false">
+          <v-btn
+            color="green-darken-1"
+            variant="text"
+            @click="isDialogOpen = false"
+          >
             閉じる
           </v-btn>
         </v-card-actions>
@@ -50,30 +54,16 @@
   </v-app-bar>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
+<script setup lang="ts">
+import { ref, computed } from "vue";
 import { useTheme } from "vuetify";
 
-export default defineComponent({
-  components: {},
-  // Vuetify 3 以降はテーマを $vuetify から切り替えられず、composable の useTheme() を使う
-  setup() {
-    return { theme: useTheme() };
-  },
-  data() {
-    return {
-      dialog: false
-    };
-  },
-  computed: {
-    isDarkTheme: {
-      get(): boolean {
-        return this.theme.global.name.value === "dark";
-      },
-      set(value: boolean) {
-        this.theme.change(value ? "dark" : "light");
-      }
-    }
+const isDialogOpen = ref(false);
+const theme = useTheme();
+const isDarkTheme = computed({
+  get: () => theme.global.name.value === "dark",
+  set: (isDark: boolean) => {
+    theme.change(isDark ? "dark" : "light");
   }
 });
 </script>

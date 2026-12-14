@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-expansion-panels v-model="open" multiple>
+    <v-expansion-panels v-model="openPanels" multiple>
       <v-expansion-panel v-for="(panel, i) in panels" :key="i" :value="i">
         <v-expansion-panel-title>{{ panel.header }}</v-expansion-panel-title>
         <v-expansion-panel-text>
@@ -11,22 +11,15 @@
   </v-container>
 </template>
 
-<script lang="ts">
-import { defineComponent, markRaw } from "vue";
+<script setup lang="ts">
+import { ref } from "vue";
 import InputData from "./NormalAttack/InputData.vue";
 import Description from "./NormalAttack/Description.vue";
 
-export default defineComponent({
-  components: { InputData, Description },
-  data() {
-    return {
-      open: [0],
-      panels: [
-        // data() の値は reactive になるため、コンポーネント自体は markRaw で除外する
-        { header: "データ入力", component: markRaw(InputData) },
-        { header: "データ詳細", component: markRaw(Description) }
-      ]
-    };
-  }
-});
+const openPanels = ref([0]);
+// reactive にしない定数なので、コンポーネントを markRaw で包む必要がない
+const panels = [
+  { header: "データ入力", component: InputData },
+  { header: "データ詳細", component: Description }
+];
 </script>

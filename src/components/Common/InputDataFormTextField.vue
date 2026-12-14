@@ -5,7 +5,7 @@
         <v-checkbox
           class="flex-grow-0 mt-0"
           v-bind="activatorProps"
-          v-model="inputDataCheckbox"
+          v-model="isManualInput"
           density="compact"
         ></v-checkbox>
       </template>
@@ -15,10 +15,10 @@
       <template v-slot:activator="{ props: activatorProps }">
         <v-text-field
           :label="label"
-          v-model="inputData"
-          @keydown="validateForm"
-          @keyup="validateForm"
-          @blur="validateForm"
+          v-model="inputValue"
+          @keydown="clampTypedValue"
+          @keyup="clampTypedValue"
+          @blur="clampTypedValue"
           type="number"
           :min="min"
           :max="max"
@@ -33,62 +33,58 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
+<script setup lang="ts">
+import { computed } from "vue";
 
-export default defineComponent({
-  components: {},
-  props: {
-    hasCheckbox: { type: Boolean, default: false },
-    checkboxTooltip: { type: String, default: "" },
-    label: { type: String, default: "" },
-    min: { type: Number, default: 0 },
-    max: { type: Number, default: 0 },
-    messages: { type: String, default: "" },
-    tooltip: { type: String, default: "" },
-    value: { type: Number, default: 0 },
-    checkbox: { type: Boolean, default: false }
-  },
-  emits: ["update:value", "update:checkbox"],
-  data() {
-    return {
-      enabled: false
-    };
-  },
-  computed: {
-    isDisabled(): boolean {
-      return this.hasCheckbox === true && this.inputDataCheckbox === false;
-    },
-    inputData: {
-      get(): number {
-        return this.value;
-      },
-      set(value: number) {
-        this.$emit("update:value", value);
-      }
-    },
-    inputDataCheckbox: {
-      get(): boolean {
-        return this.checkbox;
-      },
-      set(value: boolean) {
-        this.$emit("update:checkbox", value);
-      }
-    }
-  },
-  methods: {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    validateForm(event: any) {
-      if (event.target.value > this.max) {
-        event.target.value = this.max;
-        event.preventDefault();
-      }
+const {
+  hasCheckbox = false,
+  checkboxTooltip = "",
+  label = "",
+  min = 0,
+  max = 0,
+  messages = "",
+  tooltip = "",
+  value = 0,
+  checkbox = false
+} = defineProps<{
+  hasCheckbox?: boolean;
+  checkboxTooltip?: string;
+  label?: string;
+  min?: number;
+  max?: number;
+  messages?: string;
+  tooltip?: string;
+  value?: number;
+  checkbox?: boolean;
+}>();
 
-      if (event.target.value < this.min) {
-        event.target.value = this.min;
-        event.preventDefault();
-      }
-    }
-  }
+const emit = defineEmits<{
+  "update:value": [value: number];
+  "update:checkbox": [checkbox: boolean];
+}>();
+
+const isDisabled = computed(() => hasCheckbox && !checkbox);
+
+// v-text-field は type="number" でも入力中の文字列を渡してくるため、数値にしてから親へ渡す
+// （vuetify 4.3.4 の VTextField は onInput で input 要素の value をそのまま model に入れる）
+const inputValue = computed({
+  get: () => value,
+  set: (typedValue: string | number) => emit("update:value", Number(typedValue))
 });
+const isManualInput = computed({
+  get: () => checkbox,
+  set: (isChecked: boolean) => emit("update:checkbox", isChecked)
+});
+
+const clampTypedValue = (event: Event) => {
+  const input = event.target as HTMLInputElement;
+  if (Number(input.value) > max) {
+    input.value = String(max);
+    event.preventDefault();
+  }
+  if (Number(input.value) < min) {
+    input.value = String(min);
+    event.preventDefault();
+  }
+};
 </script>
