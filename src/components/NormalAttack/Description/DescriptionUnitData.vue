@@ -5,7 +5,7 @@
       >{{ title }}</v-card-title
     >
     <v-divider></v-divider>
-    <v-list density="compact">
+    <v-list v-if="unitData" density="compact">
       <v-list-item>
         <div class="d-flex">
           <div class="w-50">ユニット名</div>
@@ -194,7 +194,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, type PropType } from "vue";
+import type { Side } from "@/types";
 import store from "../store";
 import * as masterData from "@/domain/masterData";
 import * as parameter from "@/domain/parameter";
@@ -202,11 +203,7 @@ import * as parameter from "@/domain/parameter";
 export default defineComponent({
   components: {},
   props: {
-    target: {
-      type: String,
-      required: true,
-      validator: (value: string) => ["attack", "defense"].indexOf(value) !== -1
-    }
+    target: { type: String as PropType<Side>, required: true }
   },
   data() {
     return {
@@ -215,23 +212,23 @@ export default defineComponent({
   },
   computed: {
     unitData() {
-      return masterData.unitData(
+      return masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
     },
     classData() {
-      return masterData.classData(this.unitData.className);
+      return this.unitData && masterData.findClass(this.unitData.className);
     },
     hp() {
       if (this.classData === undefined) {
         return 0;
       }
       return parameter.calcParameter(
-        this.classData?.baseHitPoint,
+        this.classData.baseHitPoint,
         store.state.unitData[this.target].appearanceLv,
-        this.classData?.hasAppearanceLvHitPointBonus,
+        this.classData.hasAppearanceLvHitPointBonus,
         store.state.unitData[this.target].lv,
-        this.classData?.growHitPoint
+        this.classData.growHitPoint
       );
     },
     mp() {
@@ -241,12 +238,15 @@ export default defineComponent({
       return parameter.calcParameter(
         this.classData.baseMagicPoint,
         store.state.unitData[this.target].appearanceLv,
-        this.classData?.hasAppearanceLvMagicPointBonus,
+        this.classData.hasAppearanceLvMagicPointBonus,
         store.state.unitData[this.target].lv,
-        this.classData?.growMagicPoint
+        this.classData.growMagicPoint
       );
     },
     attack() {
+      if (this.unitData === undefined) {
+        return 0;
+      }
       return (
         parameter.fixValue(
           this.sharedState.unitData[this.target].baseAttack *
@@ -257,6 +257,9 @@ export default defineComponent({
       );
     },
     defense() {
+      if (this.unitData === undefined) {
+        return 0;
+      }
       return (
         parameter.fixValue(
           this.sharedState.unitData[this.target].baseDefense *
@@ -267,7 +270,7 @@ export default defineComponent({
       );
     },
     agility() {
-      if (this.classData === undefined) {
+      if (this.unitData === undefined || this.classData === undefined) {
         return 0;
       }
       const baseAgility = parameter.calcParameter(
@@ -275,7 +278,7 @@ export default defineComponent({
         store.state.unitData[this.target].appearanceLv,
         false,
         store.state.unitData[this.target].lv,
-        this.classData?.growAgility
+        this.classData.growAgility
       );
       return (baseAgility + this.unitData.basicAgilityModifier) / 5;
     },

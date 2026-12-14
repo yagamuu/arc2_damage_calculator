@@ -1,5 +1,5 @@
 import { reactive } from "vue";
-import { StateCheckboxInterface } from "@/types";
+import type { Side, StateCheckboxInterface } from "@/types";
 import {
   NormalAttackStateUnitData,
   NormalAttackStateInterface
@@ -81,91 +81,91 @@ export default {
     this.state.unitData.attack = attack;
     this.state.unitData.defense = defense;
   },
-  setUnitNameAction(unitName: string, key: string) {
+  setUnitNameAction(unitName: string, key: Side) {
     this.state.unitData[key].unitName = unitName;
   },
-  setLvAction(lv: number, key: string) {
+  setLvAction(lv: number, key: Side) {
     this.state.unitData[key].lv = lv;
   },
-  setAppearanceLvAction(appearanceLv: number, key: string) {
+  setAppearanceLvAction(appearanceLv: number, key: Side) {
     this.state.unitData[key].appearanceLv = appearanceLv;
   },
-  setBaseAttackAction(baseAttack: number, key: string) {
+  setBaseAttackAction(baseAttack: number, key: Side) {
     this.state.unitData[key].baseAttack = baseAttack;
   },
-  setBaseDefenseAction(baseDefense: number, key: string) {
+  setBaseDefenseAction(baseDefense: number, key: Side) {
     this.state.unitData[key].baseDefense = baseDefense;
   },
-  setDebuffAction(debuff: number, key: string) {
+  setDebuffAction(debuff: number, key: Side) {
     this.state.unitData[key].debuff = debuff;
   },
-  setAttackBuffAction(attackBuff: number, key: string) {
+  setAttackBuffAction(attackBuff: number, key: Side) {
     this.state.unitData[key].attackBuff = attackBuff;
   },
-  setDefenseBuffAction(defenseBuff: number, key: string) {
+  setDefenseBuffAction(defenseBuff: number, key: Side) {
     this.state.unitData[key].defenseBuff = defenseBuff;
   },
-  setIsWeakEnemyAction(isWeakEnemy: boolean, key: string) {
+  setIsWeakEnemyAction(isWeakEnemy: boolean, key: Side) {
     this.state.unitData[key].isWeakEnemy = isWeakEnemy;
   },
-  setIsPoisonAction(isPoison: boolean, key: string) {
+  setIsPoisonAction(isPoison: boolean, key: Side) {
     this.state.unitData[key].isPoison = isPoison;
   },
-  setIsNoWeaponAction(isNoWeapon: boolean, key: string) {
+  setIsNoWeaponAction(isNoWeapon: boolean, key: Side) {
     this.state.unitData[key].isNoWeapon = isNoWeapon;
   },
-  setIsNoArmorAction(isNoArmor: boolean, key: string) {
+  setIsNoArmorAction(isNoArmor: boolean, key: Side) {
     this.state.unitData[key].isNoArmor = isNoArmor;
   },
-  setIsCriticalAction(isCritical: boolean, key: string) {
+  setIsCriticalAction(isCritical: boolean, key: Side) {
     this.state.unitData[key].isCritical = isCritical;
   },
-  setIsBonusToFlyableAction(isBonusToFlyable: boolean, key: string) {
+  setIsBonusToFlyableAction(isBonusToFlyable: boolean, key: Side) {
     this.state.unitData[key].isBonusToFlyable = isBonusToFlyable;
   },
-  setWeaponAttackAction(weaponAttack: number, key: string) {
+  setWeaponAttackAction(weaponAttack: number, key: Side) {
     this.state.unitData[key].weaponAttack = weaponAttack;
   },
-  setWeaponElementAction(weaponElement: number, key: string) {
+  setWeaponElementAction(weaponElement: number, key: Side) {
     this.state.unitData[key].weaponElement = weaponElement;
   },
-  setEquipmentAttackAction(equipmentAttack: number, key: string) {
+  setEquipmentAttackAction(equipmentAttack: number, key: Side) {
     this.state.unitData[key].equipmentAttack = equipmentAttack;
   },
-  setEquipmentSlayerAction(equipmentSlayer: number, key: string) {
+  setEquipmentSlayerAction(equipmentSlayer: number, key: Side) {
     this.state.unitData[key].equipmentSlayer = equipmentSlayer;
   },
-  setArmorDefense1Action(armorDefense1: number, key: string) {
+  setArmorDefense1Action(armorDefense1: number, key: Side) {
     this.state.unitData[key].armorDefense1 = armorDefense1;
   },
-  setArmorDefense2Action(armorDefense2: number, key: string) {
+  setArmorDefense2Action(armorDefense2: number, key: Side) {
     this.state.unitData[key].armorDefense2 = armorDefense2;
   },
-  setEquipmentDefenseAction(equipmentDefense: number, key: string) {
+  setEquipmentDefenseAction(equipmentDefense: number, key: Side) {
     this.state.unitData[key].equipmentDefense = equipmentDefense;
   },
-  setEquipmentGuardAction(equipmentGuard: number, key: string) {
+  setEquipmentGuardAction(equipmentGuard: number, key: Side) {
     this.state.unitData[key].equipmentGuard = equipmentGuard;
   },
-  setWeaponSkillLvAction(weaponSkillLv: number, key: string) {
+  setWeaponSkillLvAction(weaponSkillLv: number, key: Side) {
     this.state.unitData[key].weaponSkillLv = weaponSkillLv;
   },
-  setCounterLvAction(counterLv: number, key: string) {
+  setCounterLvAction(counterLv: number, key: Side) {
     this.state.unitData[key].counterLv = counterLv;
   },
-  setChargeAction(charge: number, key: string) {
+  setChargeAction(charge: number, key: Side) {
     this.state.unitData[key].charge = charge;
   },
-  setDirectionAction(direction: number, key: string) {
+  setDirectionAction(direction: number, key: Side) {
     this.state.unitData[key].direction = direction;
   },
-  setIsDyingAction(isDying: boolean, key: string) {
+  setIsDyingAction(isDying: boolean, key: Side) {
     this.state.unitData[key].isDying = isDying;
   },
-  setIsWeakElementAction(isWeakElement: boolean, key: string) {
+  setIsWeakElementAction(isWeakElement: boolean, key: Side) {
     this.state.unitData[key].isWeakElement = isWeakElement;
   },
-  setIsResistElementAction(isResistElement: boolean, key: string) {
+  setIsResistElementAction(isResistElement: boolean, key: Side) {
     this.state.unitData[key].isResistElement = isResistElement;
   },
   setCheckboxAllAction(
@@ -175,19 +175,19 @@ export default {
     this.state.checkbox.attack = attack;
     this.state.checkbox.defense = defense;
   },
-  setAppearanceLvCheckboxAction(appearanceLv: boolean, key: string) {
+  setAppearanceLvCheckboxAction(appearanceLv: boolean, key: Side) {
     this.state.checkbox[key].appearanceLv = appearanceLv;
   },
-  setBaseAttackCheckboxAction(baseAttack: boolean, key: string) {
+  setBaseAttackCheckboxAction(baseAttack: boolean, key: Side) {
     this.state.checkbox[key].baseAttack = baseAttack;
   },
-  setBaseDefenseCheckboxAction(baseDefense: boolean, key: string) {
+  setBaseDefenseCheckboxAction(baseDefense: boolean, key: Side) {
     this.state.checkbox[key].baseDefense = baseDefense;
   },
   setDamageResultAction(damageResult: number[][]) {
     this.state.damageResult = damageResult;
   },
-  setIsCounter(isCounter: boolean, key: string) {
+  setIsCounter(isCounter: boolean, key: Side) {
     this.state.unitData[key].isCounter = isCounter;
   }
 };
