@@ -380,7 +380,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, type PropType } from "vue";
+import type { Side } from "@/types";
 import InputDataFormTextField from "@/components/Common/InputDataFormTextField.vue";
 import * as formOptions from "@/domain/formOptions";
 import * as parameter from "@/domain/parameter";
@@ -391,11 +392,7 @@ export default defineComponent({
   mixins: [Mixin],
   components: { InputDataFormTextField },
   props: {
-    target: {
-      type: String,
-      required: true,
-      validator: (value: string) => ["attack", "defense"].indexOf(value) !== -1
-    }
+    target: { type: String as PropType<Side>, required: true }
   },
   computed: {
     title() {
@@ -413,7 +410,7 @@ export default defineComponent({
       return formOptions;
     },
     baseAttackMessage() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -421,10 +418,10 @@ export default defineComponent({
         return "修正値x？";
       }
 
-      return "修正値x" + unitData?.basicAttackModifier;
+      return "修正値x" + unitData.basicAttackModifier;
     },
     baseDefenseMessage() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -432,10 +429,10 @@ export default defineComponent({
         return "修正値x？";
       }
 
-      return "修正値x" + unitData?.basicDefenseModifier;
+      return "修正値x" + unitData.basicDefenseModifier;
     },
     isEquipableArmor() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -458,7 +455,7 @@ export default defineComponent({
       return true;
     },
     isAbleManipResistElement() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData.defense.unitName
       );
 
@@ -477,7 +474,7 @@ export default defineComponent({
       return true;
     },
     attackElement() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData.attack.unitName
       );
       return this.sharedState.unitData.attack.weaponElement !== 0 &&

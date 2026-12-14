@@ -3,11 +3,7 @@ import store from "./store";
 import * as parameter from "@/domain/parameter";
 import * as abilityAttack from "@/domain/abilityAttack";
 import * as masterData from "@/domain/masterData";
-import unitDataList from "@/assets/unitData.json";
-import classDataList from "@/assets/classData.json";
-import initUnitLvList from "@/assets/initUnitLv.json";
-import abilityDataList from "@/assets/abilityData.json";
-import { ClassData } from "@/types";
+import type { Side } from "@/types";
 import {
   AbilityAttackStateUnitData,
   AbilityAttackStateCheckboxInterface
@@ -18,12 +14,8 @@ export const Mixin = defineComponent({
     return {
       privateState: {},
       sharedState: store.state,
-      unitDataList: unitDataList,
-      unitNameList: [...unitDataList].map(value => value.name),
-      classDataList: classDataList as Array<ClassData>,
-      initUnitLvList: initUnitLvList,
-      abilityDataList: abilityDataList,
-      abilityNameList: [...abilityDataList].map(value => value.name)
+      unitNameList: masterData.unitNames,
+      abilityNameList: masterData.abilityNames
     };
   },
   computed: {
@@ -31,10 +23,17 @@ export const Mixin = defineComponent({
       if (this.sharedState.unitData.attack.unitName === "ヂークベック") {
         return this.abilityNameList;
       }
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData.attack.unitName
       );
-      const classData = masterData.classData(unitData.className);
+      // ユニット・クラスが見つからないときも、末尾の「該当する能力が無ければ全能力」と同じ扱いにする
+      if (unitData === undefined) {
+        return this.abilityNameList;
+      }
+      const classData = masterData.findClass(unitData.className);
+      if (classData === undefined) {
+        return this.abilityNameList;
+      }
 
       const list = [
         unitData.abilityName1,
@@ -74,7 +73,7 @@ export const Mixin = defineComponent({
     swapUnitData() {
       store.swapUnitDataAction();
     },
-    setUnitName(unitName: string, key: string) {
+    setUnitName(unitName: string, key: Side) {
       store.setUnitNameAction(unitName, key);
       this.updateLvAndCheckboxFromUnitName(key);
       this.updateParam(key);
@@ -83,99 +82,99 @@ export const Mixin = defineComponent({
         this.setAbilityName(this.abilityList[0], "attack");
       }
     },
-    setAbilityName(abilityName: string, key: string) {
+    setAbilityName(abilityName: string, key: Side) {
       store.setAbilityNameAction(abilityName, key);
     },
-    setAbilityLv(abilityLv: number, key: string) {
+    setAbilityLv(abilityLv: number, key: Side) {
       store.setAbilityLvAction(abilityLv, key);
     },
-    setLv(lv: number, key: string) {
+    setLv(lv: number, key: Side) {
       store.setLvAction(lv, key);
       if (store.state.checkbox[key].appearanceLv == false) {
         store.setAppearanceLvAction(lv, key);
       }
       this.updateParam(key);
     },
-    setAppearanceLv(appearanceLv: number, key: string) {
+    setAppearanceLv(appearanceLv: number, key: Side) {
       store.setAppearanceLvAction(appearanceLv, key);
       this.updateParam(key);
     },
-    setAppearanceLvCheckbox(appearanceLv: boolean, key: string) {
+    setAppearanceLvCheckbox(appearanceLv: boolean, key: Side) {
       store.setAppearanceLvCheckboxAction(appearanceLv, key);
     },
-    setBaseAttack(baseAttack: number, key: string) {
+    setBaseAttack(baseAttack: number, key: Side) {
       store.setBaseAttackAction(baseAttack, key);
     },
-    setBaseAttackCheckbox(baseAttack: boolean, key: string) {
+    setBaseAttackCheckbox(baseAttack: boolean, key: Side) {
       store.setBaseAttackCheckboxAction(baseAttack, key);
     },
-    setBaseDefense(baseDefense: number, key: string) {
+    setBaseDefense(baseDefense: number, key: Side) {
       store.setBaseDefenseAction(baseDefense, key);
     },
-    setBaseDefenseCheckbox(baseDefense: boolean, key: string) {
+    setBaseDefenseCheckbox(baseDefense: boolean, key: Side) {
       store.setBaseDefenseCheckboxAction(baseDefense, key);
     },
-    setBaseMagic(baseMagic: number, key: string) {
+    setBaseMagic(baseMagic: number, key: Side) {
       store.setBaseMagicAction(baseMagic, key);
     },
-    setBaseMagicCheckbox(baseMagic: boolean, key: string) {
+    setBaseMagicCheckbox(baseMagic: boolean, key: Side) {
       store.setBaseMagicCheckboxAction(baseMagic, key);
     },
-    setDebuff(debuff: number, key: string) {
+    setDebuff(debuff: number, key: Side) {
       store.setDebuffAction(debuff, key);
     },
-    setAttackBuff(attackBuff: number, key: string) {
+    setAttackBuff(attackBuff: number, key: Side) {
       store.setAttackBuffAction(attackBuff, key);
     },
-    setDefenseBuff(defenseBuff: number, key: string) {
+    setDefenseBuff(defenseBuff: number, key: Side) {
       store.setDefenseBuffAction(defenseBuff, key);
     },
-    setMagicBuff(magicBuff: number, key: string) {
+    setMagicBuff(magicBuff: number, key: Side) {
       store.setMagicBuffAction(magicBuff, key);
     },
-    setIsWeakEnemy(isWeakEnemy: boolean, key: string) {
+    setIsWeakEnemy(isWeakEnemy: boolean, key: Side) {
       store.setIsWeakEnemyAction(isWeakEnemy, key);
     },
-    setIsPoison(isPoison: boolean, key: string) {
+    setIsPoison(isPoison: boolean, key: Side) {
       store.setIsPoisonAction(isPoison, key);
     },
-    setIsNoWeapon(isNoWeapon: boolean, key: string) {
+    setIsNoWeapon(isNoWeapon: boolean, key: Side) {
       store.setIsNoWeaponAction(isNoWeapon, key);
     },
-    setIsNoArmor(isNoArmor: boolean, key: string) {
+    setIsNoArmor(isNoArmor: boolean, key: Side) {
       store.setIsNoArmorAction(isNoArmor, key);
     },
-    setWeaponAttack(weaponAttack: number, key: string) {
+    setWeaponAttack(weaponAttack: number, key: Side) {
       store.setWeaponAttackAction(weaponAttack, key);
     },
-    setEquipmentAttack(equipmentAttack: number, key: string) {
+    setEquipmentAttack(equipmentAttack: number, key: Side) {
       store.setEquipmentAttackAction(equipmentAttack, key);
     },
-    setEquipmentSlayer(equipmentSlayer: number, key: string) {
+    setEquipmentSlayer(equipmentSlayer: number, key: Side) {
       store.setEquipmentSlayerAction(equipmentSlayer, key);
     },
-    setArmorDefense1(armorDefense1: number, key: string) {
+    setArmorDefense1(armorDefense1: number, key: Side) {
       store.setArmorDefense1Action(armorDefense1, key);
     },
-    setArmorDefense2(armorDefense2: number, key: string) {
+    setArmorDefense2(armorDefense2: number, key: Side) {
       store.setArmorDefense2Action(armorDefense2, key);
     },
-    setEquipmentDefense(equipmentDefense: number, key: string) {
+    setEquipmentDefense(equipmentDefense: number, key: Side) {
       store.setEquipmentDefenseAction(equipmentDefense, key);
     },
-    setEquipmentGuard(equipmentGuard: number, key: string) {
+    setEquipmentGuard(equipmentGuard: number, key: Side) {
       store.setEquipmentGuardAction(equipmentGuard, key);
     },
-    setIsWeakElement(isWeakElement: boolean, key: string) {
+    setIsWeakElement(isWeakElement: boolean, key: Side) {
       store.setIsWeakElementAction(isWeakElement, key);
     },
-    setIsResistElement(isResistElement: boolean, key: string) {
+    setIsResistElement(isResistElement: boolean, key: Side) {
       store.setIsResistElementAction(isResistElement, key);
     },
-    setEquipmentMagic(equipmentMagic: number, key: string) {
+    setEquipmentMagic(equipmentMagic: number, key: Side) {
       store.setEquipmentMagicAction(equipmentMagic, key);
     },
-    setEquipmentMagicDefense(equipmentMagicDefense: number, key: string) {
+    setEquipmentMagicDefense(equipmentMagicDefense: number, key: Side) {
       store.setEquipmentMagicDefenseAction(equipmentMagicDefense, key);
     },
     setDamageResult(damageResult: number[]) {
@@ -193,9 +192,9 @@ export const Mixin = defineComponent({
     ) {
       store.setCheckboxAllAction(attack, defense);
     },
-    updateLvAndCheckboxFromUnitName(key: string) {
+    updateLvAndCheckboxFromUnitName(key: Side) {
       const unitName = store.state.unitData[key].unitName;
-      const unitData = this.unitDataList.find(data => data.name === unitName);
+      const unitData = masterData.findUnit(unitName);
 
       if (unitData?.bookLv) {
         store.setLvAction(unitData.bookLv, key);
@@ -204,9 +203,7 @@ export const Mixin = defineComponent({
         return;
       }
 
-      const initUnitLv = initUnitLvList.find(
-        data => data.unitName === unitName
-      )?.lv;
+      const initUnitLv = masterData.findInitialLv(unitName);
       if (!initUnitLv) {
         return;
       }
@@ -214,12 +211,12 @@ export const Mixin = defineComponent({
       store.setAppearanceLvAction(initUnitLv, key);
       store.setAppearanceLvCheckboxAction(true, key);
     },
-    updateParam(key: string) {
-      const unitName = store.state.unitData[key].unitName;
-      const unitData = this.unitDataList.find(data => data.name === unitName);
-      const classData = classDataList.find(
-        data => data.className === unitData?.className
-      );
+    updateParam(key: Side) {
+      const unitData = masterData.findUnit(store.state.unitData[key].unitName);
+      if (unitData === undefined) {
+        return;
+      }
+      const classData = masterData.findClass(unitData.className);
       if (classData === undefined) {
         return;
       }
@@ -227,9 +224,9 @@ export const Mixin = defineComponent({
         const baseAttack = parameter.calcParameter(
           classData.baseAttack,
           store.state.unitData[key].appearanceLv,
-          classData?.hasAppearanceLvAttackBonus,
+          classData.hasAppearanceLvAttackBonus,
           store.state.unitData[key].lv,
-          classData?.growAttack
+          classData.growAttack
         );
         store.setBaseAttackAction(parameter.fixValue(baseAttack, 1, 2499), key);
       }
@@ -237,9 +234,9 @@ export const Mixin = defineComponent({
         const baseDefense = parameter.calcParameter(
           classData.baseDefense,
           store.state.unitData[key].appearanceLv,
-          classData?.hasAppearanceLvDefenseBonus,
+          classData.hasAppearanceLvDefenseBonus,
           store.state.unitData[key].lv,
-          classData?.growDefense
+          classData.growDefense
         );
         store.setBaseDefenseAction(
           parameter.fixValue(baseDefense, 1, 2499),
@@ -250,27 +247,40 @@ export const Mixin = defineComponent({
         const baseMagic = parameter.calcParameter(
           classData.baseMagic,
           store.state.unitData[key].appearanceLv,
-          classData?.hasAppearanceLvMagicBonus,
+          classData.hasAppearanceLvMagicBonus,
           store.state.unitData[key].lv,
-          classData?.growMagic
+          classData.growMagic
         );
         store.setBaseMagicAction(parameter.fixValue(baseMagic, 1, 2499), key);
       }
     },
     updateDamageResult() {
-      const attackUnitData = masterData.unitData(
+      const attackUnitData = masterData.findUnit(
         store.state.unitData.attack.unitName
       );
-      const attackClassData = masterData.classData(attackUnitData.className);
+      const attackClassData =
+        attackUnitData && masterData.findClass(attackUnitData.className);
 
-      const defenseUnitData = masterData.unitData(
+      const defenseUnitData = masterData.findUnit(
         store.state.unitData.defense.unitName
       );
-      const defenseClassData = masterData.classData(defenseUnitData.className);
+      const defenseClassData =
+        defenseUnitData && masterData.findClass(defenseUnitData.className);
 
-      const abilityData = masterData.abilityData(
+      const abilityData = masterData.findAbility(
         store.state.unitData.attack.abilityName
       );
+
+      if (
+        attackUnitData === undefined ||
+        attackClassData === undefined ||
+        defenseUnitData === undefined ||
+        defenseClassData === undefined ||
+        abilityData === undefined
+      ) {
+        this.setDamageResult(abilityAttack.initAbilityDamageResult());
+        return;
+      }
 
       let power = 0;
       let difference = 0;
@@ -278,16 +288,16 @@ export const Mixin = defineComponent({
       if (abilityData.type === "攻撃力") {
         const baseAttack = parameter.calcBasicAttack(
           store.state,
-          attackUnitData!,
-          attackClassData!
+          attackUnitData,
+          attackClassData
         );
         const attack = parameter.calcAttack(baseAttack, store.state);
         power = Math.floor(attack / 5);
 
         const baseMagic = parameter.calcBasicMagic(
           store.state.unitData.attack,
-          attackUnitData!,
-          attackClassData!
+          attackUnitData,
+          attackClassData
         );
         const magic = parameter.calcMagic(
           baseMagic,
@@ -296,12 +306,12 @@ export const Mixin = defineComponent({
 
         const baseDefense = parameter.calcBasicDefense(
           store.state,
-          defenseUnitData!,
-          defenseClassData!
+          defenseUnitData,
+          defenseClassData
         );
         const isNoArmor =
           store.state.unitData.defense.isNoArmor ||
-          !defenseUnitData?.isEquipableArmor;
+          !defenseUnitData.isEquipableArmor;
         const defense = parameter.calcDefense(
           baseDefense,
           store.state,
@@ -312,8 +322,8 @@ export const Mixin = defineComponent({
       } else {
         const attackerBaseMagic = parameter.calcBasicMagic(
           store.state.unitData.attack,
-          attackUnitData!,
-          attackClassData!
+          attackUnitData,
+          attackClassData
         );
         const attackerMagic = parameter.calcMagic(
           attackerBaseMagic,
@@ -323,8 +333,8 @@ export const Mixin = defineComponent({
 
         const defenderBaseMagic = parameter.calcBasicMagic(
           store.state.unitData.defense,
-          defenseUnitData!,
-          defenseClassData!
+          defenseUnitData,
+          defenseClassData
         );
         const defenderMagic = parameter.calcMagic(
           defenderBaseMagic,
@@ -363,7 +373,7 @@ export const Mixin = defineComponent({
       let isResistElement = false;
       if (
         attackElement !== "無" &&
-        (attackElement === defenseUnitData?.element ||
+        (attackElement === defenseUnitData.element ||
           store.state.unitData.defense.isResistElement)
       ) {
         isResistElement = true;
@@ -372,18 +382,18 @@ export const Mixin = defineComponent({
       // スレイヤー武器
       const isSlayer =
         !store.state.unitData.attack.isNoWeapon &&
-        masterData.slayerAndGuard(
+        masterData.findSlayerAndGuardName(
           store.state.unitData.attack.equipmentSlayer
-        ) === defenseUnitData?.slayer
+        ) === defenseUnitData.slayer
           ? true
           : false;
 
       // ガード防具
       const isGuard =
         !store.state.unitData.defense.isNoArmor &&
-        masterData.slayerAndGuard(
+        masterData.findSlayerAndGuardName(
           store.state.unitData.defense.equipmentGuard
-        ) === attackUnitData?.slayer
+        ) === attackUnitData.slayer
           ? true
           : false;
 

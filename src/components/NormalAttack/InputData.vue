@@ -198,9 +198,12 @@ export default defineComponent({
       return Math.floor(result);
     },
     guard() {
-      const defenseUnitData = masterData.unitData(
+      const defenseUnitData = masterData.findUnit(
         this.sharedState.unitData.defense.unitName
       );
+      if (defenseUnitData === undefined) {
+        return 0;
+      }
       const basicGuard = defenseUnitData.basicGuard;
       if (basicGuard === 0) {
         return 0;
@@ -228,9 +231,12 @@ export default defineComponent({
         return 0;
       }
 
-      const defenseUnitData = masterData.unitData(
+      const defenseUnitData = masterData.findUnit(
         this.sharedState.unitData.defense.unitName
       );
+      if (defenseUnitData === undefined) {
+        return 0;
+      }
       const basicDodge = defenseUnitData.basicDodge;
       if (basicDodge === 0) {
         return 0;

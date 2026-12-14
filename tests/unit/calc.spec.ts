@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import * as parameter from "@/domain/parameter";
 import * as normalAttack from "@/domain/normalAttack";
 import * as abilityAttack from "@/domain/abilityAttack";
-import * as masterData from "@/domain/masterData";
+import { findUnit, findClass, findAbility } from "@/domain/masterData";
 import type {
   NormalAttackStateInterface,
   NormalAttackStateUnitData
@@ -11,6 +11,19 @@ import type {
   AbilityAttackStateInterface,
   AbilityAttackStateUnitData
 } from "@/types/AbilityAttack/State";
+
+// テストの入力は実在するデータだけを使うので、見つからなければテストの書き間違い
+const requireFound = <T>(found: T | undefined, name: string): T => {
+  if (found === undefined) {
+    throw new Error(`マスターデータに ${name} が無い`);
+  }
+  return found;
+};
+const findUnitOrThrow = (name: string) => requireFound(findUnit(name), name);
+const findClassOrThrow = (className: string) =>
+  requireFound(findClass(className), className);
+const findAbilityOrThrow = (name: string) =>
+  requireFound(findAbility(name), name);
 
 const initialArcUnitData = (): NormalAttackStateUnitData => ({
   unitName: "アーク",
@@ -77,14 +90,14 @@ const calcNormalAttackDamage = (
   }: Partial<DerivedConditions> = {}
 ): number[][] => {
   const { attack: attackSide, defense: defenseSide } = state.unitData;
-  const attackUnit = masterData.unitData(attackSide.unitName);
-  const defenseUnit = masterData.unitData(defenseSide.unitName);
+  const attackUnit = findUnitOrThrow(attackSide.unitName);
+  const defenseUnit = findUnitOrThrow(defenseSide.unitName);
 
   const attack = parameter.calcAttack(
     parameter.calcBasicAttack(
       state,
       attackUnit,
-      masterData.classData(attackUnit.className)
+      findClassOrThrow(attackUnit.className)
     ),
     state
   );
@@ -92,7 +105,7 @@ const calcNormalAttackDamage = (
     parameter.calcBasicDefense(
       state,
       defenseUnit,
-      masterData.classData(defenseUnit.className)
+      findClassOrThrow(defenseUnit.className)
     ),
     state,
     defenseSide.isNoArmor
@@ -140,7 +153,7 @@ const toshDefenseSide: Partial<NormalAttackStateUnitData> = {
   appearanceLv: 46,
   baseDefense: 105
 };
-const tosh = masterData.unitData("トッシュ");
+const tosh = findUnitOrThrow("トッシュ");
 
 describe("通常攻撃", () => {
   describe("攻撃側の攻撃力", () => {
@@ -531,13 +544,9 @@ const toshAbilityAttackSide: Partial<AbilityAttackStateUnitData> = {
 };
 
 const calcMagicOf = (unitData: AbilityAttackStateUnitData): number => {
-  const unit = masterData.unitData(unitData.unitName);
+  const unit = findUnitOrThrow(unitData.unitName);
   return parameter.calcMagic(
-    parameter.calcBasicMagic(
-      unitData,
-      unit,
-      masterData.classData(unit.className)
-    ),
+    parameter.calcBasicMagic(unitData, unit, findClassOrThrow(unit.className)),
     unitData.equipmentMagic
   );
 };
@@ -550,9 +559,9 @@ const calcAbilityAttackDamage = (
   }: Partial<Pick<DerivedConditions, "isSlayer" | "isGuard">> = {}
 ): number[] => {
   const { attack: attackSide, defense: defenseSide } = state.unitData;
-  const attackUnit = masterData.unitData(attackSide.unitName);
-  const defenseUnit = masterData.unitData(defenseSide.unitName);
-  const ability = masterData.abilityData(attackSide.abilityName);
+  const attackUnit = findUnitOrThrow(attackSide.unitName);
+  const defenseUnit = findUnitOrThrow(defenseSide.unitName);
+  const ability = findAbilityOrThrow(attackSide.abilityName);
   const attackerMagic = calcMagicOf(attackSide);
 
   let power: number;
@@ -562,7 +571,7 @@ const calcAbilityAttackDamage = (
       parameter.calcBasicAttack(
         state,
         attackUnit,
-        masterData.classData(attackUnit.className)
+        findClassOrThrow(attackUnit.className)
       ),
       state
     );
@@ -570,7 +579,7 @@ const calcAbilityAttackDamage = (
       parameter.calcBasicDefense(
         state,
         defenseUnit,
-        masterData.classData(defenseUnit.className)
+        findClassOrThrow(defenseUnit.className)
       ),
       state,
       defenseSide.isNoArmor

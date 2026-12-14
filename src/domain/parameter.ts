@@ -75,7 +75,7 @@ export const calcBasicAttack = <T extends StateInterface>(
   classData: ClassData
 ): number => {
   let basicAttack = fixValue(
-    state.unitData.attack.baseAttack * unitData.basicAttackModifier!,
+    state.unitData.attack.baseAttack * unitData.basicAttackModifier,
     1,
     2499
   );
@@ -83,10 +83,10 @@ export const calcBasicAttack = <T extends StateInterface>(
   if (state.unitData.attack.isWeakEnemy) {
     basicAttack = fixValue(
       calcParameterWithWeakEnemy(
-        classData?.baseAttack!,
-        classData?.hasAppearanceLvAttackBonus!,
+        classData.baseAttack,
+        classData.hasAppearanceLvAttackBonus,
         state.unitData.attack.lv,
-        classData?.growAttack!
+        classData.growAttack
       ),
       1,
       2499
@@ -153,7 +153,7 @@ export const calcBasicDefense = <T extends StateInterface>(
   classData: ClassData
 ): number => {
   let basicDefense = fixValue(
-    state.unitData.defense.baseDefense * unitData.basicDefenseModifier!,
+    state.unitData.defense.baseDefense * unitData.basicDefenseModifier,
     1,
     2499
   );
@@ -161,10 +161,10 @@ export const calcBasicDefense = <T extends StateInterface>(
   if (state.unitData.defense.isWeakEnemy) {
     basicDefense = fixValue(
       calcParameterWithWeakEnemy(
-        classData?.baseDefense!,
-        classData?.hasAppearanceLvDefenseBonus!,
+        classData.baseDefense,
+        classData.hasAppearanceLvDefenseBonus,
         state.unitData.defense.lv,
-        classData?.growDefense!
+        classData.growDefense
       ),
       1,
       2499
@@ -235,7 +235,7 @@ export const calcBasicMagic = (
   classData: ClassData
 ): number => {
   let basicMagic = fixValue(
-    stateUnitData.baseMagic * unitData.basicMagicModifier!,
+    stateUnitData.baseMagic * unitData.basicMagicModifier,
     1,
     2499
   );
@@ -243,10 +243,10 @@ export const calcBasicMagic = (
   if (stateUnitData.isWeakEnemy) {
     basicMagic = fixValue(
       calcParameterWithWeakEnemy(
-        classData?.baseMagic!,
-        classData?.hasAppearanceLvMagicBonus!,
+        classData.baseMagic,
+        classData.hasAppearanceLvMagicBonus,
         stateUnitData.lv,
-        classData?.growMagic!
+        classData.growMagic
       ),
       1,
       2499

@@ -4,10 +4,7 @@ import * as parameter from "@/domain/parameter";
 import * as normalAttack from "@/domain/normalAttack";
 import * as masterData from "@/domain/masterData";
 import * as formOptions from "@/domain/formOptions";
-import unitDataList from "@/assets/unitData.json";
-import classDataList from "@/assets/classData.json";
-import initUnitLvList from "@/assets/initUnitLv.json";
-import { ClassData, StateCheckboxInterface } from "@/types";
+import type { Side, StateCheckboxInterface } from "@/types";
 import { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
 
 export const Mixin = defineComponent({
@@ -15,10 +12,7 @@ export const Mixin = defineComponent({
     return {
       privateState: {},
       sharedState: store.state,
-      unitDataList: unitDataList,
-      classDataList: classDataList as Array<ClassData>,
-      unitNameList: [...unitDataList].map(value => value.name),
-      initUnitLvList: initUnitLvList
+      unitNameList: masterData.unitNames
     };
   },
   watch: {
@@ -35,110 +29,110 @@ export const Mixin = defineComponent({
     swapUnitData() {
       store.swapUnitDataAction();
     },
-    setUnitName(unitName: string, key: string) {
+    setUnitName(unitName: string, key: Side) {
       store.setUnitNameAction(unitName, key);
       this.updateLvAndCheckboxFromUnitName(key);
       this.updateParam(key);
     },
-    setLv(lv: number, key: string) {
+    setLv(lv: number, key: Side) {
       store.setLvAction(lv, key);
       if (store.state.checkbox[key].appearanceLv == false) {
         store.setAppearanceLvAction(lv, key);
       }
       this.updateParam(key);
     },
-    setAppearanceLv(appearanceLv: number, key: string) {
+    setAppearanceLv(appearanceLv: number, key: Side) {
       store.setAppearanceLvAction(appearanceLv, key);
       this.updateParam(key);
     },
-    setAppearanceLvCheckbox(appearanceLv: boolean, key: string) {
+    setAppearanceLvCheckbox(appearanceLv: boolean, key: Side) {
       store.setAppearanceLvCheckboxAction(appearanceLv, key);
     },
-    setBaseAttack(baseAttack: number, key: string) {
+    setBaseAttack(baseAttack: number, key: Side) {
       store.setBaseAttackAction(baseAttack, key);
     },
-    setBaseAttackCheckbox(baseAttack: boolean, key: string) {
+    setBaseAttackCheckbox(baseAttack: boolean, key: Side) {
       store.setBaseAttackCheckboxAction(baseAttack, key);
     },
-    setBaseDefense(baseDefense: number, key: string) {
+    setBaseDefense(baseDefense: number, key: Side) {
       store.setBaseDefenseAction(baseDefense, key);
     },
-    setBaseDefenseCheckbox(baseDefense: boolean, key: string) {
+    setBaseDefenseCheckbox(baseDefense: boolean, key: Side) {
       store.setBaseDefenseCheckboxAction(baseDefense, key);
     },
-    setDebuff(debuff: number, key: string) {
+    setDebuff(debuff: number, key: Side) {
       store.setDebuffAction(debuff, key);
     },
-    setAttackBuff(attackBuff: number, key: string) {
+    setAttackBuff(attackBuff: number, key: Side) {
       store.setAttackBuffAction(attackBuff, key);
     },
-    setDefenseBuff(defenseBuff: number, key: string) {
+    setDefenseBuff(defenseBuff: number, key: Side) {
       store.setDefenseBuffAction(defenseBuff, key);
     },
-    setIsWeakEnemy(isWeakEnemy: boolean, key: string) {
+    setIsWeakEnemy(isWeakEnemy: boolean, key: Side) {
       store.setIsWeakEnemyAction(isWeakEnemy, key);
     },
-    setIsPoison(isPoison: boolean, key: string) {
+    setIsPoison(isPoison: boolean, key: Side) {
       store.setIsPoisonAction(isPoison, key);
     },
-    setIsCounter(isCounter: boolean, key: string) {
+    setIsCounter(isCounter: boolean, key: Side) {
       store.setIsCounter(isCounter, key);
     },
-    setIsNoWeapon(isNoWeapon: boolean, key: string) {
+    setIsNoWeapon(isNoWeapon: boolean, key: Side) {
       store.setIsNoWeaponAction(isNoWeapon, key);
     },
-    setIsNoArmor(isNoArmor: boolean, key: string) {
+    setIsNoArmor(isNoArmor: boolean, key: Side) {
       store.setIsNoArmorAction(isNoArmor, key);
     },
-    setIsCritical(isCritical: boolean, key: string) {
+    setIsCritical(isCritical: boolean, key: Side) {
       store.setIsCriticalAction(isCritical, key);
     },
-    setIsBonusToFlyable(isBonusToFlyable: boolean, key: string) {
+    setIsBonusToFlyable(isBonusToFlyable: boolean, key: Side) {
       store.setIsBonusToFlyableAction(isBonusToFlyable, key);
     },
-    setWeaponAttack(weaponAttack: number, key: string) {
+    setWeaponAttack(weaponAttack: number, key: Side) {
       store.setWeaponAttackAction(weaponAttack, key);
     },
-    setWeaponElement(weaponElement: number, key: string) {
+    setWeaponElement(weaponElement: number, key: Side) {
       store.setWeaponElementAction(weaponElement, key);
     },
-    setEquipmentAttack(equipmentAttack: number, key: string) {
+    setEquipmentAttack(equipmentAttack: number, key: Side) {
       store.setEquipmentAttackAction(equipmentAttack, key);
     },
-    setEquipmentSlayer(equipmentSlayer: number, key: string) {
+    setEquipmentSlayer(equipmentSlayer: number, key: Side) {
       store.setEquipmentSlayerAction(equipmentSlayer, key);
     },
-    setArmorDefense1(armorDefense1: number, key: string) {
+    setArmorDefense1(armorDefense1: number, key: Side) {
       store.setArmorDefense1Action(armorDefense1, key);
     },
-    setArmorDefense2(armorDefense2: number, key: string) {
+    setArmorDefense2(armorDefense2: number, key: Side) {
       store.setArmorDefense2Action(armorDefense2, key);
     },
-    setEquipmentDefense(equipmentDefense: number, key: string) {
+    setEquipmentDefense(equipmentDefense: number, key: Side) {
       store.setEquipmentDefenseAction(equipmentDefense, key);
     },
-    setEquipmentGuard(equipmentGuard: number, key: string) {
+    setEquipmentGuard(equipmentGuard: number, key: Side) {
       store.setEquipmentGuardAction(equipmentGuard, key);
     },
-    setWeaponSkillLv(weaponSkillLv: number, key: string) {
+    setWeaponSkillLv(weaponSkillLv: number, key: Side) {
       store.setWeaponSkillLvAction(weaponSkillLv, key);
     },
-    setCounterLv(counterLv: number, key: string) {
+    setCounterLv(counterLv: number, key: Side) {
       store.setCounterLvAction(counterLv, key);
     },
-    setCharge(charge: number, key: string) {
+    setCharge(charge: number, key: Side) {
       store.setChargeAction(charge, key);
     },
-    setDirection(direction: number, key: string) {
+    setDirection(direction: number, key: Side) {
       store.setDirectionAction(direction, key);
     },
-    setIsDying(isDying: boolean, key: string) {
+    setIsDying(isDying: boolean, key: Side) {
       store.setIsDyingAction(isDying, key);
     },
-    setIsWeakElement(isWeakElement: boolean, key: string) {
+    setIsWeakElement(isWeakElement: boolean, key: Side) {
       store.setIsWeakElementAction(isWeakElement, key);
     },
-    setIsResistElement(isResistElement: boolean, key: string) {
+    setIsResistElement(isResistElement: boolean, key: Side) {
       store.setIsResistElementAction(isResistElement, key);
     },
     setDamageResult(damageResult: number[][]) {
@@ -156,12 +150,12 @@ export const Mixin = defineComponent({
     ) {
       store.setCheckboxAllAction(attack, defense);
     },
-    updateParam(key: string) {
-      const unitName = store.state.unitData[key].unitName;
-      const unitData = this.unitDataList.find(data => data.name === unitName);
-      const classData = classDataList.find(
-        data => data.className === unitData?.className
-      );
+    updateParam(key: Side) {
+      const unitData = masterData.findUnit(store.state.unitData[key].unitName);
+      if (unitData === undefined) {
+        return;
+      }
+      const classData = masterData.findClass(unitData.className);
       if (classData === undefined) {
         return;
       }
@@ -169,9 +163,9 @@ export const Mixin = defineComponent({
         const baseAttack = parameter.calcParameter(
           classData.baseAttack,
           store.state.unitData[key].appearanceLv,
-          classData?.hasAppearanceLvAttackBonus,
+          classData.hasAppearanceLvAttackBonus,
           store.state.unitData[key].lv,
-          classData?.growAttack
+          classData.growAttack
         );
         store.setBaseAttackAction(parameter.fixValue(baseAttack, 1, 2499), key);
       }
@@ -179,9 +173,9 @@ export const Mixin = defineComponent({
         const baseDefense = parameter.calcParameter(
           classData.baseDefense,
           store.state.unitData[key].appearanceLv,
-          classData?.hasAppearanceLvDefenseBonus,
+          classData.hasAppearanceLvDefenseBonus,
           store.state.unitData[key].lv,
-          classData?.growDefense
+          classData.growDefense
         );
         store.setBaseDefenseAction(
           parameter.fixValue(baseDefense, 1, 2499),
@@ -208,13 +202,13 @@ export const Mixin = defineComponent({
         store.setCounterLvAction(0, key);
       }
     },
-    updateLvAndCheckboxFromUnitName(key: string) {
+    updateLvAndCheckboxFromUnitName(key: Side) {
       const unitName = store.state.unitData[key].unitName;
-      const unitData = masterData.unitData(unitName);
+      const unitData = masterData.findUnit(unitName);
 
       const initUnitLv = unitData?.bookLv
-        ? unitData?.bookLv
-        : initUnitLvList.find(data => data.unitName === unitName)?.lv;
+        ? unitData.bookLv
+        : masterData.findInitialLv(unitName);
 
       if (!initUnitLv) {
         return;
@@ -227,33 +221,45 @@ export const Mixin = defineComponent({
       store.setAppearanceLvCheckboxAction(isCheckAppearAppearanceLv, key);
     },
     updateDamageResult() {
-      const attackUnitData = masterData.unitData(
+      const attackUnitData = masterData.findUnit(
         store.state.unitData.attack.unitName
       );
-      const attackClassData = masterData.classData(attackUnitData.className);
+      const attackClassData =
+        attackUnitData && masterData.findClass(attackUnitData.className);
 
-      const defenseUnitData = masterData.unitData(
+      const defenseUnitData = masterData.findUnit(
         store.state.unitData.defense.unitName
       );
-      const defenseClassData = masterData.classData(defenseUnitData.className);
+      const defenseClassData =
+        defenseUnitData && masterData.findClass(defenseUnitData.className);
+
+      if (
+        attackUnitData === undefined ||
+        attackClassData === undefined ||
+        defenseUnitData === undefined ||
+        defenseClassData === undefined
+      ) {
+        this.setDamageResult(normalAttack.initDamageResult());
+        return;
+      }
 
       const baseAttack = parameter.calcBasicAttack(
         store.state,
-        attackUnitData!,
-        attackClassData!
+        attackUnitData,
+        attackClassData
       );
 
       const attack = parameter.calcAttack(baseAttack, store.state);
 
       const baseDefense = parameter.calcBasicDefense(
         store.state,
-        defenseUnitData!,
-        defenseClassData!
+        defenseUnitData,
+        defenseClassData
       );
 
       const isNoArmor =
         store.state.unitData.defense.isNoArmor ||
-        !defenseUnitData?.isEquipableArmor;
+        !defenseUnitData.isEquipableArmor;
       const defense = parameter.calcDefense(
         baseDefense,
         store.state,
@@ -265,7 +271,7 @@ export const Mixin = defineComponent({
         store.state.unitData.attack.weaponElement !== 0 && !isNoWeapon
           ? formOptions.weaponElement[store.state.unitData.attack.weaponElement]
               .name
-          : attackUnitData?.element;
+          : attackUnitData.element;
       attackElement =
         !isNoWeapon && store.state.unitData.attack.isBonusToFlyable
           ? "飛行敵"
@@ -275,7 +281,7 @@ export const Mixin = defineComponent({
       if (
         !isNoWeapon &&
         store.state.unitData.attack.isBonusToFlyable &&
-        defenseUnitData?.isFlyable
+        defenseUnitData.isFlyable
       ) {
         isWeakElement = true;
       } else if (store.state.unitData.defense.isWeakElement) {
@@ -285,7 +291,7 @@ export const Mixin = defineComponent({
       let isResistElement = false;
       if (
         attackElement !== "無" &&
-        (attackElement === defenseUnitData?.element ||
+        (attackElement === defenseUnitData.element ||
           store.state.unitData.defense.isResistElement)
       ) {
         isResistElement = true;
@@ -294,28 +300,28 @@ export const Mixin = defineComponent({
       let directionPow = 1;
       switch (store.state.unitData.attack.direction) {
         case 0:
-          directionPow = defenseUnitData?.frontDamageScale!;
+          directionPow = defenseUnitData.frontDamageScale;
           break;
         case 1:
-          directionPow = defenseUnitData?.sideDamageScale!;
+          directionPow = defenseUnitData.sideDamageScale;
           break;
         case 2:
-          directionPow = defenseUnitData?.backDamageScale!;
+          directionPow = defenseUnitData.backDamageScale;
           break;
       }
 
       const isSlayer =
         !isNoWeapon &&
-        masterData.slayerAndGuard(
+        masterData.findSlayerAndGuardName(
           store.state.unitData.attack.equipmentSlayer
-        ) === defenseUnitData?.slayer
+        ) === defenseUnitData.slayer
           ? true
           : false;
       const isGuard =
         !store.state.unitData.defense.isNoArmor &&
-        masterData.slayerAndGuard(
+        masterData.findSlayerAndGuardName(
           store.state.unitData.defense.equipmentGuard
-        ) === attackUnitData?.slayer
+        ) === attackUnitData.slayer
           ? true
           : false;
 

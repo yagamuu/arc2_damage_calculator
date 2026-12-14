@@ -404,7 +404,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, type PropType } from "vue";
+import type { Side } from "@/types";
 import InputDataFormTextField from "@/components/Common/InputDataFormTextField.vue";
 import * as formOptions from "@/domain/formOptions";
 import * as parameter from "@/domain/parameter";
@@ -415,11 +416,7 @@ export default defineComponent({
   mixins: [Mixin],
   components: { InputDataFormTextField },
   props: {
-    target: {
-      type: String,
-      required: true,
-      validator: (value: string) => ["attack", "defense"].indexOf(value) !== -1
-    }
+    target: { type: String as PropType<Side>, required: true }
   },
   computed: {
     title() {
@@ -437,7 +434,7 @@ export default defineComponent({
       return formOptions;
     },
     abilityNameMessage() {
-      const abilityData = masterData.abilityData(
+      const abilityData = masterData.findAbility(
         this.sharedState.unitData[this.target].abilityName
       );
 
@@ -448,9 +445,12 @@ export default defineComponent({
       return `威力:${abilityData.power} タイプ:${abilityData.type}`;
     },
     abilityLvMessage() {
-      const abilityData = masterData.abilityData(
+      const abilityData = masterData.findAbility(
         this.sharedState.unitData[this.target].abilityName
       );
+      if (abilityData === undefined) {
+        return "";
+      }
 
       if (this.sharedState.unitData.attack.abilityLv === 1) {
         return `消費MP:${abilityData.mp1}`;
@@ -463,7 +463,7 @@ export default defineComponent({
       return `消費MP:${abilityData.mp3}`;
     },
     baseAttackMessage() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -471,10 +471,10 @@ export default defineComponent({
         return "修正値x？";
       }
 
-      return "修正値x" + unitData?.basicAttackModifier;
+      return "修正値x" + unitData.basicAttackModifier;
     },
     baseDefenseMessage() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -482,10 +482,10 @@ export default defineComponent({
         return "修正値x？";
       }
 
-      return "修正値x" + unitData?.basicDefenseModifier;
+      return "修正値x" + unitData.basicDefenseModifier;
     },
     baseMagicMessage() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -493,24 +493,24 @@ export default defineComponent({
         return "修正値x？";
       }
 
-      return "修正値x" + unitData?.basicMagicModifier;
+      return "修正値x" + unitData.basicMagicModifier;
     },
     isStrengthAbility() {
-      const abilityData = masterData.abilityData(
+      const abilityData = masterData.findAbility(
         this.sharedState.unitData.attack.abilityName
       );
 
       return abilityData?.type === "攻撃力";
     },
     isMagicAbility() {
-      const abilityData = masterData.abilityData(
+      const abilityData = masterData.findAbility(
         this.sharedState.unitData.attack.abilityName
       );
 
       return abilityData?.type === "魔力";
     },
     isEquipableArmor() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData[this.target].unitName
       );
 
@@ -524,7 +524,7 @@ export default defineComponent({
       return this.attackElement !== null;
     },
     isAbleManipResistElement() {
-      const unitData = masterData.unitData(
+      const unitData = masterData.findUnit(
         this.sharedState.unitData.defense.unitName
       );
       return (
@@ -532,10 +532,10 @@ export default defineComponent({
       );
     },
     attackElement() {
-      const abilityData = masterData.abilityData(
+      const abilityData = masterData.findAbility(
         this.sharedState.unitData.attack.abilityName
       );
-      return abilityData.element;
+      return abilityData?.element ?? null;
     },
     unitName: {
       get() {
