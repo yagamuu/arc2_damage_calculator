@@ -1,5 +1,36 @@
-import { ClassData, UnitData, StateInterface } from "@/types";
-import { AbilityAttackStateUnitData } from "@/types/AbilityAttack/State";
+import type { ClassData, UnitData, StateUnitData } from "@/types";
+import type { AbilityAttackStateUnitData } from "@/types/AbilityAttack/State";
+
+export type AttackParameterInput = Pick<
+  StateUnitData,
+  | "baseAttack"
+  | "isWeakEnemy"
+  | "lv"
+  | "debuff"
+  | "isPoison"
+  | "attackBuff"
+  | "weaponAttack"
+  | "equipmentAttack"
+  | "isNoWeapon"
+>;
+
+export type DefenseParameterInput = Pick<
+  StateUnitData,
+  | "baseDefense"
+  | "isWeakEnemy"
+  | "lv"
+  | "debuff"
+  | "isPoison"
+  | "defenseBuff"
+  | "armorDefense1"
+  | "armorDefense2"
+  | "equipmentDefense"
+>;
+
+export type MagicParameterInput = Pick<
+  AbilityAttackStateUnitData,
+  "baseMagic" | "isWeakEnemy" | "lv" | "magicBuff"
+>;
 
 /**
  * 正しいデータ範囲内に修正
@@ -64,28 +95,28 @@ export const calcParameterWithWeakEnemy = (
 
 /**
  * 基本攻撃力を計算
- * @param {StateInterface} state storeのstate
+ * @param {AttackParameterInput} attackSide 攻撃側の入力
  * @param {UnitData} unitData ユニットの固有データ
  * @param {ClassData} classData クラスの固有データ
  * @return {number} 計算結果
  */
-export const calcBasicAttack = <T extends StateInterface>(
-  state: T,
+export const calcBasicAttack = (
+  attackSide: AttackParameterInput,
   unitData: UnitData,
   classData: ClassData
 ): number => {
   let basicAttack = fixValue(
-    state.unitData.attack.baseAttack * unitData.basicAttackModifier,
+    attackSide.baseAttack * unitData.basicAttackModifier,
     1,
     2499
   );
   // ウィークエネミー
-  if (state.unitData.attack.isWeakEnemy) {
+  if (attackSide.isWeakEnemy) {
     basicAttack = fixValue(
       calcParameterWithWeakEnemy(
         classData.baseAttack,
         classData.hasAppearanceLvAttackBonus,
-        state.unitData.attack.lv,
+        attackSide.lv,
         classData.growAttack
       ),
       1,
@@ -93,18 +124,18 @@ export const calcBasicAttack = <T extends StateInterface>(
     );
   } else {
     // ヘモジー
-    if (state.unitData.attack.debuff === 1) {
+    if (attackSide.debuff === 1) {
       basicAttack = fixValue(basicAttack * 0.75, 1, 2499);
     }
     // 毒
-    if (state.unitData.attack.isPoison) {
+    if (attackSide.isPoison) {
       basicAttack = fixValue(basicAttack * 0.85, 1, 2499);
     }
 
     // 攻撃力バフ
-    if (state.unitData.attack.attackBuff === 1) {
+    if (attackSide.attackBuff === 1) {
       basicAttack = fixValue(basicAttack * 1.25, 1, 2499);
-    } else if (state.unitData.attack.attackBuff === 2) {
+    } else if (attackSide.attackBuff === 2) {
       basicAttack = fixValue(basicAttack * 0.75, 1, 2499);
     }
   }
@@ -115,19 +146,17 @@ export const calcBasicAttack = <T extends StateInterface>(
 /**
  * 攻撃力を計算
  * @param {number} basicAttack: 基本攻撃力
- * @param {StateInterface} state storeのstate
+ * @param {AttackParameterInput} attackSide 攻撃側の入力
  * @return {number} 計算結果
  */
-export const calcAttack = <T extends StateInterface>(
+export const calcAttack = (
   basicAttack: number,
-  state: T
+  attackSide: AttackParameterInput
 ): number => {
   let attack = basicAttack;
-  const weaponAttack =
-    fixValue(state.unitData.attack.weaponAttack * 5, 0, 2499) / 5;
-  const equipmentAttack =
-    fixValue(state.unitData.attack.equipmentAttack * 5, 0, 2499) / 5;
-  if (state.unitData.attack.isNoWeapon) {
+  const weaponAttack = fixValue(attackSide.weaponAttack * 5, 0, 2499) / 5;
+  const equipmentAttack = fixValue(attackSide.equipmentAttack * 5, 0, 2499) / 5;
+  if (attackSide.isNoWeapon) {
     attack = fixValue((attack / 5 + equipmentAttack) * 5, 1, 2499);
   } else {
     attack = fixValue(
@@ -142,28 +171,28 @@ export const calcAttack = <T extends StateInterface>(
 
 /**
  * 基本防御力を計算
- * @param {StateInterface} state storeのstate
+ * @param {DefenseParameterInput} defenseSide 防御側の入力
  * @param {UnitData} unitData ユニットの固有データ
  * @param {ClassData} classData クラスの固有データ
  * @return {number} 計算結果
  */
-export const calcBasicDefense = <T extends StateInterface>(
-  state: T,
+export const calcBasicDefense = (
+  defenseSide: DefenseParameterInput,
   unitData: UnitData,
   classData: ClassData
 ): number => {
   let basicDefense = fixValue(
-    state.unitData.defense.baseDefense * unitData.basicDefenseModifier,
+    defenseSide.baseDefense * unitData.basicDefenseModifier,
     1,
     2499
   );
   // ウィークエネミー
-  if (state.unitData.defense.isWeakEnemy) {
+  if (defenseSide.isWeakEnemy) {
     basicDefense = fixValue(
       calcParameterWithWeakEnemy(
         classData.baseDefense,
         classData.hasAppearanceLvDefenseBonus,
-        state.unitData.defense.lv,
+        defenseSide.lv,
         classData.growDefense
       ),
       1,
@@ -171,20 +200,20 @@ export const calcBasicDefense = <T extends StateInterface>(
     );
   } else {
     // ヘモジーor石化
-    if (state.unitData.defense.debuff === 1) {
+    if (defenseSide.debuff === 1) {
       basicDefense = fixValue(basicDefense * 0.75, 1, 2499);
-    } else if (state.unitData.defense.debuff === 2) {
+    } else if (defenseSide.debuff === 2) {
       basicDefense = fixValue(basicDefense * 1.5, 1, 2499);
     }
     // 毒
-    if (state.unitData.defense.isPoison) {
+    if (defenseSide.isPoison) {
       basicDefense = fixValue(basicDefense * 0.85, 1, 2499);
     }
 
     // 防御力バフ
-    if (state.unitData.defense.defenseBuff === 1) {
+    if (defenseSide.defenseBuff === 1) {
       basicDefense = fixValue(basicDefense * 1.25, 1, 2499);
-    } else if (state.unitData.defense.defenseBuff === 2) {
+    } else if (defenseSide.defenseBuff === 2) {
       basicDefense = fixValue(basicDefense * 0.75, 1, 2499);
     }
   }
@@ -195,24 +224,24 @@ export const calcBasicDefense = <T extends StateInterface>(
 /**
  * 防御力を計算
  * @param {number} basicDefense: 基本防御力
- * @param {StateInterface} state storeのstate
+ * @param {DefenseParameterInput} defenseSide 防御側の入力
  * @param {boolean} isNoArmor 防具の有無
  * @return {number} 計算結果
  */
-export const calcDefense = <T extends StateInterface>(
+export const calcDefense = (
   basicDefense: number,
-  state: T,
+  defenseSide: DefenseParameterInput,
   isNoArmor: boolean
 ): number => {
   let defense = basicDefense;
   const armorDefense1 = isNoArmor
     ? 0
-    : fixValue(state.unitData.defense.armorDefense1 * 5, 0, 2499) / 5;
+    : fixValue(defenseSide.armorDefense1 * 5, 0, 2499) / 5;
   const armorDefense2 = isNoArmor
     ? 0
-    : fixValue(state.unitData.defense.armorDefense2 * 5, 0, 2499) / 5;
+    : fixValue(defenseSide.armorDefense2 * 5, 0, 2499) / 5;
   const equipmentDefense =
-    fixValue(state.unitData.defense.equipmentDefense * 5, 0, 2499) / 5;
+    fixValue(defenseSide.equipmentDefense * 5, 0, 2499) / 5;
   defense = fixValue(
     (defense / 5 + armorDefense1 + armorDefense2 + equipmentDefense) * 5,
     1,
@@ -224,13 +253,13 @@ export const calcDefense = <T extends StateInterface>(
 
 /**
  * 基本魔力を計算
- * @param {AbilityAttackStateUnitData} stateUnitData storeのUnitData
+ * @param {MagicParameterInput} stateUnitData 片側の入力
  * @param {UnitData} unitData ユニットの固有データ
  * @param {ClassData} classData クラスの固有データ
  * @return {number} 計算結果
  */
 export const calcBasicMagic = (
-  stateUnitData: AbilityAttackStateUnitData,
+  stateUnitData: MagicParameterInput,
   unitData: UnitData,
   classData: ClassData
 ): number => {

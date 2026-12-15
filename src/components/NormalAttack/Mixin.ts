@@ -1,9 +1,7 @@
 import { defineComponent } from "vue";
 import store from "./store";
-import * as parameter from "@/domain/parameter";
 import * as normalAttack from "@/domain/normalAttack";
 import * as masterData from "@/domain/masterData";
-import * as formOptions from "@/domain/formOptions";
 import type { Side, StateCheckboxInterface } from "@/types";
 import { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
 
@@ -159,133 +157,14 @@ export const Mixin = defineComponent({
       store.setCheckboxAllAction(attack, defense);
     },
     updateDamageResult() {
-      const attackUnitData = masterData.findUnit(
-        store.state.unitData.attack.unitName
+      this.setDamageResult(
+        normalAttack
+          .calculateNormalAttack(
+            store.state.unitData.attack,
+            store.state.unitData.defense
+          )
+          .comboPatterns.map(pattern => pattern.damages)
       );
-      const attackClassData =
-        attackUnitData && masterData.findClass(attackUnitData.className);
-
-      const defenseUnitData = masterData.findUnit(
-        store.state.unitData.defense.unitName
-      );
-      const defenseClassData =
-        defenseUnitData && masterData.findClass(defenseUnitData.className);
-
-      if (
-        attackUnitData === undefined ||
-        attackClassData === undefined ||
-        defenseUnitData === undefined ||
-        defenseClassData === undefined
-      ) {
-        this.setDamageResult(normalAttack.initDamageResult());
-        return;
-      }
-
-      const baseAttack = parameter.calcBasicAttack(
-        store.state,
-        attackUnitData,
-        attackClassData
-      );
-
-      const attack = parameter.calcAttack(baseAttack, store.state);
-
-      const baseDefense = parameter.calcBasicDefense(
-        store.state,
-        defenseUnitData,
-        defenseClassData
-      );
-
-      const isNoArmor =
-        store.state.unitData.defense.isNoArmor ||
-        !defenseUnitData.isEquipableArmor;
-      const defense = parameter.calcDefense(
-        baseDefense,
-        store.state,
-        isNoArmor
-      );
-
-      const isNoWeapon = store.state.unitData.attack.isNoWeapon;
-      let attackElement =
-        store.state.unitData.attack.weaponElement !== 0 && !isNoWeapon
-          ? formOptions.weaponElement[store.state.unitData.attack.weaponElement]
-              .name
-          : attackUnitData.element;
-      attackElement =
-        !isNoWeapon && store.state.unitData.attack.isBonusToFlyable
-          ? "飛行敵"
-          : attackElement;
-
-      let isWeakElement = false;
-      if (
-        !isNoWeapon &&
-        store.state.unitData.attack.isBonusToFlyable &&
-        defenseUnitData.isFlyable
-      ) {
-        isWeakElement = true;
-      } else if (store.state.unitData.defense.isWeakElement) {
-        isWeakElement = true;
-      }
-
-      let isResistElement = false;
-      if (
-        attackElement !== "無" &&
-        (attackElement === defenseUnitData.element ||
-          store.state.unitData.defense.isResistElement)
-      ) {
-        isResistElement = true;
-      }
-
-      let directionPow = 1;
-      switch (store.state.unitData.attack.direction) {
-        case 0:
-          directionPow = defenseUnitData.frontDamageScale;
-          break;
-        case 1:
-          directionPow = defenseUnitData.sideDamageScale;
-          break;
-        case 2:
-          directionPow = defenseUnitData.backDamageScale;
-          break;
-      }
-
-      const isSlayer =
-        !isNoWeapon &&
-        masterData.findSlayerAndGuardName(
-          store.state.unitData.attack.equipmentSlayer
-        ) === defenseUnitData.slayer
-          ? true
-          : false;
-      const isGuard =
-        !store.state.unitData.defense.isNoArmor &&
-        masterData.findSlayerAndGuardName(
-          store.state.unitData.defense.equipmentGuard
-        ) === attackUnitData.slayer
-          ? true
-          : false;
-
-      const basicDamage = normalAttack.calcBasicDamage(
-        attack,
-        store.state.unitData.attack.baseAttack
-      );
-      const addDamage = normalAttack.calcAddDamage(
-        basicDamage,
-        attack,
-        store.state.unitData.attack.baseAttack,
-        defense,
-        store.state.unitData.defense.isDying,
-        isWeakElement
-      );
-      const damage = normalAttack.calcConditionDamage(
-        addDamage,
-        isResistElement,
-        directionPow,
-        store.state.unitData.attack.charge,
-        isSlayer,
-        isGuard,
-        store.state.unitData.attack.isCounter
-      );
-
-      this.setDamageResult(damage);
     },
     onChangeUnitData() {
       this.updateDamageResult();

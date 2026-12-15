@@ -236,11 +236,14 @@ export const Mixin = defineComponent({
       // 最終攻撃値/能力差値
       if (abilityData.type === "攻撃力") {
         const baseAttack = parameter.calcBasicAttack(
-          store.state,
+          store.state.unitData.attack,
           attackUnitData,
           attackClassData
         );
-        const attack = parameter.calcAttack(baseAttack, store.state);
+        const attack = parameter.calcAttack(
+          baseAttack,
+          store.state.unitData.attack
+        );
         power = Math.floor(attack / 5);
 
         const baseMagic = parameter.calcBasicMagic(
@@ -254,7 +257,7 @@ export const Mixin = defineComponent({
         );
 
         const baseDefense = parameter.calcBasicDefense(
-          store.state,
+          store.state.unitData.defense,
           defenseUnitData,
           defenseClassData
         );
@@ -263,7 +266,7 @@ export const Mixin = defineComponent({
           !defenseUnitData.isEquipableArmor;
         const defense = parameter.calcDefense(
           baseDefense,
-          store.state,
+          store.state.unitData.defense,
           isNoArmor
         );
 

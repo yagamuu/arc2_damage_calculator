@@ -4,18 +4,26 @@
       <thead>
         <tr>
           <th class="text-center">最終ダメージ</th>
-          <th class="text-center" v-for="(item, i) in 8" :key="i">
+          <th
+            class="text-center"
+            v-for="(pattern, i) in calculation.comboPatterns"
+            :key="i"
+          >
             パターン{{ i + 1 }}<br />
-            ({{ skillPatternProbability(i).toFixed(2) }}%)
+            ({{ pattern.probability.toFixed(2) }}%)
           </th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="(item, i) in 6" :key="i">
           <td class="text-center">{{ i }}</td>
-          <td class="text-center" v-for="(item2, j) in 8" :key="j">
-            <template v-if="isVisibleDamage(j)">{{
-              sharedState.damageResult[j][i]
+          <td
+            class="text-center"
+            v-for="(pattern, j) in calculation.comboPatterns"
+            :key="j"
+          >
+            <template v-if="pattern.isPossible">{{
+              pattern.damages[i]
             }}</template>
           </td>
         </tr>
@@ -36,7 +44,10 @@
 import { defineComponent } from "vue";
 import DescriptionUnitData from "./Description/DescriptionUnitData.vue";
 import store from "./store";
-import * as normalAttack from "@/domain/normalAttack";
+import {
+  calculateNormalAttack,
+  type NormalAttackCalculation
+} from "@/domain/normalAttack";
 
 export default defineComponent({
   components: { DescriptionUnitData },
@@ -46,48 +57,10 @@ export default defineComponent({
     };
   },
   computed: {
-    skillLv() {
-      return this.sharedState.unitData.attack.isNoWeapon
-        ? 0
-        : this.sharedState.unitData.attack.weaponSkillLv;
-    },
-    isCritical() {
-      return (
-        this.sharedState.unitData.attack.isCritical &&
-        !this.sharedState.unitData.attack.isNoWeapon
-      );
-    },
-    isCounter() {
-      return this.sharedState.unitData.attack.isCounter;
-    },
-    counterLv() {
-      return this.sharedState.unitData.attack.counterLv;
-    },
-    skillPattern() {
-      const skillPattern = normalAttack.skillPattern;
-      const counterSkillPattern = normalAttack.counterSkillPattern;
-
-      if (this.isCounter) {
-        return counterSkillPattern[this.counterLv];
-      }
-
-      return skillPattern;
-    }
-  },
-  methods: {
-    isVisibleDamage(index: number) {
-      if (this.isCritical && index === 7 && !this.isCounter) {
-        return true;
-      }
-      return this.skillPattern[this.skillLv][index] > 0 ? true : false;
-    },
-    skillPatternProbability(index: number) {
-      return normalAttack.skillPatternProbability(
-        this.skillLv,
-        index,
-        this.isCritical,
-        this.isCounter,
-        this.counterLv
+    calculation(): NormalAttackCalculation {
+      return calculateNormalAttack(
+        this.sharedState.unitData.attack,
+        this.sharedState.unitData.defense
       );
     }
   }
