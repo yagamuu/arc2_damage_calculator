@@ -1,7 +1,20 @@
+import type { AbilityData } from "@/types";
 import type {
   AbilityAttackStateUnitData,
   AbilityAttackStateCheckboxInterface
 } from "@/types/AbilityAttack/State";
+import { isResistElementApplied, type ElementToggles } from "./element";
+import { abilityNames, findAbility, findClass, findUnit } from "./masterData";
+import { isGuardApplied, isSlayerApplied } from "./slayerAndGuard";
+import {
+  calcAttack,
+  calcBasicAttack,
+  calcBasicDefense,
+  calcBasicMagic,
+  calcDefense,
+  calcMagic,
+  fixValue
+} from "./parameter";
 import {
   applyInitialLv,
   applyLv,
@@ -32,7 +45,7 @@ export const initAbilityDamageResult = (): number[] => {
  * @param {boolean} isResistElement 属性耐性
  * @return {number[]} 計算結果
  */
-export const calcAbilityDamage = (
+const calcAbilityDamage = (
   power: number,
   abilityPower: number,
   mp: number,
@@ -131,3 +144,160 @@ export const updateAbilityAttackAppearanceLv = (
     ...side,
     input: { ...side.input, appearanceLv }
   });
+
+export interface AbilityAttackCalculation {
+  // 乱数 0〜47 のダメージ
+  damages: number[];
+  minDamage: number;
+  maxDamage: number;
+  expectedDamage: number;
+  calculateProbabilityOfDamageAtLeast: (threshold: number) => number;
+}
+
+export const resolveAbilityMp = (
+  ability: AbilityData,
+  abilityLv: number
+): number => {
+  if (abilityLv === 1) {
+    return ability.mp1;
+  }
+  if (abilityLv === 2) {
+    return ability.mp2;
+  }
+  return ability.mp3;
+};
+
+const calculateAbilityDamages = (
+  attackSide: AbilityAttackStateUnitData,
+  defenseSide: AbilityAttackStateUnitData
+): number[] => {
+  const attackUnit = findUnit(attackSide.unitName);
+  const attackClass = attackUnit && findClass(attackUnit.className);
+  const defenseUnit = findUnit(defenseSide.unitName);
+  const defenseClass = defenseUnit && findClass(defenseUnit.className);
+  const ability = findAbility(attackSide.abilityName);
+  if (
+    attackUnit === undefined ||
+    attackClass === undefined ||
+    defenseUnit === undefined ||
+    defenseClass === undefined ||
+    ability === undefined
+  ) {
+    return initAbilityDamageResult();
+  }
+
+  const attackerMagic = calcMagic(
+    calcBasicMagic(attackSide, attackUnit, attackClass),
+    attackSide.equipmentMagic
+  );
+  let power: number;
+  let difference: number;
+  if (ability.type === "攻撃力") {
+    const attack = calcAttack(
+      calcBasicAttack(attackSide, attackUnit, attackClass),
+      attackSide
+    );
+    const isNoArmor = defenseSide.isNoArmor || !defenseUnit.isEquipableArmor;
+    const defense = calcDefense(
+      calcBasicDefense(defenseSide, defenseUnit, defenseClass),
+      defenseSide,
+      isNoArmor
+    );
+    power = Math.floor(attack / 5);
+    difference = attackerMagic - defense;
+  } else {
+    const defenderMagic = calcMagic(
+      calcBasicMagic(defenseSide, defenseUnit, defenseClass),
+      defenseSide.equipmentMagic
+    );
+    power = Math.floor(attackerMagic / 5);
+    difference = attackerMagic - defenderMagic;
+  }
+
+  const magicDefense =
+    defenseUnit.basicMagicDefense +
+    fixValue(defenseSide.equipmentMagicDefense, 0, 5);
+
+  return calcAbilityDamage(
+    power,
+    ability.power,
+    resolveAbilityMp(ability, attackSide.abilityLv),
+    difference,
+    magicDefense,
+    isSlayerApplied(attackSide, defenseUnit),
+    isGuardApplied(defenseSide, attackUnit),
+    // 弱点をスイッチの表示条件（resolveAbilityAttackElementToggles）で絞らないのは、
+    // スイッチが隠れていても保存済みの値を効かせる現行の判定を保つため
+    defenseSide.isWeakElement,
+    isResistElementApplied(ability.element, defenseSide, defenseUnit)
+  );
+};
+
+export const calculateAbilityAttack = (
+  attackSide: AbilityAttackStateUnitData,
+  defenseSide: AbilityAttackStateUnitData
+): AbilityAttackCalculation => {
+  const damages = calculateAbilityDamages(attackSide, defenseSide);
+  return {
+    damages,
+    minDamage: damages.reduce((a, b) => Math.min(a, b)),
+    maxDamage: damages.reduce((a, b) => Math.max(a, b)),
+    expectedDamage: Math.floor(
+      damages.reduce((a, b) => a + b) / damages.length
+    ),
+    calculateProbabilityOfDamageAtLeast: threshold => {
+      let count = 0;
+      damages.forEach(damage => {
+        count += threshold <= damage ? 1 : 0;
+      });
+      return (count / damages.length) * 100;
+    }
+  };
+};
+
+export const listSelectableAbilityNames = (unitName: string): string[] => {
+  if (unitName === "ヂークベック") {
+    return abilityNames;
+  }
+  const unit = findUnit(unitName);
+  const classData = unit && findClass(unit.className);
+  // ユニット・クラスが見つからないときも、該当する能力が無いときと同じく全能力にする
+  if (unit === undefined || classData === undefined) {
+    return abilityNames;
+  }
+
+  const selectableNames = [
+    unit.abilityName1,
+    unit.abilityName2,
+    unit.abilityName3,
+    unit.abilityName4,
+    unit.abilityName5,
+    unit.abilityName6,
+    unit.abilityName7,
+    unit.abilityName8,
+    classData.addAbilityName1,
+    classData.addAbilityName2,
+    classData.addAbilityName3,
+    classData.addAbilityName4,
+    classData.addAbilityName5,
+    classData.addAbilityName6
+  ].filter(
+    (name): name is string => name !== null && abilityNames.includes(name)
+  );
+
+  return selectableNames.length > 0 ? selectableNames : abilityNames;
+};
+
+export const resolveAbilityAttackElementToggles = (
+  attackSide: AbilityAttackStateUnitData,
+  defenseSide: AbilityAttackStateUnitData
+): ElementToggles => {
+  const attackElement = findAbility(attackSide.abilityName)?.element ?? null;
+  return {
+    attackElement,
+    canToggleWeakElement: attackElement !== null,
+    canToggleResistElement:
+      attackElement !== null &&
+      attackElement !== findUnit(defenseSide.unitName)?.element
+  };
+};
