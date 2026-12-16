@@ -1,5 +1,14 @@
-import type { ClassData, StateCheckboxInterface } from "@/types";
+import type { ClassData, StateCheckboxInterface, UnitData } from "@/types";
 import type { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
+import type { ElementToggles } from "./element";
+import * as formOptions from "./formOptions";
+import { findClass, findSlayerAndGuardName, findUnit } from "./masterData";
+import {
+  calcAttack,
+  calcBasicAttack,
+  calcBasicDefense,
+  calcDefense
+} from "./parameter";
 import {
   applyInitialLv,
   applyLv,
@@ -9,27 +18,12 @@ import {
 } from "./linkedInput";
 
 // チャージ補正
-export const chargePowList = [
-  1,
-  1.75,
-  2,
-  2.25,
-  2.5,
-  4,
-  4.5,
-  6,
-  4.5,
-  4.563,
-  5.25,
-  2.063,
-  2.063,
-  0,
-  0.125,
-  0
+const chargePowList = [
+  1, 1.75, 2, 2.25, 2.5, 4, 4.5, 6, 4.5, 4.563, 5.25, 2.063, 2.063, 0, 0.125, 0
 ];
 
 // 熟練Lvパターン
-export const skillPattern = [
+const skillPattern = [
   [100, 0, 0, 0, 0, 0, 0, 0],
   [87.5, 12.5, 0, 0, 0, 0, 0, 0],
   [75, 12.5, 6.25, 0, 6.25, 0, 0, 0],
@@ -49,7 +43,7 @@ export const skillPattern = [
 ];
 
 // 反撃時の熟練Lvパターン
-export const counterSkillPattern = [
+const counterSkillPattern = [
   // 反撃Lv0
   [
     [0, 0, 0, 0, 0, 0, 0, 0],
@@ -146,10 +140,7 @@ export const initDamageResult = (): number[][] => {
  * @param {number} baseAttack 基本攻撃力内部値
  * @return {number[][]} 計算結果(number[i][j],iがコンボパターン,jが乱数部分)
  */
-export const calcBasicDamage = (
-  attack: number,
-  baseAttack: number
-): number[][] => {
+const calcBasicDamage = (attack: number, baseAttack: number): number[][] => {
   const damageResult = initDamageResult();
 
   for (let i = 0; i < 8; i++) {
@@ -175,7 +166,7 @@ export const calcBasicDamage = (
  * @param {boolean} isWeakElement 属性弱点
  * @return {number[][]} 計算結果(number[i][j],iがコンボパターン,jが乱数部分)
  */
-export const calcAddDamage = (
+const calcAddDamage = (
   damageList: number[][],
   attack: number,
   baseAttack: number,
@@ -217,7 +208,7 @@ export const calcAddDamage = (
  * @param {boolean} isCounter 反撃か否か
  * @return {number[][]} 計算結果(number[i][j],iがコンボパターン,jが乱数部分)
  */
-export const calcConditionDamage = (
+const calcConditionDamage = (
   damageList: number[][],
   isResistElement: boolean,
   directionPow: number,
@@ -261,7 +252,7 @@ export const calcConditionDamage = (
  * @param {boolean} counterLv 反撃Lv
  * @return {number} 計算結果
  */
-export const skillPatternProbability = (
+const skillPatternProbability = (
   skillLv: number,
   index: number,
   isCritical: boolean,
@@ -345,3 +336,289 @@ export const updateNormalAttackAppearanceLv = (
     ...side,
     input: { ...side.input, appearanceLv }
   });
+
+export interface ComboPattern {
+  // 発生率（％）
+  probability: number;
+  // 画面の表に出すパターンか。発生率が 0 でもクリティカルのパターン8は出す
+  isPossible: boolean;
+  // 乱数部分 0〜5 のダメージ
+  damages: number[];
+}
+
+export interface NormalAttackCalculation {
+  comboPatterns: ComboPattern[];
+  minHitDamage: number;
+  maxHitDamage: number;
+  minGuardedDamage: number;
+  maxGuardedDamage: number;
+  expectedHitDamage: number;
+  hitRate: number;
+  // 回避された分を除いた、実際に防御される率（％）
+  effectiveGuardRate: number;
+  guardRate: number;
+  dodgeRate: number;
+  calculateProbabilityOfDamageAtLeast: (threshold: number) => number;
+}
+
+// フォームのラベルに出す攻撃属性。ダメージ計算では飛行敵ダメ増でさらに置き換わるが、ラベルには出さない
+const resolveDisplayedAttackElement = (
+  attackSide: NormalAttackStateUnitData,
+  attackUnit: UnitData | undefined
+): string | null =>
+  attackSide.weaponElement !== 0 && !attackSide.isNoWeapon
+    ? formOptions.weaponElement[attackSide.weaponElement].name
+    : (attackUnit?.element ?? null);
+
+const isBonusToFlyableApplied = (
+  attackSide: NormalAttackStateUnitData
+): boolean => !attackSide.isNoWeapon && attackSide.isBonusToFlyable;
+
+const resolveAttackElementForDamage = (
+  attackSide: NormalAttackStateUnitData,
+  attackUnit: UnitData
+): string | null =>
+  isBonusToFlyableApplied(attackSide)
+    ? "飛行敵"
+    : resolveDisplayedAttackElement(attackSide, attackUnit);
+
+// 入力の弱点をトグルの表示条件（resolveNormalAttackElementToggles）で絞らないのは、
+// トグルが隠れていても保存済みの値を効かせる現行の判定を保つため（Issue #91 の計画 B12）
+const isWeakElementApplied = (
+  attackSide: NormalAttackStateUnitData,
+  defenseSide: NormalAttackStateUnitData,
+  defenseUnit: UnitData
+): boolean =>
+  (isBonusToFlyableApplied(attackSide) && defenseUnit.isFlyable) ||
+  defenseSide.isWeakElement;
+
+const isResistElementApplied = (
+  attackElement: string | null,
+  defenseSide: NormalAttackStateUnitData,
+  defenseUnit: UnitData
+): boolean =>
+  attackElement !== "無" &&
+  (attackElement === defenseUnit.element || defenseSide.isResistElement);
+
+const resolveDirectionScale = (
+  direction: number,
+  defenseUnit: UnitData
+): number => {
+  switch (direction) {
+    case 0:
+      return defenseUnit.frontDamageScale;
+    case 1:
+      return defenseUnit.sideDamageScale;
+    case 2:
+      return defenseUnit.backDamageScale;
+    default:
+      return 1;
+  }
+};
+
+const isSlayerApplied = (
+  attackSide: NormalAttackStateUnitData,
+  defenseUnit: UnitData
+): boolean =>
+  !attackSide.isNoWeapon &&
+  findSlayerAndGuardName(attackSide.equipmentSlayer) === defenseUnit.slayer;
+
+// 防御力計算の「防具なし」と違い isEquipableArmor を見ないのは、現行の判定を保つため。
+// 防具を装備できないユニットでも、防具なしのチェックが外れていればガードは効く
+const isGuardApplied = (
+  defenseSide: NormalAttackStateUnitData,
+  attackUnit: UnitData
+): boolean =>
+  !defenseSide.isNoArmor &&
+  findSlayerAndGuardName(defenseSide.equipmentGuard) === attackUnit.slayer;
+
+const calculateDamageTable = (
+  attackSide: NormalAttackStateUnitData,
+  defenseSide: NormalAttackStateUnitData
+): number[][] => {
+  const attackUnit = findUnit(attackSide.unitName);
+  const attackClass = attackUnit && findClass(attackUnit.className);
+  const defenseUnit = findUnit(defenseSide.unitName);
+  const defenseClass = defenseUnit && findClass(defenseUnit.className);
+  if (
+    attackUnit === undefined ||
+    attackClass === undefined ||
+    defenseUnit === undefined ||
+    defenseClass === undefined
+  ) {
+    return initDamageResult();
+  }
+
+  const attack = calcAttack(
+    calcBasicAttack(attackSide, attackUnit, attackClass),
+    attackSide
+  );
+  const isNoArmor = defenseSide.isNoArmor || !defenseUnit.isEquipableArmor;
+  const defense = calcDefense(
+    calcBasicDefense(defenseSide, defenseUnit, defenseClass),
+    defenseSide,
+    isNoArmor
+  );
+
+  // calcBasicAttack の戻り値ではなく、バフや状態異常を掛ける前の入力値を渡すのは、現行の計算式どおりにするため
+  const basicDamage = calcBasicDamage(attack, attackSide.baseAttack);
+  const addDamage = calcAddDamage(
+    basicDamage,
+    attack,
+    attackSide.baseAttack,
+    defense,
+    defenseSide.isDying,
+    isWeakElementApplied(attackSide, defenseSide, defenseUnit)
+  );
+  return calcConditionDamage(
+    addDamage,
+    isResistElementApplied(
+      resolveAttackElementForDamage(attackSide, attackUnit),
+      defenseSide,
+      defenseUnit
+    ),
+    resolveDirectionScale(attackSide.direction, defenseUnit),
+    attackSide.charge,
+    isSlayerApplied(attackSide, defenseUnit),
+    isGuardApplied(defenseSide, attackUnit),
+    attackSide.isCounter
+  );
+};
+
+const buildComboPatterns = (
+  attackSide: NormalAttackStateUnitData,
+  damageTable: number[][]
+): ComboPattern[] => {
+  const skillLv = attackSide.isNoWeapon ? 0 : attackSide.weaponSkillLv;
+  const isCritical = attackSide.isCritical && !attackSide.isNoWeapon;
+  const patternTable = attackSide.isCounter
+    ? counterSkillPattern[attackSide.counterLv]
+    : skillPattern;
+  return damageTable.map((damages, index) => ({
+    damages,
+    probability: skillPatternProbability(
+      skillLv,
+      index,
+      isCritical,
+      attackSide.isCounter,
+      attackSide.counterLv
+    ),
+    isPossible:
+      (isCritical && index === 7 && !attackSide.isCounter) ||
+      patternTable[skillLv][index] > 0
+  }));
+};
+
+const calculateLvAdjustedRate = (
+  basicRate: number,
+  defenseLv: number,
+  attackLv: number
+): number => {
+  if (basicRate === 0) {
+    return 0;
+  }
+  const rate =
+    Math.floor((basicRate * 100) / 16) + Math.trunc((defenseLv - attackLv) / 2);
+  if (rate > 100) {
+    return 100;
+  }
+  if (rate < 0) {
+    return 0;
+  }
+  return rate;
+};
+
+export const calculateNormalAttack = (
+  attackSide: NormalAttackStateUnitData,
+  defenseSide: NormalAttackStateUnitData
+): NormalAttackCalculation => {
+  const comboPatterns = buildComboPatterns(
+    attackSide,
+    calculateDamageTable(attackSide, defenseSide)
+  );
+  const possibleDamages = comboPatterns
+    .filter(pattern => pattern.isPossible)
+    .flatMap(pattern => pattern.damages);
+  const minHitDamage =
+    possibleDamages.length === 0 ? 0 : Math.min(...possibleDamages);
+  const maxHitDamage = Math.max(0, ...possibleDamages);
+
+  const defenseUnit = findUnit(defenseSide.unitName);
+  const guardRate = defenseUnit
+    ? calculateLvAdjustedRate(
+        defenseUnit.basicGuard,
+        defenseSide.lv,
+        attackSide.lv
+      )
+    : 0;
+  // 反撃を除くのは、反撃ではチャージの倍率も掛からない（calcConditionDamage）のと揃えるため
+  const isDodgeImpossible = attackSide.charge > 0 && !attackSide.isCounter;
+  const dodgeRate =
+    defenseUnit && !isDodgeImpossible
+      ? calculateLvAdjustedRate(
+          defenseUnit.basicDodge,
+          defenseSide.lv,
+          attackSide.lv
+        )
+      : 0;
+  const hitRate = 100 * ((100 - dodgeRate) / 100) * ((100 - guardRate) / 100);
+  const effectiveGuardRate =
+    100 * ((100 - dodgeRate) / 100) * (guardRate / 100);
+
+  let expectedHitDamage = 0;
+  comboPatterns.forEach(pattern => {
+    expectedHitDamage +=
+      ((pattern.damages.reduce((sum, damage) => sum + damage) / 6) *
+        pattern.probability) /
+      100;
+  });
+
+  return {
+    comboPatterns,
+    minHitDamage,
+    maxHitDamage,
+    minGuardedDamage: Math.ceil(minHitDamage * 0.1),
+    maxGuardedDamage: Math.ceil(maxHitDamage * 0.1),
+    expectedHitDamage: Math.floor(expectedHitDamage),
+    hitRate,
+    effectiveGuardRate,
+    guardRate,
+    dodgeRate,
+    calculateProbabilityOfDamageAtLeast: threshold => {
+      const hitRatio = hitRate / 100;
+      const guardRatio = effectiveGuardRate / 100;
+      let probability = 0;
+      comboPatterns.forEach(pattern => {
+        const patternRatio = pattern.probability / 100;
+        pattern.damages.forEach(damage => {
+          probability +=
+            threshold <= damage ? (patternRatio / 6) * hitRatio : 0;
+          probability +=
+            threshold <= Math.ceil(damage * 0.1)
+              ? (patternRatio / 6) * guardRatio
+              : 0;
+        });
+      });
+      return probability * 100;
+    }
+  };
+};
+
+export const resolveNormalAttackElementToggles = (
+  attackSide: NormalAttackStateUnitData,
+  defenseSide: NormalAttackStateUnitData
+): ElementToggles => {
+  const attackElement = resolveDisplayedAttackElement(
+    attackSide,
+    findUnit(attackSide.unitName)
+  );
+  const canToggleWeakElement =
+    attackElement !== "無" && !isBonusToFlyableApplied(attackSide);
+  return {
+    attackElement,
+    canToggleWeakElement,
+    canToggleResistElement:
+      canToggleWeakElement &&
+      attackElement !== findUnit(defenseSide.unitName)?.element
+  };
+};

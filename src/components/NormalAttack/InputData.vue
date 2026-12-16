@@ -31,14 +31,19 @@
           <v-sheet tile>
             <v-card-text
               ><p>
-                ダメージ(ヒット)：{{ minDamage }}～{{ maxDamage }}<br />
-                ダメージ(防御)：{{ Math.ceil(minDamage * 0.1) }}～{{
-                  Math.ceil(maxDamage * 0.1)
+                ダメージ(ヒット)：{{ calculation.minHitDamage }}～{{
+                  calculation.maxHitDamage
                 }}<br />
-                ダメージ(ヒット)期待値：{{ expected }}<br />
-                ヒット率：{{ hit.toFixed(2) }}％<br />
-                防御率：{{ guardActual.toFixed(2) }}％({{ guard }}％)<br />
-                回避率：{{ dodge }}％
+                ダメージ(防御)：{{ calculation.minGuardedDamage }}～{{
+                  calculation.maxGuardedDamage
+                }}<br />
+                ダメージ(ヒット)期待値：{{ calculation.expectedHitDamage
+                }}<br />
+                ヒット率：{{ calculation.hitRate.toFixed(2) }}％<br />
+                防御率：{{ calculation.effectiveGuardRate.toFixed(2) }}％({{
+                  calculation.guardRate
+                }}％)<br />
+                回避率：{{ calculation.dodgeRate }}％
               </p>
               <v-text-field
                 type="number"
@@ -46,8 +51,8 @@
                 max="32767"
                 style="max-width: 350px"
                 label="入力値以上のダメージが発生する確率"
-                v-model="damage"
-                :messages="damageProbabilityMessage"
+                v-model="damageThreshold"
+                :messages="damageThresholdProbabilityMessage"
                 density="compact"
               ></v-text-field
             ></v-card-text>
@@ -107,8 +112,10 @@
 import { defineComponent } from "vue";
 import InputDataForm from "./InputData/InputDataForm.vue";
 import { Mixin } from "./Mixin";
-import * as masterData from "@/domain/masterData";
-import * as normalAttack from "@/domain/normalAttack";
+import {
+  calculateNormalAttack,
+  type NormalAttackCalculation
+} from "@/domain/normalAttack";
 import { NormalAttackStateInterface } from "@/types/NormalAttack/State";
 import clone from "clone";
 
@@ -132,163 +139,22 @@ export default defineComponent({
       dataName: "",
       snackbarText: "",
       snackbar: false,
-      damage: 0
+      damageThreshold: 0
     };
   },
   computed: {
-    skillPattern() {
-      const skillPattern = normalAttack.skillPattern;
-      const counterSkillPattern = normalAttack.counterSkillPattern;
-
-      if (this.sharedState.unitData.attack.isCounter) {
-        return counterSkillPattern[this.sharedState.unitData.attack.counterLv];
-      }
-
-      return skillPattern;
-    },
-    possibilityDamage() {
-      const skillLv = this.sharedState.unitData.attack.isNoWeapon
-        ? 0
-        : this.sharedState.unitData.attack.weaponSkillLv;
-      return this.sharedState.damageResult.reduce((pre, current, index) => {
-        if (
-          (this.sharedState.unitData.attack.isCritical &&
-            skillLv != 0 &&
-            !this.sharedState.unitData.attack.isCounter &&
-            index === 7) ||
-          this.skillPattern[skillLv][index] !== 0
-        ) {
-          pre.push(...current);
-        }
-        return pre;
-      }, []);
-    },
-    minDamage() {
-      if (this.possibilityDamage.length === 0) {
-        return 0;
-      }
-      return this.possibilityDamage.reduce((a, b) => Math.min(a, b));
-    },
-    maxDamage() {
-      return this.possibilityDamage.reduce((a, b) => Math.max(a, b), 0);
-    },
-    expected() {
-      const skillLv = this.sharedState.unitData.attack.isNoWeapon
-        ? 0
-        : this.sharedState.unitData.attack.weaponSkillLv;
-      const isCritical =
-        this.sharedState.unitData.attack.isCritical &&
-        !this.sharedState.unitData.attack.isNoWeapon;
-      const isCounter = this.sharedState.unitData.attack.isCounter;
-      const counterLv = this.sharedState.unitData.attack.counterLv;
-
-      let result = 0;
-      this.sharedState.damageResult.forEach((value, index) => {
-        result +=
-          ((value.reduce((pre, current) => pre + current) / 6) *
-            normalAttack.skillPatternProbability(
-              skillLv,
-              index,
-              isCritical,
-              isCounter,
-              counterLv
-            )) /
-          100;
-      });
-      return Math.floor(result);
-    },
-    guard() {
-      const defenseUnitData = masterData.findUnit(
-        this.sharedState.unitData.defense.unitName
+    calculation(): NormalAttackCalculation {
+      return calculateNormalAttack(
+        this.sharedState.unitData.attack,
+        this.sharedState.unitData.defense
       );
-      if (defenseUnitData === undefined) {
-        return 0;
-      }
-      const basicGuard = defenseUnitData.basicGuard;
-      if (basicGuard === 0) {
-        return 0;
-      }
-      const guard =
-        Math.floor((basicGuard * 100) / 16) +
-        Math.trunc(
-          (this.sharedState.unitData.defense.lv -
-            this.sharedState.unitData.attack.lv) /
-            2
-        );
-
-      if (guard > 100) return 100;
-      if (guard < 0) return 0;
-      return guard;
     },
-    guardActual() {
-      return 100 * ((100 - this.dodge) / 100) * (this.guard / 100);
-    },
-    dodge() {
-      if (
-        this.sharedState.unitData.attack.charge > 0 &&
-        !this.sharedState.unitData.attack.isCounter
-      ) {
-        return 0;
-      }
-
-      const defenseUnitData = masterData.findUnit(
-        this.sharedState.unitData.defense.unitName
+    damageThresholdProbabilityMessage(): string {
+      return (
+        this.calculation
+          .calculateProbabilityOfDamageAtLeast(Number(this.damageThreshold))
+          .toFixed(2) + "％"
       );
-      if (defenseUnitData === undefined) {
-        return 0;
-      }
-      const basicDodge = defenseUnitData.basicDodge;
-      if (basicDodge === 0) {
-        return 0;
-      }
-      const dodge =
-        Math.floor((basicDodge * 100) / 16) +
-        Math.trunc(
-          (this.sharedState.unitData.defense.lv -
-            this.sharedState.unitData.attack.lv) /
-            2
-        );
-      if (dodge > 100) return 100;
-      if (dodge < 0) return 0;
-      return dodge;
-    },
-    hit() {
-      return 100 * ((100 - this.dodge) / 100) * ((100 - this.guard) / 100);
-    },
-    damageProbabilityMessage() {
-      const skillLv = this.sharedState.unitData.attack.isNoWeapon
-        ? 0
-        : this.sharedState.unitData.attack.weaponSkillLv;
-      const isCritical =
-        this.sharedState.unitData.attack.isCritical &&
-        !this.sharedState.unitData.attack.isNoWeapon;
-      const isCounter = this.sharedState.unitData.attack.isCounter;
-      const counterLv = this.sharedState.unitData.attack.counterLv;
-
-      const hit = this.hit / 100;
-      const guard = this.guardActual / 100;
-
-      let result = 0;
-      this.sharedState.damageResult.forEach((damageArray, index) => {
-        const skillPatternProbability =
-          normalAttack.skillPatternProbability(
-            skillLv,
-            index,
-            isCritical,
-            isCounter,
-            counterLv
-          ) / 100;
-        damageArray.forEach(damage => {
-          result +=
-            this.damage <= damage ? (skillPatternProbability / 6) * hit : 0;
-          result +=
-            this.damage <= Math.ceil(damage * 0.1)
-              ? (skillPatternProbability / 6) * guard
-              : 0;
-        });
-      });
-
-      return (result * 100).toFixed(2) + "％";
     }
   },
   mounted() {

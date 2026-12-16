@@ -357,17 +357,27 @@
               v-model="isDying"
             ></v-switch>
           </v-col>
-          <v-col cols="12" sm="4" lg="4" v-if="isAbleManipWeakElement">
+          <v-col
+            cols="12"
+            sm="4"
+            lg="4"
+            v-if="elementToggles.canToggleWeakElement"
+          >
             <v-switch
-              :label="attackElement + '属性弱点'"
+              :label="elementToggles.attackElement + '属性弱点'"
               inset="material"
               density="compact"
               v-model="isWeakElement"
             ></v-switch>
           </v-col>
-          <v-col cols="12" sm="4" lg="4" v-if="isAbleManipResistElement">
+          <v-col
+            cols="12"
+            sm="4"
+            lg="4"
+            v-if="elementToggles.canToggleResistElement"
+          >
             <v-switch
-              :label="attackElement + '属性耐性'"
+              :label="elementToggles.attackElement + '属性耐性'"
               inset="material"
               density="compact"
               v-model="isResistElement"
@@ -386,6 +396,8 @@ import InputDataFormTextField from "@/components/Common/InputDataFormTextField.v
 import * as formOptions from "@/domain/formOptions";
 import * as parameter from "@/domain/parameter";
 import * as masterData from "@/domain/masterData";
+import { resolveNormalAttackElementToggles } from "@/domain/normalAttack";
+import type { ElementToggles } from "@/domain/element";
 import { Mixin } from "../Mixin";
 
 export default defineComponent({
@@ -442,47 +454,11 @@ export default defineComponent({
 
       return true;
     },
-    isAbleManipWeakElement() {
-      if (this.attackElement === "無") {
-        return false;
-      }
-      if (
-        this.sharedState.unitData.attack.isBonusToFlyable &&
-        !this.sharedState.unitData.attack.isNoWeapon
-      ) {
-        return false;
-      }
-      return true;
-    },
-    isAbleManipResistElement() {
-      const unitData = masterData.findUnit(
-        this.sharedState.unitData.defense.unitName
+    elementToggles(): ElementToggles {
+      return resolveNormalAttackElementToggles(
+        this.sharedState.unitData.attack,
+        this.sharedState.unitData.defense
       );
-
-      if (this.attackElement === "無") {
-        return false;
-      }
-      if (
-        this.sharedState.unitData.attack.isBonusToFlyable &&
-        !this.sharedState.unitData.attack.isNoWeapon
-      ) {
-        return false;
-      }
-      if (this.attackElement === unitData?.element) {
-        return false;
-      }
-      return true;
-    },
-    attackElement() {
-      const unitData = masterData.findUnit(
-        this.sharedState.unitData.attack.unitName
-      );
-      return this.sharedState.unitData.attack.weaponElement !== 0 &&
-        !this.sharedState.unitData.attack.isNoWeapon
-        ? formOptions.weaponElement[
-            this.sharedState.unitData.attack.weaponElement
-          ].name
-        : unitData?.element;
     },
     unitName: {
       get() {
