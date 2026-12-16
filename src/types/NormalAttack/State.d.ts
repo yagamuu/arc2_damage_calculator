@@ -1,4 +1,4 @@
-import { StateCheckboxInterface, StateUnitData } from "@/types";
+import { Side, StateCheckboxInterface, StateUnitData } from "@/types";
 
 export interface NormalAttackStateUnitData extends StateUnitData {
   isCritical: boolean;
@@ -13,15 +13,6 @@ export interface NormalAttackStateUnitData extends StateUnitData {
 }
 
 export interface NormalAttackStateInterface {
-  unitData: {
-    [key: string]: NormalAttackStateUnitData;
-    attack: NormalAttackStateUnitData;
-    defense: NormalAttackStateUnitData;
-  };
-  checkbox: {
-    [key: string]: StateCheckboxInterface;
-    attack: StateCheckboxInterface;
-    defense: StateCheckboxInterface;
-  };
-  damageResult: number[][];
+  unitData: Record<Side, NormalAttackStateUnitData>;
+  checkbox: Record<Side, StateCheckboxInterface>;
 }

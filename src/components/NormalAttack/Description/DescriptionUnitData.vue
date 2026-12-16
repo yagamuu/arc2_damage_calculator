@@ -193,119 +193,102 @@
   </v-card>
 </template>
 
-<script lang="ts">
-import { defineComponent, type PropType } from "vue";
+<script setup lang="ts">
+import { computed } from "vue";
 import type { Side } from "@/types";
-import store from "../store";
+import { useNormalAttack } from "@/composables/useNormalAttack";
 import * as masterData from "@/domain/masterData";
 import * as parameter from "@/domain/parameter";
 
-export default defineComponent({
-  components: {},
-  props: {
-    target: { type: String as PropType<Side>, required: true }
-  },
-  data() {
-    return {
-      sharedState: store.state
-    };
-  },
-  computed: {
-    unitData() {
-      return masterData.findUnit(
-        this.sharedState.unitData[this.target].unitName
-      );
-    },
-    classData() {
-      return this.unitData && masterData.findClass(this.unitData.className);
-    },
-    hp() {
-      if (this.classData === undefined) {
-        return 0;
-      }
-      return parameter.calcParameter(
-        this.classData.baseHitPoint,
-        store.state.unitData[this.target].appearanceLv,
-        this.classData.hasAppearanceLvHitPointBonus,
-        store.state.unitData[this.target].lv,
-        this.classData.growHitPoint
-      );
-    },
-    mp() {
-      if (this.classData === undefined) {
-        return 0;
-      }
-      return parameter.calcParameter(
-        this.classData.baseMagicPoint,
-        store.state.unitData[this.target].appearanceLv,
-        this.classData.hasAppearanceLvMagicPointBonus,
-        store.state.unitData[this.target].lv,
-        this.classData.growMagicPoint
-      );
-    },
-    attack() {
-      if (this.unitData === undefined) {
-        return 0;
-      }
-      return (
-        parameter.fixValue(
-          this.sharedState.unitData[this.target].baseAttack *
-            this.unitData.basicAttackModifier,
-          1,
-          2499
-        ) / 5
-      );
-    },
-    defense() {
-      if (this.unitData === undefined) {
-        return 0;
-      }
-      return (
-        parameter.fixValue(
-          this.sharedState.unitData[this.target].baseDefense *
-            this.unitData.basicDefenseModifier,
-          1,
-          2499
-        ) / 5
-      );
-    },
-    agility() {
-      if (this.unitData === undefined || this.classData === undefined) {
-        return 0;
-      }
-      const baseAgility = parameter.calcParameter(
-        this.classData.baseAgility,
-        store.state.unitData[this.target].appearanceLv,
-        false,
-        store.state.unitData[this.target].lv,
-        this.classData.growAgility
-      );
-      return (baseAgility + this.unitData.basicAgilityModifier) / 5;
-    },
-    title() {
-      return this.target === "attack" ? "攻撃側データ詳細" : "防御側データ詳細";
-    },
-    titleIcon() {
-      return this.target === "attack"
-        ? "mdi-sword"
-        : "mdi-shield-cross-outline";
-    },
-    toolBarColor() {
-      return this.target === "attack" ? "red" : "indigo";
-    }
-  },
-  methods: {
-    weaponType(type: string | null, skillLv: number | null) {
-      return type !== null ? `${type}(初期熟練Lv:${skillLv})` : "なし";
-    },
-    defaultEquipment(
-      defaultEquipment: string | null,
-      defaultEquipmentAttack: number | null
-    ) {
-      return defaultEquipment !== null
-        ? `${defaultEquipment}(初期ATT:${defaultEquipmentAttack})`
-        : "なし";
-    }
+const { target } = defineProps<{ target: Side }>();
+
+const { state } = useNormalAttack();
+
+const sideInput = computed(() => state.unitData[target]);
+
+const unitData = computed(() => masterData.findUnit(sideInput.value.unitName));
+const classData = computed(
+  () => unitData.value && masterData.findClass(unitData.value.className)
+);
+
+const hp = computed(() => {
+  if (classData.value === undefined) {
+    return 0;
   }
+  return parameter.calcParameter(
+    classData.value.baseHitPoint,
+    sideInput.value.appearanceLv,
+    classData.value.hasAppearanceLvHitPointBonus,
+    sideInput.value.lv,
+    classData.value.growHitPoint
+  );
 });
+const mp = computed(() => {
+  if (classData.value === undefined) {
+    return 0;
+  }
+  return parameter.calcParameter(
+    classData.value.baseMagicPoint,
+    sideInput.value.appearanceLv,
+    classData.value.hasAppearanceLvMagicPointBonus,
+    sideInput.value.lv,
+    classData.value.growMagicPoint
+  );
+});
+const attack = computed(() => {
+  if (unitData.value === undefined) {
+    return 0;
+  }
+  return (
+    parameter.fixValue(
+      sideInput.value.baseAttack * unitData.value.basicAttackModifier,
+      1,
+      2499
+    ) / 5
+  );
+});
+const defense = computed(() => {
+  if (unitData.value === undefined) {
+    return 0;
+  }
+  return (
+    parameter.fixValue(
+      sideInput.value.baseDefense * unitData.value.basicDefenseModifier,
+      1,
+      2499
+    ) / 5
+  );
+});
+const agility = computed(() => {
+  if (unitData.value === undefined || classData.value === undefined) {
+    return 0;
+  }
+  const baseAgility = parameter.calcParameter(
+    classData.value.baseAgility,
+    sideInput.value.appearanceLv,
+    false,
+    sideInput.value.lv,
+    classData.value.growAgility
+  );
+  return (baseAgility + unitData.value.basicAgilityModifier) / 5;
+});
+
+const title = computed(() =>
+  target === "attack" ? "攻撃側データ詳細" : "防御側データ詳細"
+);
+const titleIcon = computed(() =>
+  target === "attack" ? "mdi-sword" : "mdi-shield-cross-outline"
+);
+const toolBarColor = computed(() => (target === "attack" ? "red" : "indigo"));
+
+const weaponType = (type: string | null, skillLv: number | null) =>
+  type !== null ? `${type}(初期熟練Lv:${skillLv})` : "なし";
+
+const defaultEquipment = (
+  defaultEquipment: string | null,
+  defaultEquipmentAttack: number | null
+) =>
+  defaultEquipment !== null
+    ? `${defaultEquipment}(初期ATT:${defaultEquipmentAttack})`
+    : "なし";
 </script>
