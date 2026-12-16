@@ -7,7 +7,7 @@
       >
       <v-tooltip location="top">
         <template v-slot:activator="{ props: activatorProps }">
-          <v-btn icon v-bind="activatorProps" @click="swapUnitData">
+          <v-btn icon v-bind="activatorProps" @click="swapSides">
             <v-icon>mdi-swap-vertical</v-icon>
           </v-btn>
         </template>
@@ -20,8 +20,11 @@
         <v-row density="compact">
           <v-col cols="12" sm="4" lg="4">
             <v-autocomplete
-              :items="unitNameList"
-              v-model="unitName"
+              :items="unitNames"
+              :model-value="sideInput.unitName"
+              @update:model-value="
+                (unitName: string) => selectUnit(target, unitName)
+              "
               label="ユニット"
               density="compact"
             ></v-autocomplete>
@@ -29,7 +32,9 @@
           <v-col cols="6" sm="4" lg="4">
             <input-data-form-text-field
               label="Lv"
-              v-model:value="lv"
+              :value="sideInput.lv"
+              :normalize="clampLv"
+              @update:value="(lv: number) => updateLv(target, lv)"
               :min="1"
               :max="1000"
               tooltip="現在のLvを入力してください"
@@ -42,8 +47,13 @@
               label="登場Lv"
               :min="1"
               :max="1000"
-              v-model:value="appearanceLv"
-              v-model:checkbox="appearanceLvCheckbox"
+              :value="sideInput.appearanceLv"
+              :normalize="clampLv"
+              @update:value="
+                (appearanceLv: number) =>
+                  updateAppearanceLv(target, appearanceLv)
+              "
+              v-model:checkbox="sideCheckbox.appearanceLv"
               tooltip="ユニットの加入時点のLvを入力してください"
             />
           </v-col>
@@ -55,8 +65,8 @@
         >
           <v-col cols="12" sm="4" lg="4">
             <v-autocomplete
-              :items="abilityList"
-              v-model="abilityName"
+              :items="selectableAbilityNames"
+              v-model="sideInput.abilityName"
               label="特殊能力"
               :messages="abilityNameMessage"
               density="compact"
@@ -65,7 +75,7 @@
           <v-col cols="12" sm="4" lg="4">
             <v-select
               :items="formOptions.abilityLv"
-              v-model="abilityLv"
+              v-model="sideInput.abilityLv"
               label="特殊能力Lv"
               :messages="abilityLvMessage"
               density="compact"
@@ -83,8 +93,9 @@
               hasCheckbox
               checkboxTooltip="任意の基本攻撃力内部値を設定したい場合チェックしてください"
               label="基本攻撃力内部値"
-              v-model:value="baseAttack"
-              v-model:checkbox="baseAttackCheckbox"
+              v-model:value="sideInput.baseAttack"
+              v-model:checkbox="sideCheckbox.baseAttack"
+              :normalize="clampBaseParameter"
               :min="1"
               :max="2499"
               :messages="baseAttackMessage"
@@ -101,8 +112,9 @@
               hasCheckbox
               checkboxTooltip="任意の基本防御力内部値を設定したい場合チェックしてください"
               label="基本防御力内部値"
-              v-model:value="baseDefense"
-              v-model:checkbox="baseDefenseCheckbox"
+              v-model:value="sideInput.baseDefense"
+              v-model:checkbox="sideCheckbox.baseDefense"
+              :normalize="clampBaseParameter"
               :min="1"
               :max="2499"
               :messages="baseDefenseMessage"
@@ -119,8 +131,9 @@
               hasCheckbox
               checkboxTooltip="任意の基本魔力内部値を設定したい場合チェックしてください"
               label="基本魔力内部値"
-              v-model:value="baseMagic"
-              v-model:checkbox="baseMagicCheckbox"
+              v-model:value="sideInput.baseMagic"
+              v-model:checkbox="sideCheckbox.baseMagic"
+              :normalize="clampBaseParameter"
               :min="1"
               :max="2499"
               :messages="baseMagicMessage"
@@ -137,7 +150,7 @@
               item-title="name"
               item-value="effect"
               :items="formOptions.attackBuff"
-              v-model="attackBuff"
+              v-model="sideInput.attackBuff"
               label="攻撃力上昇or低下"
               density="compact"
             ></v-select>
@@ -152,7 +165,7 @@
               item-title="name"
               item-value="effect"
               :items="formOptions.defenseBuff"
-              v-model="defenseBuff"
+              v-model="sideInput.defenseBuff"
               label="防御力上昇or低下"
               density="compact"
             ></v-select>
@@ -167,7 +180,7 @@
               item-title="name"
               item-value="effect"
               :items="formOptions.magicBuff"
-              v-model="magicBuff"
+              v-model="sideInput.magicBuff"
               label="魔力上昇or低下"
               density="compact"
             ></v-select>
@@ -184,7 +197,7 @@
               item-title="name"
               item-value="effect"
               :items="formOptions.debuff"
-              v-model="debuff"
+              v-model="sideInput.debuff"
               label="ヘモジーor石化"
               density="compact"
             ></v-select>
@@ -192,7 +205,7 @@
           <v-col cols="12" sm="4" lg="4">
             <v-switch
               label="ウィークエネミー"
-              v-model="isWeakEnemy"
+              v-model="sideInput.isWeakEnemy"
               inset="material"
               density="compact"
               hide-details
@@ -202,7 +215,7 @@
           <v-col cols="12" sm="4" lg="4" v-if="isStrengthAbility">
             <v-switch
               label="毒"
-              v-model="isPoison"
+              v-model="sideInput.isPoison"
               inset="material"
               density="compact"
               hide-details
@@ -220,7 +233,7 @@
             <v-switch
               class="mt-0"
               label="武器非装備or刀破斬"
-              v-model="isNoWeapon"
+              v-model="sideInput.isNoWeapon"
               inset="material"
               density="compact"
               hide-details
@@ -235,7 +248,7 @@
             <v-switch
               class="mt-0"
               label="防具非装備"
-              v-model="isNoArmor"
+              v-model="sideInput.isNoArmor"
               inset="material"
               density="compact"
               hide-details
@@ -248,11 +261,12 @@
               cols="12"
               sm="3"
               lg="3"
-              v-if="!isNoWeapon && isStrengthAbility"
+              v-if="!sideInput.isNoWeapon && isStrengthAbility"
             >
               <input-data-form-text-field
                 label="武器ATT"
-                v-model:value="weaponAttack"
+                v-model:value="sideInput.weaponAttack"
+                :normalize="clampEquipmentValue"
                 :min="0"
                 :max="499.8"
                 tooltip="装備武器のATTを入力してください"
@@ -261,20 +275,21 @@
             <v-col cols="12" sm="3" lg="3" v-if="isStrengthAbility">
               <input-data-form-text-field
                 label="他装備ATT"
-                v-model:value="equipmentAttack"
+                v-model:value="sideInput.equipmentAttack"
+                :normalize="clampEquipmentValue"
                 :min="0"
                 :max="499.8"
                 tooltip="装備特殊効果「装備すると攻撃力上昇」を持つアイテムを装備している場合、<br />その上昇値を入力してください"
               />
             </v-col>
-            <v-col cols="12" sm="3" lg="3" v-if="!isNoWeapon">
+            <v-col cols="12" sm="3" lg="3" v-if="!sideInput.isNoWeapon">
               <v-tooltip location="top">
                 <template v-slot:activator="{ props: activatorProps }">
                   <v-select
                     item-title="name"
                     item-value="id"
                     :items="formOptions.slayerAndGuard"
-                    v-model="equipmentSlayer"
+                    v-model="sideInput.equipmentSlayer"
                     label="スレイヤー装備"
                     v-bind="activatorProps"
                     density="compact"
@@ -291,11 +306,14 @@
               cols="12"
               sm="3"
               lg="3"
-              v-if="!isNoArmor && isEquipableArmor && isStrengthAbility"
+              v-if="
+                !sideInput.isNoArmor && isEquipableArmor && isStrengthAbility
+              "
             >
               <input-data-form-text-field
                 label="防具1DEF"
-                v-model:value="armorDefense1"
+                v-model:value="sideInput.armorDefense1"
+                :normalize="clampEquipmentValue"
                 :min="0"
                 :max="499.8"
                 tooltip="装備防具のDEFを入力してください(中央)"
@@ -305,11 +323,14 @@
               cols="12"
               sm="3"
               lg="3"
-              v-if="!isNoArmor && isEquipableArmor && isStrengthAbility"
+              v-if="
+                !sideInput.isNoArmor && isEquipableArmor && isStrengthAbility
+              "
             >
               <input-data-form-text-field
                 label="防具2DEF"
-                v-model:value="armorDefense2"
+                v-model:value="sideInput.armorDefense2"
+                :normalize="clampEquipmentValue"
                 :min="0"
                 :max="499.8"
                 tooltip="装備防具のDEFを入力してください(下段)"
@@ -318,7 +339,8 @@
             <v-col cols="12" sm="3" lg="3" v-if="isStrengthAbility">
               <input-data-form-text-field
                 label="他装備DEF"
-                v-model:value="equipmentDefense"
+                v-model:value="sideInput.equipmentDefense"
+                :normalize="clampEquipmentValue"
                 :min="0"
                 :max="499.8"
                 tooltip="装備特殊効果「装備すると防御力上昇」を持つアイテムを装備している場合、<br />その上昇値を入力してください"
@@ -328,7 +350,7 @@
               cols="12"
               sm="3"
               lg="3"
-              v-if="!isNoArmor && isEquipableArmor"
+              v-if="!sideInput.isNoArmor && isEquipableArmor"
             >
               <v-tooltip location="top">
                 <template v-slot:activator="{ props: activatorProps }">
@@ -336,7 +358,7 @@
                     item-title="name"
                     item-value="id"
                     :items="formOptions.slayerAndGuard"
-                    v-model="equipmentGuard"
+                    v-model="sideInput.equipmentGuard"
                     label="ガード装備"
                     v-bind="activatorProps"
                     density="compact"
@@ -356,7 +378,8 @@
           >
             <input-data-form-text-field
               label="装備MAG"
-              v-model:value="equipmentMagic"
+              v-model:value="sideInput.equipmentMagic"
+              :normalize="clampEquipmentValue"
               :min="0"
               :max="499.8"
               tooltip="装備特殊効果「装備すると魔力上昇」を持つアイテムを装備している場合、<br />その上昇値を入力してください"
@@ -365,7 +388,8 @@
           <v-col cols="12" sm="3" lg="3" v-if="target === 'defense'">
             <input-data-form-text-field
               label="装備魔防御"
-              v-model:value="equipmentMagicDefense"
+              v-model:value="sideInput.equipmentMagicDefense"
+              :normalize="clampMagicDefense"
               :min="0"
               :max="5"
               tooltip="装備特殊効果「装備すると魔防御上昇」を持つアイテムを装備している場合、<br />その上昇値を入力してください"
@@ -392,7 +416,7 @@
               :label="elementToggles.attackElement + '属性弱点'"
               inset="material"
               density="compact"
-              v-model="isWeakElement"
+              v-model="sideInput.isWeakElement"
             ></v-switch>
           </v-col>
           <v-col
@@ -405,7 +429,7 @@
               :label="elementToggles.attackElement + '属性耐性'"
               inset="material"
               density="compact"
-              v-model="isResistElement"
+              v-model="sideInput.isResistElement"
             ></v-switch>
           </v-col>
         </v-row>
@@ -414,387 +438,90 @@
   </v-card>
 </template>
 
-<script lang="ts">
-import { defineComponent, type PropType } from "vue";
+<script setup lang="ts">
+import { computed } from "vue";
 import type { Side } from "@/types";
 import InputDataFormTextField from "@/components/Common/InputDataFormTextField.vue";
 import * as formOptions from "@/domain/formOptions";
-import * as parameter from "@/domain/parameter";
-import * as masterData from "@/domain/masterData";
-import * as abilityAttack from "@/domain/abilityAttack";
-import type { ElementToggles } from "@/domain/element";
-import { Mixin } from "../Mixin";
+import {
+  clampLv,
+  clampBaseParameter,
+  clampEquipmentValue,
+  clampMagicDefense
+} from "@/domain/parameter";
+import { findAbility, findUnit, unitNames } from "@/domain/masterData";
+import {
+  resolveAbilityMp,
+  resolveAbilityAttackElementToggles
+} from "@/domain/abilityAttack";
+import { useAbilityAttack } from "@/composables/useAbilityAttack";
 
-export default defineComponent({
-  mixins: [Mixin],
-  components: { InputDataFormTextField },
-  props: {
-    target: { type: String as PropType<Side>, required: true }
-  },
-  computed: {
-    title() {
-      return this.target === "attack" ? "攻撃側データ" : "防御側データ";
-    },
-    titleIcon() {
-      return this.target === "attack"
-        ? "mdi-sword"
-        : "mdi-shield-cross-outline";
-    },
-    toolBarColor() {
-      return this.target === "attack" ? "red" : "indigo";
-    },
-    formOptions() {
-      return formOptions;
-    },
-    abilityNameMessage() {
-      const abilityData = masterData.findAbility(
-        this.sharedState.unitData[this.target].abilityName
-      );
+const { target } = defineProps<{ target: Side }>();
 
-      if (!abilityData?.power || !abilityData?.type) {
-        return "";
-      }
+const {
+  state,
+  selectableAbilityNames,
+  selectUnit,
+  updateLv,
+  updateAppearanceLv,
+  swapSides
+} = useAbilityAttack();
 
-      return `威力:${abilityData.power} タイプ:${abilityData.type}`;
-    },
-    abilityLvMessage() {
-      const abilityData = masterData.findAbility(
-        this.sharedState.unitData[this.target].abilityName
-      );
-      if (abilityData === undefined) {
-        return "";
-      }
+const sideInput = computed(() => state.unitData[target]);
+const sideCheckbox = computed(() => state.checkbox[target]);
 
-      return `消費MP:${abilityAttack.resolveAbilityMp(
-        abilityData,
-        this.sharedState.unitData.attack.abilityLv
-      )}`;
-    },
-    baseAttackMessage() {
-      const unitData = masterData.findUnit(
-        this.sharedState.unitData[this.target].unitName
-      );
+const title = computed(() =>
+  target === "attack" ? "攻撃側データ" : "防御側データ"
+);
+const titleIcon = computed(() =>
+  target === "attack" ? "mdi-sword" : "mdi-shield-cross-outline"
+);
+const toolBarColor = computed(() => (target === "attack" ? "red" : "indigo"));
 
-      if (!unitData?.basicAttackModifier) {
-        return "修正値x？";
-      }
+// 特殊能力を選ぶのは攻撃側だけで、防御側のフォームの項目もこの特殊能力のタイプで出し分ける
+const attackSideAbility = computed(() =>
+  findAbility(state.unitData.attack.abilityName)
+);
 
-      return "修正値x" + unitData.basicAttackModifier;
-    },
-    baseDefenseMessage() {
-      const unitData = masterData.findUnit(
-        this.sharedState.unitData[this.target].unitName
-      );
+const abilityNameMessage = computed(() =>
+  attackSideAbility.value?.power && attackSideAbility.value?.type
+    ? `威力:${attackSideAbility.value.power} タイプ:${attackSideAbility.value.type}`
+    : ""
+);
+const abilityLvMessage = computed(() =>
+  attackSideAbility.value
+    ? `消費MP:${resolveAbilityMp(attackSideAbility.value, state.unitData.attack.abilityLv)}`
+    : ""
+);
 
-      if (!unitData?.basicDefenseModifier) {
-        return "修正値x？";
-      }
+const unit = computed(() => findUnit(sideInput.value.unitName));
 
-      return "修正値x" + unitData.basicDefenseModifier;
-    },
-    baseMagicMessage() {
-      const unitData = masterData.findUnit(
-        this.sharedState.unitData[this.target].unitName
-      );
+const baseAttackMessage = computed(() =>
+  unit.value?.basicAttackModifier
+    ? "修正値x" + unit.value.basicAttackModifier
+    : "修正値x？"
+);
+const baseDefenseMessage = computed(() =>
+  unit.value?.basicDefenseModifier
+    ? "修正値x" + unit.value.basicDefenseModifier
+    : "修正値x？"
+);
+const baseMagicMessage = computed(() =>
+  unit.value?.basicMagicModifier
+    ? "修正値x" + unit.value.basicMagicModifier
+    : "修正値x？"
+);
+const isEquipableArmor = computed(() => !!unit.value?.isEquipableArmor);
 
-      if (!unitData?.basicMagicModifier) {
-        return "修正値x？";
-      }
+const isStrengthAbility = computed(
+  () => attackSideAbility.value?.type === "攻撃力"
+);
+const isMagicAbility = computed(() => attackSideAbility.value?.type === "魔力");
 
-      return "修正値x" + unitData.basicMagicModifier;
-    },
-    isStrengthAbility() {
-      const abilityData = masterData.findAbility(
-        this.sharedState.unitData.attack.abilityName
-      );
-
-      return abilityData?.type === "攻撃力";
-    },
-    isMagicAbility() {
-      const abilityData = masterData.findAbility(
-        this.sharedState.unitData.attack.abilityName
-      );
-
-      return abilityData?.type === "魔力";
-    },
-    isEquipableArmor() {
-      const unitData = masterData.findUnit(
-        this.sharedState.unitData[this.target].unitName
-      );
-
-      if (!unitData?.isEquipableArmor) {
-        return false;
-      }
-
-      return true;
-    },
-    elementToggles(): ElementToggles {
-      return abilityAttack.resolveAbilityAttackElementToggles(
-        this.sharedState.unitData.attack,
-        this.sharedState.unitData.defense
-      );
-    },
-    unitName: {
-      get() {
-        return this.sharedState.unitData[this.target].unitName;
-      },
-      set(unitName: string) {
-        this.setUnitName(unitName, this.target);
-      }
-    },
-    abilityName: {
-      get() {
-        return this.sharedState.unitData[this.target].abilityName;
-      },
-      set(abilityName: string) {
-        this.setAbilityName(abilityName, this.target);
-      }
-    },
-    abilityLv: {
-      get() {
-        return this.sharedState.unitData[this.target].abilityLv;
-      },
-      set(abilityLv: number) {
-        this.setAbilityLv(abilityLv, this.target);
-      }
-    },
-    lv: {
-      get() {
-        return this.sharedState.unitData[this.target].lv;
-      },
-      set(lv: number) {
-        lv = parameter.fixValue(lv, 1, 1000);
-        this.setLv(lv, this.target);
-      }
-    },
-    appearanceLv: {
-      get() {
-        return this.sharedState.unitData[this.target].appearanceLv;
-      },
-      set(appearanceLv: number) {
-        appearanceLv = parameter.fixValue(appearanceLv, 1, 1000);
-        this.setAppearanceLv(appearanceLv, this.target);
-      }
-    },
-    appearanceLvCheckbox: {
-      get() {
-        return this.sharedState.checkbox[this.target].appearanceLv;
-      },
-      set(appearanceLv: boolean) {
-        this.setAppearanceLvCheckbox(appearanceLv, this.target);
-      }
-    },
-    baseAttack: {
-      get() {
-        return this.sharedState.unitData[this.target].baseAttack;
-      },
-      set(baseAttack: number) {
-        baseAttack = parameter.fixValue(baseAttack, 1, 2499);
-        this.setBaseAttack(baseAttack, this.target);
-      }
-    },
-    baseAttackCheckbox: {
-      get() {
-        return this.sharedState.checkbox[this.target].baseAttack;
-      },
-      set(baseAttack: boolean) {
-        this.setBaseAttackCheckbox(baseAttack, this.target);
-      }
-    },
-    baseDefense: {
-      get() {
-        return this.sharedState.unitData[this.target].baseDefense;
-      },
-      set(baseDefense: number) {
-        baseDefense = parameter.fixValue(baseDefense, 1, 2499);
-        this.setBaseDefense(baseDefense, this.target);
-      }
-    },
-    baseDefenseCheckbox: {
-      get() {
-        return this.sharedState.checkbox[this.target].baseDefense;
-      },
-      set(baseDefense: boolean) {
-        this.setBaseDefenseCheckbox(baseDefense, this.target);
-      }
-    },
-    baseMagic: {
-      get() {
-        return this.sharedState.unitData[this.target].baseMagic;
-      },
-      set(baseMagic: number) {
-        baseMagic = parameter.fixValue(baseMagic, 1, 2499);
-        this.setBaseMagic(baseMagic, this.target);
-      }
-    },
-    baseMagicCheckbox: {
-      get() {
-        return this.sharedState.checkbox[this.target].baseMagic;
-      },
-      set(baseMagic: boolean) {
-        this.setBaseMagicCheckbox(baseMagic, this.target);
-      }
-    },
-    debuff: {
-      get() {
-        return this.sharedState.unitData[this.target].debuff;
-      },
-      set(debuff: number) {
-        this.setDebuff(debuff, this.target);
-      }
-    },
-    attackBuff: {
-      get() {
-        return this.sharedState.unitData[this.target].attackBuff;
-      },
-      set(attackBuff: number) {
-        this.setAttackBuff(attackBuff, this.target);
-      }
-    },
-    defenseBuff: {
-      get() {
-        return this.sharedState.unitData[this.target].defenseBuff;
-      },
-      set(defenseBuff: number) {
-        this.setDefenseBuff(defenseBuff, this.target);
-      }
-    },
-    magicBuff: {
-      get() {
-        return this.sharedState.unitData[this.target].magicBuff;
-      },
-      set(magicBuff: number) {
-        this.setMagicBuff(magicBuff, this.target);
-      }
-    },
-    isWeakEnemy: {
-      get() {
-        return this.sharedState.unitData[this.target].isWeakEnemy;
-      },
-      set(isWeakEnemy: boolean) {
-        this.setIsWeakEnemy(isWeakEnemy, this.target);
-      }
-    },
-    isPoison: {
-      get() {
-        return this.sharedState.unitData[this.target].isPoison;
-      },
-      set(isPoison: boolean) {
-        this.setIsPoison(isPoison, this.target);
-      }
-    },
-    isNoWeapon: {
-      get() {
-        return this.sharedState.unitData[this.target].isNoWeapon;
-      },
-      set(isNoWeapon: boolean) {
-        this.setIsNoWeapon(isNoWeapon, this.target);
-      }
-    },
-    isNoArmor: {
-      get() {
-        return this.sharedState.unitData[this.target].isNoArmor;
-      },
-      set(isNoArmor: boolean) {
-        this.setIsNoArmor(isNoArmor, this.target);
-      }
-    },
-    weaponAttack: {
-      get() {
-        return this.sharedState.unitData[this.target].weaponAttack;
-      },
-      set(weaponAttack: number) {
-        weaponAttack = parameter.fixValue(weaponAttack * 5, 0, 2499) / 5;
-        this.setWeaponAttack(weaponAttack, this.target);
-      }
-    },
-    equipmentAttack: {
-      get() {
-        return this.sharedState.unitData[this.target].equipmentAttack;
-      },
-      set(equipmentAttack: number) {
-        equipmentAttack = parameter.fixValue(equipmentAttack * 5, 0, 2499) / 5;
-        this.setEquipmentAttack(equipmentAttack, this.target);
-      }
-    },
-    equipmentSlayer: {
-      get() {
-        return this.sharedState.unitData[this.target].equipmentSlayer;
-      },
-      set(equipmentSlayer: number) {
-        this.setEquipmentSlayer(equipmentSlayer, this.target);
-      }
-    },
-    armorDefense1: {
-      get() {
-        return this.sharedState.unitData[this.target].armorDefense1;
-      },
-      set(armorDefense1: number) {
-        armorDefense1 = parameter.fixValue(armorDefense1 * 5, 0, 2499) / 5;
-        this.setArmorDefense1(armorDefense1, this.target);
-      }
-    },
-    armorDefense2: {
-      get() {
-        return this.sharedState.unitData[this.target].armorDefense2;
-      },
-      set(armorDefense2: number) {
-        armorDefense2 = parameter.fixValue(armorDefense2 * 5, 0, 2499) / 5;
-        this.setArmorDefense2(armorDefense2, this.target);
-      }
-    },
-    equipmentDefense: {
-      get() {
-        return this.sharedState.unitData[this.target].equipmentDefense;
-      },
-      set(equipmentDefense: number) {
-        equipmentDefense =
-          parameter.fixValue(equipmentDefense * 5, 0, 2499) / 5;
-        this.setEquipmentDefense(equipmentDefense, this.target);
-      }
-    },
-    equipmentGuard: {
-      get() {
-        return this.sharedState.unitData[this.target].equipmentGuard;
-      },
-      set(equipmentGuard: number) {
-        this.setEquipmentGuard(equipmentGuard, this.target);
-      }
-    },
-    isWeakElement: {
-      get() {
-        return this.sharedState.unitData[this.target].isWeakElement;
-      },
-      set(isWeakElement: boolean) {
-        this.setIsWeakElement(isWeakElement, this.target);
-      }
-    },
-    isResistElement: {
-      get() {
-        return this.sharedState.unitData[this.target].isResistElement;
-      },
-      set(isResistElement: boolean) {
-        this.setIsResistElement(isResistElement, this.target);
-      }
-    },
-    equipmentMagic: {
-      get() {
-        return this.sharedState.unitData[this.target].equipmentMagic;
-      },
-      set(equipmentMagic: number) {
-        equipmentMagic = parameter.fixValue(equipmentMagic * 5, 0, 2499) / 5;
-        this.setEquipmentMagic(equipmentMagic, this.target);
-      }
-    },
-    equipmentMagicDefense: {
-      get() {
-        return this.sharedState.unitData[this.target].equipmentMagicDefense;
-      },
-      set(equipmentMagicDefense: number) {
-        equipmentMagicDefense = parameter.fixValue(equipmentMagicDefense, 0, 5);
-        this.setEquipmentMagicDefense(equipmentMagicDefense, this.target);
-      }
-    }
-  }
-});
+const elementToggles = computed(() =>
+  resolveAbilityAttackElementToggles(
+    state.unitData.attack,
+    state.unitData.defense
+  )
+);
 </script>

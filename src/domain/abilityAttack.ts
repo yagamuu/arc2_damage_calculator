@@ -28,7 +28,7 @@ import {
  * 初期化ダメージ配列(特殊能力)を取得
  * @return {number[]} ダメージ配列
  */
-export const initAbilityDamageResult = (): number[] => {
+const initAbilityDamageResult = (): number[] => {
   const result = new Array<number>(48).fill(0);
   return result;
 };

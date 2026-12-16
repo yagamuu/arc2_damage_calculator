@@ -11,11 +11,6 @@
   </v-container>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
+<script setup lang="ts">
 import DescriptionUnitData from "./Description/DescriptionUnitData.vue";
-
-export default defineComponent({
-  components: { DescriptionUnitData }
-});
 </script>

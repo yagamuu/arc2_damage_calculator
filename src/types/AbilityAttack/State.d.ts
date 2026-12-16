@@ -1,4 +1,4 @@
-import { StateCheckboxInterface, StateUnitData } from "@/types";
+import { Side, StateCheckboxInterface, StateUnitData } from "@/types";
 
 export interface AbilityAttackStateUnitData extends StateUnitData {
   abilityName: string;
@@ -9,21 +9,11 @@ export interface AbilityAttackStateUnitData extends StateUnitData {
   equipmentMagicDefense: number;
 }
 
-export interface AbilityAttackStateCheckboxInterface
-  extends StateCheckboxInterface {
+export interface AbilityAttackStateCheckboxInterface extends StateCheckboxInterface {
   baseMagic: boolean;
 }
 
 export interface AbilityAttackStateInterface {
-  unitData: {
-    [key: string]: AbilityAttackStateUnitData;
-    attack: AbilityAttackStateUnitData;
-    defense: AbilityAttackStateUnitData;
-  };
-  checkbox: {
-    [key: string]: AbilityAttackStateCheckboxInterface;
-    attack: AbilityAttackStateCheckboxInterface;
-    defense: AbilityAttackStateCheckboxInterface;
-  };
-  damageResult: number[];
+  unitData: Record<Side, AbilityAttackStateUnitData>;
+  checkbox: Record<Side, AbilityAttackStateCheckboxInterface>;
 }

@@ -317,3 +317,6 @@ export const clampBaseParameter = (value: number): number =>
 // 装備の値は内部で 5 倍した整数で持つため、0.2 刻みに切り捨てる
 export const clampEquipmentValue = (value: number): number =>
   fixValue(value * 5, 0, 2499) / 5;
+
+export const clampMagicDefense = (value: number): number =>
+  fixValue(value, 0, 5);
