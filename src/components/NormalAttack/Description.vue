@@ -40,29 +40,9 @@
   </v-container>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
+<script setup lang="ts">
 import DescriptionUnitData from "./Description/DescriptionUnitData.vue";
-import store from "./store";
-import {
-  calculateNormalAttack,
-  type NormalAttackCalculation
-} from "@/domain/normalAttack";
+import { useNormalAttack } from "@/composables/useNormalAttack";
 
-export default defineComponent({
-  components: { DescriptionUnitData },
-  data() {
-    return {
-      sharedState: store.state
-    };
-  },
-  computed: {
-    calculation(): NormalAttackCalculation {
-      return calculateNormalAttack(
-        this.sharedState.unitData.attack,
-        this.sharedState.unitData.defense
-      );
-    }
-  }
-});
+const { calculation } = useNormalAttack();
 </script>

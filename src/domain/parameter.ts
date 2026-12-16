@@ -308,3 +308,12 @@ export const calcMagic = (
 
   return magic;
 };
+
+export const clampLv = (lv: number): number => fixValue(lv, 1, 1000);
+
+export const clampBaseParameter = (value: number): number =>
+  fixValue(value, 1, 2499);
+
+// 装備の値は内部で 5 倍した整数で持つため、0.2 刻みに切り捨てる
+export const clampEquipmentValue = (value: number): number =>
+  fixValue(value * 5, 0, 2499) / 5;

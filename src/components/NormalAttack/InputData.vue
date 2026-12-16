@@ -9,7 +9,7 @@
         ><v-icon start>mdi-magnify</v-icon
         >マップデータからユニットを選択(未実装)</v-btn
       >
-      <v-btn color="info" variant="elevated" @click="initUnitData"
+      <v-btn color="info" variant="elevated" @click="resetSides"
         ><v-icon start>mdi-autorenew</v-icon>入力項目のリセット</v-btn
       >
     </v-card-actions>
@@ -75,7 +75,7 @@
               <v-autocomplete
                 label="保存したデータ"
                 item-title="dataName"
-                :items="normalAttack.storeData"
+                :items="savedList.storeData"
                 v-model="selectedData"
                 density="compact"
               ></v-autocomplete>
@@ -108,138 +108,106 @@
   </v-container>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
+<script setup lang="ts">
+import { ref, computed, onMounted } from "vue";
 import InputDataForm from "./InputData/InputDataForm.vue";
-import { Mixin } from "./Mixin";
-import {
-  calculateNormalAttack,
-  type NormalAttackCalculation
-} from "@/domain/normalAttack";
-import { NormalAttackStateInterface } from "@/types/NormalAttack/State";
+import { useNormalAttack } from "@/composables/useNormalAttack";
+import type { NormalAttackStateInterface } from "@/types/NormalAttack/State";
 import clone from "clone";
 
 interface LocalStorageNormalAttack extends NormalAttackStateInterface {
   dataName: string;
 }
 
-interface NormalAttackInterface {
+interface NormalAttackSavedList {
   storeData: Array<LocalStorageNormalAttack>;
 }
 
-export default defineComponent({
-  mixins: [Mixin],
-  components: { InputDataForm },
-  data() {
-    return {
-      normalAttack: {
-        storeData: []
-      } as NormalAttackInterface,
-      selectedData: null,
-      dataName: "",
-      snackbarText: "",
-      snackbar: false,
-      damageThreshold: 0
-    };
-  },
-  computed: {
-    calculation(): NormalAttackCalculation {
-      return calculateNormalAttack(
-        this.sharedState.unitData.attack,
-        this.sharedState.unitData.defense
-      );
-    },
-    damageThresholdProbabilityMessage(): string {
-      return (
-        this.calculation
-          .calculateProbabilityOfDamageAtLeast(Number(this.damageThreshold))
-          .toFixed(2) + "％"
-      );
-    }
-  },
-  mounted() {
-    if (localStorage.getItem("normalAttack")) {
-      try {
-        const data = localStorage.getItem("normalAttack");
-        this.normalAttack =
-          data !== null ? JSON.parse(data) : this.normalAttack;
-      } catch (e) {
-        localStorage.removeItem("normalAttack");
-      }
-    }
-  },
-  methods: {
-    saveData() {
-      if (this.dataName === "" && !this.selectedData) {
-        this.snackbarText = "データ名の入力、またはデータの選択をして下さい。";
-        this.snackbar = true;
-        return;
-      }
+const { state, calculation, resetSides, applySavedData } = useNormalAttack();
 
-      const state = JSON.parse(JSON.stringify(this.sharedState));
-      let index = -1;
-      if (this.dataName !== "") {
-        state["dataName"] = this.dataName;
-        index = this.normalAttack.storeData.findIndex(
-          data => data?.dataName === this.dataName
-        );
-      } else {
-        state["dataName"] = this.selectedData;
-        index = this.normalAttack.storeData.findIndex(
-          data => data?.dataName === this.selectedData
-        );
-      }
-      if (index !== -1) {
-        this.normalAttack.storeData[index] = state;
-      } else {
-        this.normalAttack.storeData.push(state);
-      }
-      const parsed = JSON.stringify(this.normalAttack);
-      localStorage.setItem("normalAttack", parsed);
+const savedList = ref<NormalAttackSavedList>({ storeData: [] });
+const selectedData = ref<string | null>(null);
+const dataName = ref("");
+const snackbarText = ref("");
+const snackbar = ref(false);
+// 保存データに含めない、このタブだけの入力
+const damageThreshold = ref(0);
 
-      this.dataName = "";
-      this.snackbarText = `データ名${state["dataName"]}を保存しました。`;
-      this.snackbar = true;
-    },
-    loadData() {
-      if (!this.selectedData) {
-        this.snackbarText = "データ名を選択して下さい。";
-        this.snackbar = true;
-        return;
-      }
-      const dataName = this.selectedData;
-      const index = this.normalAttack.storeData.findIndex(
-        data => data?.dataName === this.selectedData
-      );
+const damageThresholdProbabilityMessage = computed(
+  () =>
+    calculation.value
+      .calculateProbabilityOfDamageAtLeast(Number(damageThreshold.value))
+      .toFixed(2) + "％"
+);
 
-      const store = clone(this.normalAttack.storeData[index]);
-      this.setUnitDataAll(store.unitData.attack, store.unitData.defense);
-      this.setCheckboxAll(store.checkbox.attack, store.checkbox.defense);
-      this.setDamageResult(store.damageResult);
+const showMessage = (text: string) => {
+  snackbarText.value = text;
+  snackbar.value = true;
+};
 
-      this.snackbarText = `データ名${dataName}を読み込みました。`;
-      this.snackbar = true;
-    },
-    deleteData() {
-      if (!this.selectedData) {
-        this.snackbarText = "データ名を選択して下さい。";
-        this.snackbar = true;
-        return;
-      }
+const findSavedIndex = (name: string) =>
+  savedList.value.storeData.findIndex(data => data?.dataName === name);
 
-      const dataName = this.selectedData;
-      const index = this.normalAttack.storeData.findIndex(
-        data => data?.dataName === this.selectedData
-      );
-      this.normalAttack.storeData.splice(index, 1);
-      this.selectedData = null;
-
-      const parsed = JSON.stringify(this.normalAttack);
-      localStorage.setItem("normalAttack", parsed);
-
-      this.snackbarText = `データ名${dataName}を削除しました。`;
-      this.snackbar = true;
+onMounted(() => {
+  if (localStorage.getItem("normalAttack")) {
+    try {
+      const data = localStorage.getItem("normalAttack");
+      savedList.value = data !== null ? JSON.parse(data) : savedList.value;
+    } catch {
+      localStorage.removeItem("normalAttack");
     }
   }
 });
+
+const saveData = () => {
+  const savedName = dataName.value || selectedData.value;
+  if (!savedName) {
+    showMessage("データ名の入力、またはデータの選択をして下さい。");
+    return;
+  }
+
+  const entry: LocalStorageNormalAttack = {
+    ...JSON.parse(JSON.stringify(state)),
+    dataName: savedName
+  };
+  const index = findSavedIndex(savedName);
+  if (index !== -1) {
+    savedList.value.storeData[index] = entry;
+  } else {
+    savedList.value.storeData.push(entry);
+  }
+  localStorage.setItem("normalAttack", JSON.stringify(savedList.value));
+
+  dataName.value = "";
+  showMessage(`データ名${savedName}を保存しました。`);
+};
+
+const loadData = () => {
+  if (!selectedData.value) {
+    showMessage("データ名を選択して下さい。");
+    return;
+  }
+  const loadedName = selectedData.value;
+  const index = findSavedIndex(loadedName);
+
+  applySavedData(clone(savedList.value.storeData[index]));
+
+  showMessage(`データ名${loadedName}を読み込みました。`);
+};
+
+const deleteData = () => {
+  if (!selectedData.value) {
+    showMessage("データ名を選択して下さい。");
+    return;
+  }
+
+  const deletedName = selectedData.value;
+  const index = findSavedIndex(deletedName);
+  savedList.value.storeData.splice(index, 1);
+  selectedData.value = null;
+
+  localStorage.setItem("normalAttack", JSON.stringify(savedList.value));
+
+  showMessage(`データ名${deletedName}を削除しました。`);
+};
 </script>

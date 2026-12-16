@@ -127,7 +127,7 @@ const counterSkillPattern = [
  * 初期化ダメージ配列を取得
  * @return {number[][]} ダメージ配列
  */
-export const initDamageResult = (): number[][] => {
+const initDamageResult = (): number[][] => {
   const result = new Array(8);
   for (let i = 0; i < 8; i++) {
     result[i] = new Array<number>(6).fill(0);

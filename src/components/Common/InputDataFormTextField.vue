@@ -45,7 +45,8 @@ const {
   messages = "",
   tooltip = "",
   value = 0,
-  checkbox = false
+  checkbox = false,
+  normalize = (typedNumber: number) => typedNumber
 } = defineProps<{
   hasCheckbox?: boolean;
   checkboxTooltip?: string;
@@ -56,6 +57,7 @@ const {
   tooltip?: string;
   value?: number;
   checkbox?: boolean;
+  normalize?: (typedNumber: number) => number;
 }>();
 
 const emit = defineEmits<{
@@ -69,7 +71,8 @@ const isDisabled = computed(() => hasCheckbox && !checkbox);
 // （vuetify 4.3.4 の VTextField は onInput で input 要素の value をそのまま model に入れる）
 const inputValue = computed({
   get: () => value,
-  set: (typedValue: string | number) => emit("update:value", Number(typedValue))
+  set: (typedValue: string | number) =>
+    emit("update:value", normalize(Number(typedValue)))
 });
 const isManualInput = computed({
   get: () => checkbox,
