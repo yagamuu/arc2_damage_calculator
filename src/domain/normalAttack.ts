@@ -1,8 +1,9 @@
 import type { ClassData, StateCheckboxInterface, UnitData } from "@/types";
 import type { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
-import type { ElementToggles } from "./element";
+import { isResistElementApplied, type ElementToggles } from "./element";
 import * as formOptions from "./formOptions";
-import { findClass, findSlayerAndGuardName, findUnit } from "./masterData";
+import { findClass, findUnit } from "./masterData";
+import { isGuardApplied, isSlayerApplied } from "./slayerAndGuard";
 import {
   calcAttack,
   calcBasicAttack,
@@ -392,14 +393,6 @@ const isWeakElementApplied = (
   (isBonusToFlyableApplied(attackSide) && defenseUnit.isFlyable) ||
   defenseSide.isWeakElement;
 
-const isResistElementApplied = (
-  attackElement: string | null,
-  defenseSide: NormalAttackStateUnitData,
-  defenseUnit: UnitData
-): boolean =>
-  attackElement !== "無" &&
-  (attackElement === defenseUnit.element || defenseSide.isResistElement);
-
 const resolveDirectionScale = (
   direction: number,
   defenseUnit: UnitData
@@ -415,22 +408,6 @@ const resolveDirectionScale = (
       return 1;
   }
 };
-
-const isSlayerApplied = (
-  attackSide: NormalAttackStateUnitData,
-  defenseUnit: UnitData
-): boolean =>
-  !attackSide.isNoWeapon &&
-  findSlayerAndGuardName(attackSide.equipmentSlayer) === defenseUnit.slayer;
-
-// 防御力計算の「防具なし」と違い isEquipableArmor を見ないのは、現行の判定を保つため。
-// 防具を装備できないユニットでも、防具なしのチェックが外れていればガードは効く
-const isGuardApplied = (
-  defenseSide: NormalAttackStateUnitData,
-  attackUnit: UnitData
-): boolean =>
-  !defenseSide.isNoArmor &&
-  findSlayerAndGuardName(defenseSide.equipmentGuard) === attackUnit.slayer;
 
 const calculateDamageTable = (
   attackSide: NormalAttackStateUnitData,

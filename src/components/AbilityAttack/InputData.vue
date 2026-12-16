@@ -27,8 +27,9 @@
           <v-sheet tile>
             <v-card-text
               ><p>
-                ダメージ：{{ minDamage }}～{{ maxDamage }}<br />
-                ダメージ期待値：{{ expected }}
+                ダメージ：{{ calculation.minDamage }}～{{ calculation.maxDamage
+                }}<br />
+                ダメージ期待値：{{ calculation.expectedDamage }}
               </p>
               <v-text-field
                 type="number"
@@ -36,8 +37,8 @@
                 max="32767"
                 style="max-width: 350px"
                 label="入力値以上のダメージが発生する確率"
-                v-model="damage"
-                :messages="damageProbabilityMessage"
+                v-model="damageThreshold"
+                :messages="damageThresholdProbabilityMessage"
                 density="compact"
               ></v-text-field
             ></v-card-text>
@@ -98,6 +99,10 @@ import { defineComponent } from "vue";
 import InputDataForm from "./InputData/InputDataForm.vue";
 import { Mixin } from "./Mixin";
 import { AbilityAttackStateInterface } from "@/types/AbilityAttack/State";
+import {
+  calculateAbilityAttack,
+  type AbilityAttackCalculation
+} from "@/domain/abilityAttack";
 import clone from "clone";
 
 interface LocalStorageAbilityAttack extends AbilityAttackStateInterface {
@@ -120,30 +125,21 @@ export default defineComponent({
       dataName: "",
       snackbarText: "",
       snackbar: false,
-      damage: 0
+      damageThreshold: 0
     };
   },
   computed: {
-    minDamage() {
-      return this.sharedState.damageResult.reduce((a, b) => Math.min(a, b));
-    },
-    maxDamage() {
-      return this.sharedState.damageResult.reduce((a, b) => Math.max(a, b));
-    },
-    expected() {
-      return Math.floor(
-        this.sharedState.damageResult.reduce((a, b) => a + b) /
-          this.sharedState.damageResult.length
+    calculation(): AbilityAttackCalculation {
+      return calculateAbilityAttack(
+        this.sharedState.unitData.attack,
+        this.sharedState.unitData.defense
       );
     },
-    damageProbabilityMessage() {
-      let count = 0;
-      this.sharedState.damageResult.forEach(value => {
-        count += this.damage <= value ? 1 : 0;
-      });
-
+    damageThresholdProbabilityMessage(): string {
       return (
-        ((count / this.sharedState.damageResult.length) * 100).toFixed(2) + "％"
+        this.calculation
+          .calculateProbabilityOfDamageAtLeast(Number(this.damageThreshold))
+          .toFixed(2) + "％"
       );
     }
   },

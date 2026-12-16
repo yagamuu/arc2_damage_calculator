@@ -1,6 +1,5 @@
 import { defineComponent } from "vue";
 import store from "./store";
-import * as parameter from "@/domain/parameter";
 import * as abilityAttack from "@/domain/abilityAttack";
 import * as masterData from "@/domain/masterData";
 import type { Side } from "@/types";
@@ -19,49 +18,14 @@ export const Mixin = defineComponent({
     return {
       privateState: {},
       sharedState: store.state,
-      unitNameList: masterData.unitNames,
-      abilityNameList: masterData.abilityNames
+      unitNameList: masterData.unitNames
     };
   },
   computed: {
-    abilityList(): Array<string> {
-      if (this.sharedState.unitData.attack.unitName === "ヂークベック") {
-        return this.abilityNameList;
-      }
-      const unitData = masterData.findUnit(
+    abilityList(): string[] {
+      return abilityAttack.listSelectableAbilityNames(
         this.sharedState.unitData.attack.unitName
       );
-      // ユニット・クラスが見つからないときも、末尾の「該当する能力が無ければ全能力」と同じ扱いにする
-      if (unitData === undefined) {
-        return this.abilityNameList;
-      }
-      const classData = masterData.findClass(unitData.className);
-      if (classData === undefined) {
-        return this.abilityNameList;
-      }
-
-      const list = [
-        unitData.abilityName1,
-        unitData.abilityName2,
-        unitData.abilityName3,
-        unitData.abilityName4,
-        unitData.abilityName5,
-        unitData.abilityName6,
-        unitData.abilityName7,
-        unitData.abilityName8,
-        classData.addAbilityName1,
-        classData.addAbilityName2,
-        classData.addAbilityName3,
-        classData.addAbilityName4,
-        classData.addAbilityName5,
-        classData.addAbilityName6
-      ];
-
-      const abilityList = list.filter(
-        (v): v is string => v !== null && this.abilityNameList.includes(v)
-      );
-
-      return abilityList.length > 0 ? abilityList : this.abilityNameList;
     }
   },
   watch: {
@@ -204,163 +168,12 @@ export const Mixin = defineComponent({
       store.setCheckboxAllAction(attack, defense);
     },
     updateDamageResult() {
-      const attackUnitData = masterData.findUnit(
-        store.state.unitData.attack.unitName
-      );
-      const attackClassData =
-        attackUnitData && masterData.findClass(attackUnitData.className);
-
-      const defenseUnitData = masterData.findUnit(
-        store.state.unitData.defense.unitName
-      );
-      const defenseClassData =
-        defenseUnitData && masterData.findClass(defenseUnitData.className);
-
-      const abilityData = masterData.findAbility(
-        store.state.unitData.attack.abilityName
-      );
-
-      if (
-        attackUnitData === undefined ||
-        attackClassData === undefined ||
-        defenseUnitData === undefined ||
-        defenseClassData === undefined ||
-        abilityData === undefined
-      ) {
-        this.setDamageResult(abilityAttack.initAbilityDamageResult());
-        return;
-      }
-
-      let power = 0;
-      let difference = 0;
-      // 最終攻撃値/能力差値
-      if (abilityData.type === "攻撃力") {
-        const baseAttack = parameter.calcBasicAttack(
+      this.setDamageResult(
+        abilityAttack.calculateAbilityAttack(
           store.state.unitData.attack,
-          attackUnitData,
-          attackClassData
-        );
-        const attack = parameter.calcAttack(
-          baseAttack,
-          store.state.unitData.attack
-        );
-        power = Math.floor(attack / 5);
-
-        const baseMagic = parameter.calcBasicMagic(
-          store.state.unitData.attack,
-          attackUnitData,
-          attackClassData
-        );
-        const magic = parameter.calcMagic(
-          baseMagic,
-          store.state.unitData.attack.equipmentMagic
-        );
-
-        const baseDefense = parameter.calcBasicDefense(
-          store.state.unitData.defense,
-          defenseUnitData,
-          defenseClassData
-        );
-        const isNoArmor =
-          store.state.unitData.defense.isNoArmor ||
-          !defenseUnitData.isEquipableArmor;
-        const defense = parameter.calcDefense(
-          baseDefense,
-          store.state.unitData.defense,
-          isNoArmor
-        );
-
-        difference = magic - defense;
-      } else {
-        const attackerBaseMagic = parameter.calcBasicMagic(
-          store.state.unitData.attack,
-          attackUnitData,
-          attackClassData
-        );
-        const attackerMagic = parameter.calcMagic(
-          attackerBaseMagic,
-          store.state.unitData.attack.equipmentMagic
-        );
-        power = Math.floor(attackerMagic / 5);
-
-        const defenderBaseMagic = parameter.calcBasicMagic(
-          store.state.unitData.defense,
-          defenseUnitData,
-          defenseClassData
-        );
-        const defenderMagic = parameter.calcMagic(
-          defenderBaseMagic,
-          store.state.unitData.defense.equipmentMagic
-        );
-        difference = attackerMagic - defenderMagic;
-      }
-
-      //MP
-      let mp = 0;
-      if (store.state.unitData.attack.abilityLv === 1) {
-        mp = abilityData.mp1;
-      } else if (store.state.unitData.attack.abilityLv === 2) {
-        mp = abilityData.mp2;
-      } else {
-        mp = abilityData.mp3;
-      }
-
-      //魔防御
-      const baseMagicDefense = defenseUnitData.basicMagicDefense;
-      const equipmentMagicDefense = parameter.fixValue(
-        store.state.unitData.defense.equipmentMagicDefense,
-        0,
-        5
+          store.state.unitData.defense
+        ).damages
       );
-      const magicDefense = baseMagicDefense + equipmentMagicDefense;
-
-      // 属性弱点
-      let isWeakElement = false;
-      if (store.state.unitData.defense.isWeakElement) {
-        isWeakElement = true;
-      }
-
-      // 属性耐性
-      const attackElement = abilityData.element;
-      let isResistElement = false;
-      if (
-        attackElement !== "無" &&
-        (attackElement === defenseUnitData.element ||
-          store.state.unitData.defense.isResistElement)
-      ) {
-        isResistElement = true;
-      }
-
-      // スレイヤー武器
-      const isSlayer =
-        !store.state.unitData.attack.isNoWeapon &&
-        masterData.findSlayerAndGuardName(
-          store.state.unitData.attack.equipmentSlayer
-        ) === defenseUnitData.slayer
-          ? true
-          : false;
-
-      // ガード防具
-      const isGuard =
-        !store.state.unitData.defense.isNoArmor &&
-        masterData.findSlayerAndGuardName(
-          store.state.unitData.defense.equipmentGuard
-        ) === attackUnitData.slayer
-          ? true
-          : false;
-
-      const damage = abilityAttack.calcAbilityDamage(
-        power,
-        abilityData.power,
-        mp,
-        difference,
-        magicDefense,
-        isSlayer,
-        isGuard,
-        isWeakElement,
-        isResistElement
-      );
-      this.setDamageResult(damage);
     },
     onChangeUnitData() {
       this.updateDamageResult();

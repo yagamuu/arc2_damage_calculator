@@ -376,22 +376,33 @@
           class="pl-0"
           v-if="
             target === 'defense' &&
-            (isAbleManipWeakElement || isAbleManipResistElement)
+            (elementToggles.canToggleWeakElement ||
+              elementToggles.canToggleResistElement)
           "
           >その他</v-list-subheader
         >
         <v-row density="compact" v-if="target === 'defense'">
-          <v-col cols="12" sm="4" lg="4" v-if="isAbleManipWeakElement">
+          <v-col
+            cols="12"
+            sm="4"
+            lg="4"
+            v-if="elementToggles.canToggleWeakElement"
+          >
             <v-switch
-              :label="attackElement + '属性弱点'"
+              :label="elementToggles.attackElement + '属性弱点'"
               inset="material"
               density="compact"
               v-model="isWeakElement"
             ></v-switch>
           </v-col>
-          <v-col cols="12" sm="4" lg="4" v-if="isAbleManipResistElement">
+          <v-col
+            cols="12"
+            sm="4"
+            lg="4"
+            v-if="elementToggles.canToggleResistElement"
+          >
             <v-switch
-              :label="attackElement + '属性耐性'"
+              :label="elementToggles.attackElement + '属性耐性'"
               inset="material"
               density="compact"
               v-model="isResistElement"
@@ -410,6 +421,8 @@ import InputDataFormTextField from "@/components/Common/InputDataFormTextField.v
 import * as formOptions from "@/domain/formOptions";
 import * as parameter from "@/domain/parameter";
 import * as masterData from "@/domain/masterData";
+import * as abilityAttack from "@/domain/abilityAttack";
+import type { ElementToggles } from "@/domain/element";
 import { Mixin } from "../Mixin";
 
 export default defineComponent({
@@ -452,15 +465,10 @@ export default defineComponent({
         return "";
       }
 
-      if (this.sharedState.unitData.attack.abilityLv === 1) {
-        return `消費MP:${abilityData.mp1}`;
-      }
-
-      if (this.sharedState.unitData.attack.abilityLv === 2) {
-        return `消費MP:${abilityData.mp2}`;
-      }
-
-      return `消費MP:${abilityData.mp3}`;
+      return `消費MP:${abilityAttack.resolveAbilityMp(
+        abilityData,
+        this.sharedState.unitData.attack.abilityLv
+      )}`;
     },
     baseAttackMessage() {
       const unitData = masterData.findUnit(
@@ -520,22 +528,11 @@ export default defineComponent({
 
       return true;
     },
-    isAbleManipWeakElement() {
-      return this.attackElement !== null;
-    },
-    isAbleManipResistElement() {
-      const unitData = masterData.findUnit(
-        this.sharedState.unitData.defense.unitName
+    elementToggles(): ElementToggles {
+      return abilityAttack.resolveAbilityAttackElementToggles(
+        this.sharedState.unitData.attack,
+        this.sharedState.unitData.defense
       );
-      return (
-        this.attackElement !== null && this.attackElement !== unitData?.element
-      );
-    },
-    attackElement() {
-      const abilityData = masterData.findAbility(
-        this.sharedState.unitData.attack.abilityName
-      );
-      return abilityData?.element ?? null;
     },
     unitName: {
       get() {
