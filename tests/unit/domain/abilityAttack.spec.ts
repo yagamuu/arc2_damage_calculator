@@ -98,6 +98,15 @@ const igaDefenseSide: Partial<AbilityAttackStateUnitData> = {
   baseMagic: 99
 };
 
+// 画面で防御側にトッシュ（属性は火）を選んだときに自動入力される値
+const toshDefenseSide: Partial<AbilityAttackStateUnitData> = {
+  unitName: "トッシュ",
+  lv: 46,
+  appearanceLv: 46,
+  baseDefense: 105,
+  baseMagic: 69
+};
+
 // スレイヤー・ガードの選択肢の番号
 const ARC_SLAYER_OR_GUARD = 1;
 
@@ -404,6 +413,24 @@ describe("特殊能力の計算結果", () => {
           .damages
       ).toEqual(calculate().damages);
     });
+
+    it("防具を装備できない防御側(エレメンタル)では、防具非装備でなくてもガードが効かない", () => {
+      const elemental = { unitName: "エレメンタル" };
+
+      expect(
+        calculate({}, { ...elemental, equipmentGuard: ARC_SLAYER_OR_GUARD })
+          .damages
+      ).toEqual(calculate({}, elemental).damages);
+    });
+
+    it("特殊能力の属性が防御側(トッシュ)の属性(火)と同じときは、属性耐性のスイッチが出なくても耐性が効く", () => {
+      const calculation = calculate({}, toshDefenseSide);
+
+      expect(resultPanelOf(calculation)).toEqual({
+        damage: [24, 29],
+        expectedDamage: 26
+      });
+    });
   });
 
   describe("攻撃力に依存する特殊能力(トッシュの真空斬・振り下ろし)", () => {
@@ -499,34 +526,31 @@ describe("特殊能力の計算結果", () => {
   });
 
   describe("属性の無い特殊能力(トッシュの桜花雷爆斬)", () => {
-    // 防御側の属性のスイッチは出ないが、保存データに残った値は計算に効く。
-    // 入力は保存データの読込で画面に与えた
     const toshOukaRaibakuzan = {
       ...toshAttackSide,
       abilityName: "桜花雷爆斬"
     };
 
-    it("属性弱点の値が残っていると、ダメージが1.25倍になる", () => {
+    it("属性弱点のスイッチが出ないので、入力済みの属性弱点が効かない", () => {
       const calculation = calculate(toshOukaRaibakuzan, {
         isWeakElement: true
       });
 
       expect(resultPanelOf(calculation)).toEqual({
-        damage: [39, 48],
-        expectedDamage: 43
+        damage: [32, 39],
+        expectedDamage: 35
       });
     });
 
-    it("属性耐性の値が残っていると、ダメージが0.8倍になる", () => {
+    it("属性耐性のスイッチが出ないので、入力済みの属性耐性が効かない", () => {
       const calculation = calculate(toshOukaRaibakuzan, {
         isResistElement: true
       });
 
       expect(resultPanelOf(calculation)).toEqual({
-        damage: [25, 31],
-        expectedDamage: 28
+        damage: [32, 39],
+        expectedDamage: 35
       });
-      expect(probabilityOfDamageAtLeast(calculation, 30)).toBe("22.92");
     });
   });
 });
@@ -613,4 +637,70 @@ describe("属性のスイッチの表示", () => {
       canToggleResistElement: false
     });
   });
+});
+
+describe("属性のスイッチの表示と計算の一致", () => {
+  const changesDamagesWhenOn = (
+    attackSide: Partial<AbilityAttackStateUnitData>,
+    defenseSide: Partial<AbilityAttackStateUnitData>,
+    input: "isWeakElement" | "isResistElement"
+  ): boolean =>
+    calculate(attackSide, { ...defenseSide, [input]: true }).damages.join() !==
+    calculate(attackSide, { ...defenseSide, [input]: false }).damages.join();
+
+  const cases: {
+    condition: string;
+    attackSide: Partial<AbilityAttackStateUnitData>;
+    defenseSide: Partial<AbilityAttackStateUnitData>;
+    isWeakSwitchShown: boolean;
+    isResistSwitchShown: boolean;
+  }[] = [
+    {
+      condition: "火のバーングラウンドで防御側がアーク(無)",
+      attackSide: {},
+      defenseSide: {},
+      isWeakSwitchShown: true,
+      isResistSwitchShown: true
+    },
+    {
+      condition: "火のバーングラウンドで防御側がトッシュ(火)",
+      attackSide: {},
+      defenseSide: toshDefenseSide,
+      isWeakSwitchShown: true,
+      isResistSwitchShown: false
+    },
+    {
+      condition: "属性の無い桜花雷爆斬で防御側がアーク",
+      attackSide: { ...toshAttackSide, abilityName: "桜花雷爆斬" },
+      defenseSide: {},
+      isWeakSwitchShown: false,
+      isResistSwitchShown: false
+    }
+  ];
+
+  it.each(cases)(
+    "$condition のとき、属性弱点の入力はスイッチが出ているときだけ結果を変える",
+    ({ attackSide, defenseSide, isWeakSwitchShown }) => {
+      expect(
+        resolveAbilityAttackElementToggles(...sidesOf(attackSide, defenseSide))
+          .canToggleWeakElement
+      ).toBe(isWeakSwitchShown);
+      expect(
+        changesDamagesWhenOn(attackSide, defenseSide, "isWeakElement")
+      ).toBe(isWeakSwitchShown);
+    }
+  );
+
+  it.each(cases)(
+    "$condition のとき、属性耐性の入力はスイッチが出ているときだけ結果を変える",
+    ({ attackSide, defenseSide, isResistSwitchShown }) => {
+      expect(
+        resolveAbilityAttackElementToggles(...sidesOf(attackSide, defenseSide))
+          .canToggleResistElement
+      ).toBe(isResistSwitchShown);
+      expect(
+        changesDamagesWhenOn(attackSide, defenseSide, "isResistElement")
+      ).toBe(isResistSwitchShown);
+    }
+  );
 });

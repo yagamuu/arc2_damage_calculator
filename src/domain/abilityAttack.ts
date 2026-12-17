@@ -3,7 +3,12 @@ import type {
   AbilityAttackStateUnitData,
   AbilityAttackStateCheckboxInterface
 } from "@/types/AbilityAttack/State";
-import { isResistElementApplied, type ElementToggles } from "./element";
+import { isArmorWorn } from "./armor";
+import {
+  isResistElementApplied,
+  isWeakElementSwitchedOn,
+  type ElementToggles
+} from "./element";
 import { abilityNames, findAbility, findClass, findUnit } from "./masterData";
 import { isGuardApplied, isSlayerApplied } from "./slayerAndGuard";
 import {
@@ -167,6 +172,20 @@ export const resolveAbilityMp = (
   return ability.mp3;
 };
 
+export const resolveAbilityAttackElementToggles = (
+  attackSide: AbilityAttackStateUnitData,
+  defenseSide: AbilityAttackStateUnitData
+): ElementToggles => {
+  const attackElement = findAbility(attackSide.abilityName)?.element ?? null;
+  return {
+    attackElement,
+    canToggleWeakElement: attackElement !== null,
+    canToggleResistElement:
+      attackElement !== null &&
+      attackElement !== findUnit(defenseSide.unitName)?.element
+  };
+};
+
 const calculateAbilityDamages = (
   attackSide: AbilityAttackStateUnitData,
   defenseSide: AbilityAttackStateUnitData
@@ -197,11 +216,10 @@ const calculateAbilityDamages = (
       calcBasicAttack(attackSide, attackUnit, attackClass),
       attackSide
     );
-    const isNoArmor = defenseSide.isNoArmor || !defenseUnit.isEquipableArmor;
     const defense = calcDefense(
       calcBasicDefense(defenseSide, defenseUnit, defenseClass),
       defenseSide,
-      isNoArmor
+      !isArmorWorn(defenseSide, defenseUnit)
     );
     power = Math.floor(attack / 5);
     difference = attackerMagic - defense;
@@ -217,6 +235,10 @@ const calculateAbilityDamages = (
   const magicDefense =
     defenseUnit.basicMagicDefense +
     fixValue(defenseSide.equipmentMagicDefense, 0, 5);
+  const elementToggles = resolveAbilityAttackElementToggles(
+    attackSide,
+    defenseSide
+  );
 
   return calcAbilityDamage(
     power,
@@ -225,11 +247,14 @@ const calculateAbilityDamages = (
     difference,
     magicDefense,
     isSlayerApplied(attackSide, defenseUnit),
-    isGuardApplied(defenseSide, attackUnit),
-    // 弱点をスイッチの表示条件（resolveAbilityAttackElementToggles）で絞らないのは、
-    // スイッチが隠れていても保存済みの値を効かせる現行の判定を保つため
-    defenseSide.isWeakElement,
-    isResistElementApplied(ability.element, defenseSide, defenseUnit)
+    isGuardApplied(defenseSide, defenseUnit, attackUnit),
+    isWeakElementSwitchedOn(elementToggles, defenseSide),
+    isResistElementApplied(
+      ability.element,
+      elementToggles,
+      defenseSide,
+      defenseUnit
+    )
   );
 };
 
@@ -286,18 +311,4 @@ export const listSelectableAbilityNames = (unitName: string): string[] => {
   );
 
   return selectableNames.length > 0 ? selectableNames : abilityNames;
-};
-
-export const resolveAbilityAttackElementToggles = (
-  attackSide: AbilityAttackStateUnitData,
-  defenseSide: AbilityAttackStateUnitData
-): ElementToggles => {
-  const attackElement = findAbility(attackSide.abilityName)?.element ?? null;
-  return {
-    attackElement,
-    canToggleWeakElement: attackElement !== null,
-    canToggleResistElement:
-      attackElement !== null &&
-      attackElement !== findUnit(defenseSide.unitName)?.element
-  };
 };

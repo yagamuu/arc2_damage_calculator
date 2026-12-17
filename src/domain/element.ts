@@ -10,11 +10,19 @@ export interface ElementToggles {
   canToggleResistElement: boolean;
 }
 
-// 攻撃属性が null（属性の無い特殊能力）でも null !== "無" で耐性が効きうるのは、現行の判定を保つため
+// スイッチが隠れたときに入力の値を書き換えず計算で無視するのは、スイッチが再び出たときに
+// 前の値を効かせ、保存データの読込や攻守の入れ替えでも同じ結果にするため（Issue #117）
+export const isWeakElementSwitchedOn = (
+  elementToggles: Pick<ElementToggles, "canToggleWeakElement">,
+  defenseSide: Pick<StateUnitData, "isWeakElement">
+): boolean => elementToggles.canToggleWeakElement && defenseSide.isWeakElement;
+
+// 入力の耐性を elementToggles で絞る理由は isWeakElementSwitchedOn と同じ
 export const isResistElementApplied = (
   attackElement: string | null,
+  elementToggles: Pick<ElementToggles, "canToggleResistElement">,
   defenseSide: Pick<StateUnitData, "isResistElement">,
   defenseUnit: UnitData
 ): boolean =>
-  attackElement !== "無" &&
-  (attackElement === defenseUnit.element || defenseSide.isResistElement);
+  (attackElement !== "無" && attackElement === defenseUnit.element) ||
+  (elementToggles.canToggleResistElement && defenseSide.isResistElement);

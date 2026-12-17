@@ -377,13 +377,26 @@ describe("通常攻撃の計算結果", () => {
       });
     });
 
-    it("攻撃属性が無属性で弱点のスイッチが画面に出ないときも、入力済みの属性弱点は効く", () => {
+    it("攻撃属性が無属性で弱点のスイッチが画面に出ないときは、入力済みの属性弱点が効かない", () => {
       const calculation = calculate(armedAttackSide, { isWeakElement: true });
 
       expect(patternsOf(calculation, 1, 2)).toEqual({
-        1: [88, 91, 93, 96, 99, 101],
-        2: [94, 97, 100, 103, 106, 109]
+        1: [76, 79, 81, 84, 87, 89],
+        2: [81, 84, 87, 90, 93, 96]
       });
+    });
+
+    it("飛行敵ダメ増の武器で飛行ユニット以外を攻撃するときは、弱点のスイッチが画面に出ず、入力済みの属性弱点が効かない", () => {
+      const bonusAttackSide = {
+        ...armedAttackSide,
+        weaponElement: FIRE,
+        isBonusToFlyable: true
+      };
+      const calculation = calculate(bonusAttackSide, { isWeakElement: true });
+
+      expect(patternsOf(calculation, 1, 2)).toEqual(
+        patternsOf(calculate(bonusAttackSide), 1, 2)
+      );
     });
 
     it("飛行敵ダメ増の武器で飛行ユニットを攻撃すると、属性弱点と同じく追加ダメージが1.25倍になる", () => {
@@ -449,6 +462,16 @@ describe("通常攻撃の計算結果", () => {
       expect(patternsOf(calculation, 1, 2)).toEqual(
         patternsOf(calculate(), 1, 2)
       );
+    });
+
+    it("飛行敵ダメ増で耐性のスイッチが画面に出ないときは、入力済みの属性耐性が効かない", () => {
+      const bonusAttackSide = { weaponElement: FIRE, isBonusToFlyable: true };
+      const calculation = calculate(bonusAttackSide, { isResistElement: true });
+
+      expect(patternsOf(calculation, 1, 2)).toEqual({
+        1: [16, 17, 18, 19, 21, 22],
+        2: [21, 23, 24, 25, 27, 28]
+      });
     });
 
     it("攻撃属性が防御側(トッシュ)の属性(火)と同じときは、入力しなくても属性耐性が効く", () => {
@@ -537,7 +560,7 @@ describe("通常攻撃の計算結果", () => {
       );
     });
 
-    it("防具を装備できない防御側(エレメンタル)でも、防具非装備でなければガードが効く", () => {
+    it("防具を装備できない防御側(エレメンタル)では、防具非装備でなくてもガードが効かない", () => {
       const elemental = { unitName: "エレメンタル" };
       const withGuard = calculate(
         {},
@@ -545,7 +568,7 @@ describe("通常攻撃の計算結果", () => {
       );
       const withoutGuard = calculate({}, elemental);
 
-      expect(resultPanelOf(withGuard).hitDamage).toEqual([13, 19]);
+      expect(resultPanelOf(withGuard).hitDamage).toEqual([24, 37]);
       expect(resultPanelOf(withoutGuard).hitDamage).toEqual([24, 37]);
     });
 
@@ -877,4 +900,112 @@ describe("属性のスイッチの表示", () => {
       canToggleResistElement: true
     });
   });
+});
+
+describe("属性のスイッチの表示と計算の一致", () => {
+  const changesDamagesWhenOn = (
+    attackSide: Partial<NormalAttackStateUnitData>,
+    defenseSide: Partial<NormalAttackStateUnitData>,
+    input: "isWeakElement" | "isResistElement"
+  ): boolean => {
+    const damagesOf = (calculation: NormalAttackCalculation) =>
+      JSON.stringify(calculation.comboPatterns.map(pattern => pattern.damages));
+    return (
+      damagesOf(calculate(attackSide, { ...defenseSide, [input]: true })) !==
+      damagesOf(calculate(attackSide, { ...defenseSide, [input]: false }))
+    );
+  };
+
+  // 他装備ATT は武器非装備でも効くため、どの組でも追加ダメージが出る。追加ダメージが無いと、
+  // スイッチが出ていても属性弱点の入力が結果を変えず、表示と計算の食い違いを見逃す
+  const cases: {
+    condition: string;
+    attackSide: Partial<NormalAttackStateUnitData>;
+    defenseSide: Partial<NormalAttackStateUnitData>;
+    isWeakSwitchShown: boolean;
+    isResistSwitchShown: boolean;
+  }[] = [
+    {
+      condition: "無属性の攻撃で防御側がアーク",
+      attackSide: { equipmentAttack: 30 },
+      defenseSide: {},
+      isWeakSwitchShown: false,
+      isResistSwitchShown: false
+    },
+    {
+      condition: "火属性の武器で防御側がアーク(無)",
+      attackSide: { equipmentAttack: 30, weaponElement: FIRE },
+      defenseSide: {},
+      isWeakSwitchShown: true,
+      isResistSwitchShown: true
+    },
+    {
+      condition: "火属性の武器で防御側がトッシュ(火)",
+      attackSide: { equipmentAttack: 30, weaponElement: FIRE },
+      defenseSide: toshDefenseSide,
+      isWeakSwitchShown: true,
+      isResistSwitchShown: false
+    },
+    {
+      condition: "飛行敵ダメ増の武器で防御側がアーク",
+      attackSide: {
+        equipmentAttack: 30,
+        weaponElement: FIRE,
+        isBonusToFlyable: true
+      },
+      defenseSide: {},
+      isWeakSwitchShown: false,
+      isResistSwitchShown: false
+    },
+    {
+      condition: "飛行敵ダメ増の武器で防御側がストーンフライ(飛行)",
+      attackSide: {
+        equipmentAttack: 30,
+        weaponElement: FIRE,
+        isBonusToFlyable: true
+      },
+      defenseSide: { unitName: "ストーンフライ" },
+      isWeakSwitchShown: false,
+      isResistSwitchShown: false
+    },
+    {
+      condition:
+        "飛行敵ダメ増を入れたまま武器非装備にしたトッシュ(火)で防御側がアーク",
+      attackSide: {
+        equipmentAttack: 30,
+        unitName: "トッシュ",
+        isNoWeapon: true,
+        isBonusToFlyable: true
+      },
+      defenseSide: {},
+      isWeakSwitchShown: true,
+      isResistSwitchShown: true
+    }
+  ];
+
+  it.each(cases)(
+    "$condition のとき、属性弱点の入力はスイッチが出ているときだけ結果を変える",
+    ({ attackSide, defenseSide, isWeakSwitchShown }) => {
+      expect(
+        resolveNormalAttackElementToggles(...sidesOf(attackSide, defenseSide))
+          .canToggleWeakElement
+      ).toBe(isWeakSwitchShown);
+      expect(
+        changesDamagesWhenOn(attackSide, defenseSide, "isWeakElement")
+      ).toBe(isWeakSwitchShown);
+    }
+  );
+
+  it.each(cases)(
+    "$condition のとき、属性耐性の入力はスイッチが出ているときだけ結果を変える",
+    ({ attackSide, defenseSide, isResistSwitchShown }) => {
+      expect(
+        resolveNormalAttackElementToggles(...sidesOf(attackSide, defenseSide))
+          .canToggleResistElement
+      ).toBe(isResistSwitchShown);
+      expect(
+        changesDamagesWhenOn(attackSide, defenseSide, "isResistElement")
+      ).toBe(isResistSwitchShown);
+    }
+  );
 });
