@@ -6,10 +6,10 @@ import abilityAttackSample from "./saved-data/abilityAttack.json";
 
 type StorageKey = "normalAttack" | "abilityAttack";
 
-// 保存データの見本は、docs/ を操作して「保存」したときに localStorage に入った文字列をもとに、
-// #93 で綴りを直したキー名（isWeakEnemy・isWeakElement）だけを置き換えている。
-// 移行後もこの形式を読めることを確かめるため、それ以外は手で組み立てたり整形したりしない。
-// アプリは JSON.stringify で保存しているので、読み込んだ見本を JSON.stringify し直すと保存時の文字列に戻る
+// 版番号を持たない古い形の保存データの見本。#101 より前の docs/ を操作して「保存」したときに
+// localStorage に入った文字列をもとに、#93 で綴りを直したキー名（isWeakEnemy・isWeakElement）だけを置き換えている。
+// 古いアプリが実際に書いた形を捨てられることを確かめるため、それ以外は手で組み立てたり整形したりしない。
+// 古いアプリは JSON.stringify で保存していたので、読み込んだ見本を JSON.stringify し直すと保存時の文字列に戻る
 const savedDataSamples: Record<StorageKey, string> = {
   normalAttack: JSON.stringify(normalAttackSample),
   abilityAttack: JSON.stringify(abilityAttackSample)
@@ -171,8 +171,8 @@ test.describe("保存と復元", () => {
   });
 });
 
-test.describe("保存データの互換性", () => {
-  test("移行前のアプリが normalAttack に保存したデータを読み込める", async ({
+test.describe("古い形の保存データ", () => {
+  test("版番号のない通常攻撃の保存データがあっても、初期状態で開き、そのデータは一覧に出ない", async ({
     page
   }) => {
     await putIntoLocalStorage(
@@ -182,12 +182,21 @@ test.describe("保存データの互換性", () => {
     );
     await page.goto("/");
 
-    await load(page, "見本の通常攻撃");
-
-    await expectNormalAttackSampleShown(page);
+    await expect(field(sideCard(page, "攻撃側データ"), "ユニット")).toHaveValue(
+      "アーク"
+    );
+    await expect(page.getByText(/ダメージ\(ヒット\)：/)).toContainText(
+      "ダメージ(ヒット)：16～28"
+    );
+    await field(saveCard(page), "保存したデータ").click();
+    // 一覧が開く前に数えると、候補があっても 0 件で通ってしまうため、空の一覧が開いたのを待つ
+    await expect(page.getByText("No data available")).toBeVisible();
+    await expect(
+      page.getByRole("option", { name: "見本の通常攻撃" })
+    ).toHaveCount(0);
   });
 
-  test("移行前のアプリが abilityAttack に保存したデータを読み込める", async ({
+  test("版番号のない特殊能力の保存データがあっても、初期状態で開き、そのデータは一覧に出ない", async ({
     page
   }) => {
     await putIntoLocalStorage(
@@ -198,8 +207,17 @@ test.describe("保存データの互換性", () => {
     await page.goto("/");
     await openAbilityAttackTab(page);
 
-    await load(page, "見本の特殊能力");
-
-    await expectAbilityAttackSampleShown(page);
+    await expect(field(sideCard(page, "攻撃側データ"), "ユニット")).toHaveValue(
+      "アーク"
+    );
+    await expect(page.getByText(/ダメージ：/)).toContainText(
+      "ダメージ：25～31"
+    );
+    await field(saveCard(page), "保存したデータ").click();
+    // 一覧が開く前に数えると、候補があっても 0 件で通ってしまうため、空の一覧が開いたのを待つ
+    await expect(page.getByText("No data available")).toBeVisible();
+    await expect(
+      page.getByRole("option", { name: "見本の特殊能力" })
+    ).toHaveCount(0);
   });
 });
