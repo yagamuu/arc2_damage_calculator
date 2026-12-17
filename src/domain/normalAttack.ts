@@ -1,6 +1,11 @@
 import type { ClassData, StateCheckboxInterface, UnitData } from "@/types";
 import type { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
-import { isResistElementApplied, type ElementToggles } from "./element";
+import { isArmorWorn } from "./armor";
+import {
+  isResistElementApplied,
+  isWeakElementSwitchedOn,
+  type ElementToggles
+} from "./element";
 import * as formOptions from "./formOptions";
 import { findClass, findUnit } from "./masterData";
 import { isGuardApplied, isSlayerApplied } from "./slayerAndGuard";
@@ -383,15 +388,33 @@ const resolveAttackElementForDamage = (
     ? "飛行敵"
     : resolveDisplayedAttackElement(attackSide, attackUnit);
 
-// 入力の弱点をトグルの表示条件（resolveNormalAttackElementToggles）で絞らないのは、
-// トグルが隠れていても保存済みの値を効かせる現行の判定を保つため（Issue #91 の計画 B12）
+export const resolveNormalAttackElementToggles = (
+  attackSide: NormalAttackStateUnitData,
+  defenseSide: NormalAttackStateUnitData
+): ElementToggles => {
+  const attackElement = resolveDisplayedAttackElement(
+    attackSide,
+    findUnit(attackSide.unitName)
+  );
+  const canToggleWeakElement =
+    attackElement !== "無" && !isBonusToFlyableApplied(attackSide);
+  return {
+    attackElement,
+    canToggleWeakElement,
+    canToggleResistElement:
+      canToggleWeakElement &&
+      attackElement !== findUnit(defenseSide.unitName)?.element
+  };
+};
+
 const isWeakElementApplied = (
   attackSide: NormalAttackStateUnitData,
   defenseSide: NormalAttackStateUnitData,
-  defenseUnit: UnitData
+  defenseUnit: UnitData,
+  elementToggles: ElementToggles
 ): boolean =>
   (isBonusToFlyableApplied(attackSide) && defenseUnit.isFlyable) ||
-  defenseSide.isWeakElement;
+  isWeakElementSwitchedOn(elementToggles, defenseSide);
 
 const resolveDirectionScale = (
   direction: number,
@@ -430,11 +453,14 @@ const calculateDamageTable = (
     calcBasicAttack(attackSide, attackUnit, attackClass),
     attackSide
   );
-  const isNoArmor = defenseSide.isNoArmor || !defenseUnit.isEquipableArmor;
   const defense = calcDefense(
     calcBasicDefense(defenseSide, defenseUnit, defenseClass),
     defenseSide,
-    isNoArmor
+    !isArmorWorn(defenseSide, defenseUnit)
+  );
+  const elementToggles = resolveNormalAttackElementToggles(
+    attackSide,
+    defenseSide
   );
 
   // calcBasicAttack の戻り値ではなく、バフや状態異常を掛ける前の入力値を渡すのは、現行の計算式どおりにするため
@@ -445,19 +471,20 @@ const calculateDamageTable = (
     attackSide.baseAttack,
     defense,
     defenseSide.isDying,
-    isWeakElementApplied(attackSide, defenseSide, defenseUnit)
+    isWeakElementApplied(attackSide, defenseSide, defenseUnit, elementToggles)
   );
   return calcConditionDamage(
     addDamage,
     isResistElementApplied(
       resolveAttackElementForDamage(attackSide, attackUnit),
+      elementToggles,
       defenseSide,
       defenseUnit
     ),
     resolveDirectionScale(attackSide.direction, defenseUnit),
     attackSide.charge,
     isSlayerApplied(attackSide, defenseUnit),
-    isGuardApplied(defenseSide, attackUnit),
+    isGuardApplied(defenseSide, defenseUnit, attackUnit),
     attackSide.isCounter
   );
 };
@@ -578,24 +605,5 @@ export const calculateNormalAttack = (
       });
       return probability * 100;
     }
-  };
-};
-
-export const resolveNormalAttackElementToggles = (
-  attackSide: NormalAttackStateUnitData,
-  defenseSide: NormalAttackStateUnitData
-): ElementToggles => {
-  const attackElement = resolveDisplayedAttackElement(
-    attackSide,
-    findUnit(attackSide.unitName)
-  );
-  const canToggleWeakElement =
-    attackElement !== "無" && !isBonusToFlyableApplied(attackSide);
-  return {
-    attackElement,
-    canToggleWeakElement,
-    canToggleResistElement:
-      canToggleWeakElement &&
-      attackElement !== findUnit(defenseSide.unitName)?.element
   };
 };

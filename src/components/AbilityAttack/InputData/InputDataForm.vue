@@ -168,23 +168,13 @@
         </v-col>
       </template>
       <template v-if="target === 'defense'">
-        <v-col
-          cols="12"
-          sm="3"
-          lg="3"
-          v-if="!sideInput.isNoArmor && isEquipableArmor && isStrengthAbility"
-        >
+        <v-col cols="12" sm="3" lg="3" v-if="wearsArmor && isStrengthAbility">
           <equipment-value-field
             equipment="armorDefense1"
             v-model="sideInput.armorDefense1"
           />
         </v-col>
-        <v-col
-          cols="12"
-          sm="3"
-          lg="3"
-          v-if="!sideInput.isNoArmor && isEquipableArmor && isStrengthAbility"
-        >
+        <v-col cols="12" sm="3" lg="3" v-if="wearsArmor && isStrengthAbility">
           <equipment-value-field
             equipment="armorDefense2"
             v-model="sideInput.armorDefense2"
@@ -196,12 +186,7 @@
             v-model="sideInput.equipmentDefense"
           />
         </v-col>
-        <v-col
-          cols="12"
-          sm="3"
-          lg="3"
-          v-if="!sideInput.isNoArmor && isEquipableArmor"
-        >
+        <v-col cols="12" sm="3" lg="3" v-if="wearsArmor">
           <slayer-guard-select
             kind="guard"
             v-model="sideInput.equipmentGuard"
@@ -277,6 +262,7 @@ import SlayerGuardSelect from "@/components/Common/SideForm/SlayerGuardSelect.vu
 import ElementSwitch from "@/components/Common/SideForm/ElementSwitch.vue";
 import * as formOptions from "@/domain/formOptions";
 import { clampMagicDefense } from "@/domain/parameter";
+import { isArmorWorn } from "@/domain/armor";
 import { findAbility, findUnit } from "@/domain/masterData";
 import {
   resolveAbilityMp,
@@ -316,6 +302,9 @@ const abilityLvMessage = computed(() =>
 
 const unit = computed(() => findUnit(sideInput.value.unitName));
 const isEquipableArmor = computed(() => !!unit.value?.isEquipableArmor);
+const wearsArmor = computed(
+  () => unit.value !== undefined && isArmorWorn(sideInput.value, unit.value)
+);
 
 const isStrengthAbility = computed(
   () => attackSideAbility.value?.type === "攻撃力"
