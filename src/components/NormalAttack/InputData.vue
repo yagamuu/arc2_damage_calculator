@@ -58,78 +58,24 @@
             ></v-card-text>
           </v-sheet>
         </v-card>
-        <v-card border tile>
-          <v-toolbar density="compact">
-            <v-toolbar-title
-              ><v-icon class="mr-2">mdi-content-save</v-icon
-              >データ保存</v-toolbar-title
-            >
-          </v-toolbar>
-          <v-sheet tile>
-            <v-card-text>
-              <v-text-field
-                label="データ名"
-                v-model="dataName"
-                density="compact"
-              ></v-text-field>
-              <v-autocomplete
-                label="保存したデータ"
-                item-title="dataName"
-                :items="savedList.storeData"
-                v-model="selectedData"
-                density="compact"
-              ></v-autocomplete>
-              <!-- ボタン 3 つは左右の余白があると枠に収まらない。Vuetify 2 では枠からはみ出して表示されたが、
-                   Vuetify 3 以降のカードは、はみ出した部分を表示しないため、余白をなくし、狭い画面では折り返す -->
-              <v-card-actions class="flex-wrap px-0">
-                <v-btn color="red" variant="elevated" @click="saveData"
-                  >保存</v-btn
-                >
-                <v-btn color="info" variant="elevated" @click="loadData"
-                  >読込</v-btn
-                >
-                <v-btn color="grey" variant="elevated" @click="deleteData"
-                  >削除</v-btn
-                >
-              </v-card-actions>
-            </v-card-text>
-          </v-sheet>
-        </v-card>
+        <saved-data-card
+          storage-key="normalAttack"
+          :capture-sides="captureSides"
+          :apply-sides="applySavedData"
+        />
       </v-col>
     </v-row>
-    <v-snackbar v-model="snackbar">
-      {{ snackbarText }}
-      <template v-slot:actions>
-        <v-btn color="pink" variant="text" @click="snackbar = false">
-          Close
-        </v-btn>
-      </template>
-    </v-snackbar>
   </v-container>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from "vue";
+import { ref, computed } from "vue";
 import InputDataForm from "./InputData/InputDataForm.vue";
+import SavedDataCard from "@/components/Common/SavedDataCard.vue";
 import { useNormalAttack } from "@/composables/useNormalAttack";
-import type { NormalAttackStateInterface } from "@/types/NormalAttack/State";
-import clone from "clone";
-
-interface LocalStorageNormalAttack extends NormalAttackStateInterface {
-  dataName: string;
-}
-
-interface NormalAttackSavedList {
-  storeData: Array<LocalStorageNormalAttack>;
-}
 
 const { state, calculation, resetSides, applySavedData } = useNormalAttack();
 
-const savedList = ref<NormalAttackSavedList>({ storeData: [] });
-const selectedData = ref<string | null>(null);
-const dataName = ref("");
-const snackbarText = ref("");
-const snackbar = ref(false);
 // 保存データに含めない、このタブだけの入力
 const damageThreshold = ref(0);
 
@@ -140,74 +86,8 @@ const damageThresholdProbabilityMessage = computed(
       .toFixed(2) + "％"
 );
 
-const showMessage = (text: string) => {
-  snackbarText.value = text;
-  snackbar.value = true;
-};
-
-const findSavedIndex = (name: string) =>
-  savedList.value.storeData.findIndex(data => data?.dataName === name);
-
-onMounted(() => {
-  if (localStorage.getItem("normalAttack")) {
-    try {
-      const data = localStorage.getItem("normalAttack");
-      savedList.value = data !== null ? JSON.parse(data) : savedList.value;
-    } catch {
-      localStorage.removeItem("normalAttack");
-    }
-  }
+const captureSides = () => ({
+  unitData: state.unitData,
+  checkbox: state.checkbox
 });
-
-const saveData = () => {
-  const savedName = dataName.value || selectedData.value;
-  if (!savedName) {
-    showMessage("データ名の入力、またはデータの選択をして下さい。");
-    return;
-  }
-
-  const entry: LocalStorageNormalAttack = {
-    ...JSON.parse(JSON.stringify(state)),
-    dataName: savedName
-  };
-  const index = findSavedIndex(savedName);
-  if (index !== -1) {
-    savedList.value.storeData[index] = entry;
-  } else {
-    savedList.value.storeData.push(entry);
-  }
-  localStorage.setItem("normalAttack", JSON.stringify(savedList.value));
-
-  dataName.value = "";
-  showMessage(`データ名${savedName}を保存しました。`);
-};
-
-const loadData = () => {
-  if (!selectedData.value) {
-    showMessage("データ名を選択して下さい。");
-    return;
-  }
-  const loadedName = selectedData.value;
-  const index = findSavedIndex(loadedName);
-
-  applySavedData(clone(savedList.value.storeData[index]));
-
-  showMessage(`データ名${loadedName}を読み込みました。`);
-};
-
-const deleteData = () => {
-  if (!selectedData.value) {
-    showMessage("データ名を選択して下さい。");
-    return;
-  }
-
-  const deletedName = selectedData.value;
-  const index = findSavedIndex(deletedName);
-  savedList.value.storeData.splice(index, 1);
-  selectedData.value = null;
-
-  localStorage.setItem("normalAttack", JSON.stringify(savedList.value));
-
-  showMessage(`データ名${deletedName}を削除しました。`);
-};
 </script>
