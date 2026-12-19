@@ -26,10 +26,10 @@ const putIntoLocalStorage = async (
   key: StorageKey,
   value: string
 ): Promise<void> => {
-  await page.addInitScript(([k, v]) => window.localStorage.setItem(k, v), [
-    key,
-    value
-  ]);
+  await page.addInitScript(
+    ([k, v]) => window.localStorage.setItem(k, v),
+    [key, value]
+  );
 };
 
 // 入力内容の保存・読込の欄。通常攻撃と特殊能力のタブそれぞれにあるため、表示されているものに絞る

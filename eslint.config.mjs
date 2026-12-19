@@ -39,12 +39,7 @@ export default defineConfigWithVueTs(
       "vue/multi-word-component-names": [
         "error",
         { ignores: ["Contents", "Description"] }
-      ],
-      // 以下は ESLint/typescript-eslint の更新で推奨に加わった、または強まったルール。
-      // 直すには計算ロジックや型に手を入れる必要があり移行の範囲外のため、警告に留める（#55 の PR に一覧）
-      "@typescript-eslint/no-non-null-asserted-optional-chain": "warn",
-      "@typescript-eslint/no-explicit-any": "warn",
-      "no-useless-assignment": "warn"
+      ]
     }
   },
   {
