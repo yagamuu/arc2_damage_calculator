@@ -1,12 +1,23 @@
 import { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
-import { sideCard, field, chooseOption } from "./helpers";
+import {
+  sideCard,
+  field,
+  chooseOption,
+  enterManually,
+  unitProfileCard,
+  expandUnitProfiles
+} from "./helpers";
 
 const openAbilityAttack = async (page: Page) => {
   await page.goto("/");
   await page.getByRole("tab", { name: "特殊能力" }).click();
+  const attackSide = sideCard(page, "攻撃側データ");
+  // 特殊能力にしかない欄が見えるまで待つ。切り替えが始まる前は通常攻撃の中身だけが見えており、
+  // 「データ詳細」の見出しなど両タブにある要素を探すと通常攻撃のものを掴んでしまうため
+  await expect(field(attackSide, "基本魔力内部値")).toBeVisible();
   return {
-    attackSide: sideCard(page, "攻撃側データ"),
+    attackSide,
     defenseSide: sideCard(page, "防御側データ"),
     result: page.getByText(/ダメージ：/)
   };
@@ -42,5 +53,25 @@ test.describe("特殊能力", () => {
 
     await expect(result).toContainText("ダメージ：14～17");
     await expect(result).toContainText("ダメージ期待値：15");
+  });
+
+  test("データ詳細には、防御力の直後に、基本魔力内部値から求めた魔力が出る", async ({
+    page
+  }) => {
+    const { attackSide } = await openAbilityAttack(page);
+    await expandUnitProfiles(page);
+    const attackProfile = unitProfileCard(page, "攻撃側データ詳細");
+
+    await expect(attackProfile).toContainText("防御力22.4魔力21.4敏捷力");
+
+    await chooseOption(page, attackSide, "ユニット", "トッシュ");
+
+    await expect(attackProfile).toContainText("防御力21魔力13.8敏捷力");
+
+    // 手入力した値は Lv・登場Lv から自動計算した値（13.8 の元になる 69）と違うので、
+    // 自動計算ではなく入力した基本魔力内部値から求めていることが分かる
+    await enterManually(attackSide, "基本魔力内部値", "90");
+
+    await expect(attackProfile).toContainText("防御力21魔力18敏捷力");
   });
 });

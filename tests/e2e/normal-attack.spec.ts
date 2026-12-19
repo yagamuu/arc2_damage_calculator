@@ -1,6 +1,13 @@
-import { Page } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 import { test, expect } from "./fixtures";
-import { sideCard, field, chooseOption, turnOnSwitch } from "./helpers";
+import {
+  sideCard,
+  field,
+  chooseOption,
+  turnOnSwitch,
+  unitProfileCard,
+  expandUnitProfiles
+} from "./helpers";
 
 const openNormalAttack = async (page: Page) => {
   await page.goto("/");
@@ -9,6 +16,14 @@ const openNormalAttack = async (page: Page) => {
     defenseSide: sideCard(page, "防御側データ"),
     result: page.getByText(/ダメージ\(ヒット\)：/)
   };
+};
+
+// 入れ替えボタンはアイコンだけで名前を持たないため、アプリのテンプレートが指定しているアイコン名で探す
+const pressSwapButton = async (attackSide: Locator) => {
+  await attackSide
+    .getByRole("button")
+    .filter({ has: attackSide.page().locator(".mdi-swap-vertical") })
+    .click();
 };
 
 test.describe("通常攻撃", () => {
@@ -64,11 +79,7 @@ test.describe("通常攻撃", () => {
     await chooseOption(page, defenseSide, "ユニット", "イーガ");
     await expect(result).toContainText("ダメージ(ヒット)：51～68");
 
-    // 入れ替えボタンはアイコンだけで名前を持たないため、アプリのテンプレートが指定しているアイコン名で探す
-    await attackSide
-      .getByRole("button")
-      .filter({ has: page.locator(".mdi-swap-vertical") })
-      .click();
+    await pressSwapButton(attackSide);
 
     await expect(field(attackSide, "ユニット")).toHaveValue("イーガ");
     await expect(field(attackSide, "Lv")).toHaveValue("44");
@@ -87,5 +98,30 @@ test.describe("通常攻撃", () => {
     await expect(field(attackSide, "基本攻撃力内部値")).toHaveValue("123");
     await expect(field(defenseSide, "基本防御力内部値")).toHaveValue("112");
     await expect(result).toContainText("ダメージ(ヒット)：16～28");
+  });
+
+  test("データ詳細には、防御力の直後に、Lv・登場Lvから自動計算した魔力が出る", async ({
+    page
+  }) => {
+    const { attackSide } = await openNormalAttack(page);
+    await expandUnitProfiles(page);
+    const attackProfile = unitProfileCard(page, "攻撃側データ詳細");
+    const defenseProfile = unitProfileCard(page, "防御側データ詳細");
+
+    await expect(attackProfile).toContainText("防御力22.4魔力21.4敏捷力");
+    await expect(defenseProfile).toContainText("防御力22.4魔力21.4敏捷力");
+
+    await chooseOption(page, attackSide, "ユニット", "トッシュ");
+
+    await expect(attackProfile).toContainText("魔力13.8敏捷力");
+
+    await field(attackSide, "Lv").fill("60");
+
+    await expect(attackProfile).toContainText("魔力16.6敏捷力");
+
+    await pressSwapButton(attackSide);
+
+    await expect(attackProfile).toContainText("魔力21.4敏捷力");
+    await expect(defenseProfile).toContainText("魔力16.6敏捷力");
   });
 });

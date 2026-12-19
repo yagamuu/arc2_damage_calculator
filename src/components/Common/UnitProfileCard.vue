@@ -70,7 +70,12 @@
           <div class="w-50">{{ profile.defense }}</div>
         </div>
       </v-list-item>
-      <slot name="after-defense"></slot>
+      <v-list-item>
+        <div class="d-flex">
+          <div class="w-50">魔力</div>
+          <div class="w-50">{{ magic }}</div>
+        </div>
+      </v-list-item>
       <v-list-item>
         <div class="d-flex">
           <div class="w-50">敏捷力</div>
@@ -173,9 +178,8 @@ const headings = {
 const { side } = defineProps<{
   side: Side;
   profile: UnitProfile | undefined;
+  magic: number | undefined;
 }>();
-
-defineSlots<{ "after-defense"(): unknown }>();
 
 const heading = computed(() => headings[side]);
 </script>

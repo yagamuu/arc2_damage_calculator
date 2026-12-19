@@ -23,7 +23,7 @@ import {
 import {
   applyInitialLv,
   applyLv,
-  calculateAutoBaseParameter,
+  calculateAutoBaseMagic,
   findClassOfUnit,
   recalculateBaseAttackAndDefense,
   type LinkedSide
@@ -112,12 +112,7 @@ const recalculateLinkedParameters = (
     ...recalculateBaseAttackAndDefense(side.input, side.checkbox, classData),
     baseMagic: side.checkbox.baseMagic
       ? side.input.baseMagic
-      : calculateAutoBaseParameter(
-          classData.baseMagic,
-          classData.hasAppearanceLvMagicBonus,
-          classData.growMagic,
-          side.input
-        )
+      : calculateAutoBaseMagic(classData, side.input)
   };
 };
 
