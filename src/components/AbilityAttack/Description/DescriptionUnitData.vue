@@ -1,14 +1,5 @@
 <template>
-  <unit-profile-card :side="target" :profile="profile">
-    <template #after-defense>
-      <v-list-item>
-        <div class="d-flex">
-          <div class="w-50">魔力</div>
-          <div class="w-50">{{ magic }}</div>
-        </div>
-      </v-list-item>
-    </template>
-  </unit-profile-card>
+  <unit-profile-card :side="target" :profile="profile" :magic="magic" />
 </template>
 
 <script setup lang="ts">

@@ -70,6 +70,17 @@ export const calculateAutoBaseParameter = (
     2499
   );
 
+export const calculateAutoBaseMagic = (
+  classData: ClassData,
+  input: Pick<LinkedSideInput, "lv" | "appearanceLv">
+): number =>
+  calculateAutoBaseParameter(
+    classData.baseMagic,
+    classData.hasAppearanceLvMagicBonus,
+    classData.growMagic,
+    input
+  );
+
 export const recalculateBaseAttackAndDefense = <I extends LinkedSideInput>(
   input: I,
   checkbox: StateCheckboxInterface,

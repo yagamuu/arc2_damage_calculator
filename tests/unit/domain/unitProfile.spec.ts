@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   calculateUnitProfile,
-  calculateDisplayedMagic
+  calculateDisplayedMagic,
+  calculateDisplayedMagicFromLv
 } from "@/domain/unitProfile";
 
 // 期待値は、変更前のアプリの「データ詳細」に出ていた値
@@ -141,5 +142,69 @@ describe("calculateDisplayedMagic", () => {
 
   it("存在しないユニット名のとき、表示するものが無い", () => {
     expect(calculateDisplayedMagic("存在しないユニット", 100)).toBeUndefined();
+  });
+});
+
+// 期待値は、特殊能力で同じユニット・Lv・登場Lvにし、基本魔力内部値を自動計算にしたときに出る魔力
+// （基本魔力内部値 × 魔力の修正値 ÷ 5）。基本魔力内部値は、アーク Lv47 が 107（特殊能力の初期値）、
+// アーク Lv60 が 133、トッシュ Lv60 が登場Lv46 で 83・登場Lv1 で 72、エレメンタル Lv10 が 36。
+// 133 と 36 は linkedInput.spec.ts で特殊能力の自動計算結果として検証している値で、83 と 72 は
+// トッシュの初期値 69（同じく検証済み）から Lv の成長分と登場Lvボーナスの差を足し引きした値
+describe("calculateDisplayedMagicFromLv", () => {
+  it("初期入力のアーク（Lv47・登場Lv47）のとき、魔力は21.4になる", () => {
+    expect(
+      calculateDisplayedMagicFromLv({
+        unitName: "アーク",
+        lv: 47,
+        appearanceLv: 47
+      })
+    ).toBe(21.4);
+  });
+
+  it("アークのLvだけを60に上げた（Lv60・登場Lv47）とき、魔力は26.6になる", () => {
+    expect(
+      calculateDisplayedMagicFromLv({
+        unitName: "アーク",
+        lv: 60,
+        appearanceLv: 47
+      })
+    ).toBe(26.6);
+  });
+
+  it("登場Lvボーナスのあるトッシュは、同じLv60でも登場Lv46なら16.6、登場Lv1なら14.4になる", () => {
+    expect(
+      calculateDisplayedMagicFromLv({
+        unitName: "トッシュ",
+        lv: 60,
+        appearanceLv: 46
+      })
+    ).toBe(16.6);
+    expect(
+      calculateDisplayedMagicFromLv({
+        unitName: "トッシュ",
+        lv: 60,
+        appearanceLv: 1
+      })
+    ).toBe(14.4);
+  });
+
+  it("魔力の修正値が0.75のエレメンタル（Lv10・登場Lv10）のとき、修正値を掛けた5.4になる", () => {
+    expect(
+      calculateDisplayedMagicFromLv({
+        unitName: "エレメンタル",
+        lv: 10,
+        appearanceLv: 10
+      })
+    ).toBe(5.4);
+  });
+
+  it("存在しないユニット名のとき、表示するものが無い", () => {
+    expect(
+      calculateDisplayedMagicFromLv({
+        unitName: "存在しないユニット",
+        lv: 1,
+        appearanceLv: 1
+      })
+    ).toBeUndefined();
   });
 });

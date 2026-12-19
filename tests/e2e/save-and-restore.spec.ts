@@ -1,6 +1,12 @@
 import { Page, Locator } from "@playwright/test";
 import { test, expect } from "./fixtures";
-import { sideCard, field, chooseOption, turnOnSwitch } from "./helpers";
+import {
+  sideCard,
+  field,
+  chooseOption,
+  turnOnSwitch,
+  enterManually
+} from "./helpers";
 import normalAttackSample from "./saved-data/normalAttack.json";
 import abilityAttackSample from "./saved-data/abilityAttack.json";
 
@@ -50,25 +56,6 @@ const load = async (page: Page, dataName: string): Promise<void> => {
   await saveCard(page)
     .getByRole("button", { name: "読込", exact: true })
     .click();
-};
-
-// 基本攻撃力内部値などの横にあるラベルのないチェック欄。オンにすると自動計算をやめて手入力できる。
-// Vuetify 2 のチェック欄は input の上に波紋用の要素が重なり、ラベルもないため force でクリックする
-const manualInputCheckbox = (card: Locator, label: string): Locator =>
-  card
-    .locator("div")
-    .filter({ has: card.page().getByLabel(label, { exact: true }) })
-    .filter({ has: card.page().getByRole("checkbox") })
-    .last()
-    .getByRole("checkbox");
-
-const enterManually = async (
-  card: Locator,
-  label: string,
-  value: string
-): Promise<void> => {
-  await manualInputCheckbox(card, label).check({ force: true });
-  await field(card, label).fill(value);
 };
 
 const openAbilityAttackTab = async (page: Page): Promise<void> => {

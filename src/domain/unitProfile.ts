@@ -1,4 +1,5 @@
 import type { ClassData, StateUnitData, UnitData } from "@/types";
+import { calculateAutoBaseMagic, findClassOfUnit } from "./linkedInput";
 import { findClass, findUnit } from "./masterData";
 import { calcParameter, fixValue } from "./parameter";
 
@@ -134,4 +135,19 @@ export const calculateDisplayedMagic = (
 ): number | undefined => {
   const unit = findUnit(unitName);
   return unit && toDisplayedParameter(baseMagic, unit.basicMagicModifier);
+};
+
+// 通常攻撃には基本魔力の入力が無いため、入力値ではなく Lv・登場Lv から自動計算した基本魔力を使う。
+// 特殊能力で基本魔力を自動計算にしたときと同じ値になる（#118）
+export const calculateDisplayedMagicFromLv = (
+  input: Pick<UnitProfileInput, "unitName" | "lv" | "appearanceLv">
+): number | undefined => {
+  const classData = findClassOfUnit(input.unitName);
+  return (
+    classData &&
+    calculateDisplayedMagic(
+      input.unitName,
+      calculateAutoBaseMagic(classData, input)
+    )
+  );
 };
