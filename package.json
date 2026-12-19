@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:temp": "vite build --outDir .ci-build",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "test": "npm run test:unit",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",

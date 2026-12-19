@@ -58,11 +58,11 @@ export const magicBuff = [
   }
 ];
 
-export const skillLevel = [...Array(15).keys()].map(i => ++i);
+export const skillLevel = Array.from({ length: 15 }, (_, index) => index + 1);
 
-export const abilityLv = [...Array(3).keys()].map(i => ++i);
+export const abilityLv = Array.from({ length: 3 }, (_, index) => index + 1);
 
-export const counterLevel = [...Array(4).keys()].map(i => i++);
+export const counterLevel = [...Array(4).keys()];
 
 export const charge = [...Array(16).keys()];
 
