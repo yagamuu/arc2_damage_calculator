@@ -1,6 +1,7 @@
 .DS_Store
 node_modules
 /dist
+/user-prompts
 # docs/ を書き換えずにビルドを確かめるための一時出力先
 /.ci-build
 
