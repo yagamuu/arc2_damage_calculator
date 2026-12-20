@@ -6,7 +6,8 @@ import {
   chooseOption,
   turnOnSwitch,
   unitProfileCard,
-  expandUnitProfiles
+  expandUnitProfiles,
+  applyAppearingEnemy
 } from "./helpers";
 
 const openNormalAttack = async (page: Page) => {
@@ -123,5 +124,36 @@ test.describe("通常攻撃", () => {
 
     await expect(attackProfile).toContainText("魔力21.4敏捷力");
     await expect(defenseProfile).toContainText("魔力16.6敏捷力");
+  });
+
+  test("マップデータから出現敵を選ぶと、攻撃側・防御側のユニットと Lv が変わる", async ({
+    page
+  }) => {
+    const { attackSide, defenseSide } = await openNormalAttack(page);
+
+    await applyAppearingEnemy(
+      page,
+      { country: "ミルマーナ", map: "グラウノルン", area: "５Ｆ左端の部屋" },
+      "Lv63 シーフ（ダガー）",
+      "攻撃側"
+    );
+
+    await expect(field(attackSide, "ユニット")).toHaveValue("シーフ");
+    await expect(field(attackSide, "Lv")).toHaveValue("63");
+    await expect(field(attackSide, "登場Lv")).toHaveValue("63");
+
+    // 期待値はクラス（ソードマン系）の値から手計算したもの: 30 + (112 - 1) × 2 = 252
+    await applyAppearingEnemy(
+      page,
+      { country: "空中城", map: "セクション Ｉ", area: "#1" },
+      "Lv112 ブラックスカル（ライトフレイル）",
+      "防御側"
+    );
+
+    await expect(field(defenseSide, "ユニット")).toHaveValue("ブラックスカル");
+    await expect(field(defenseSide, "Lv")).toHaveValue("112");
+    await expect(field(defenseSide, "登場Lv")).toHaveValue("112");
+    await expect(field(defenseSide, "基本防御力内部値")).toHaveValue("252");
+    await expect(field(attackSide, "ユニット")).toHaveValue("シーフ");
   });
 });

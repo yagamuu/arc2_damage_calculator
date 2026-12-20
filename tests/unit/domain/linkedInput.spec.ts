@@ -5,13 +5,16 @@ import type {
   AbilityAttackStateUnitData,
   AbilityAttackStateCheckboxInterface
 } from "@/types/AbilityAttack/State";
+import type { AppearingEnemy } from "@/types";
 import {
   selectNormalAttackUnit,
+  selectNormalAttackAppearingEnemy,
   updateNormalAttackLv,
   updateNormalAttackAppearanceLv
 } from "@/domain/normalAttack";
 import {
   selectAbilityAttackUnit,
+  selectAbilityAttackAppearingEnemy,
   updateAbilityAttackLv,
   updateAbilityAttackAppearanceLv
 } from "@/domain/abilityAttack";
@@ -315,5 +318,78 @@ describe("特殊能力で Lv・登場Lvを変える", () => {
     const input = updateAbilityAttackAppearanceLv(side, 10);
 
     expect(input).toMatchObject({ appearanceLv: 10, baseMagic: 133 });
+  });
+});
+
+// 出現敵の期待値は、クラス（ソードマン系）の値から calcParameter の式で手計算したもの。
+// Lv112・登場Lv112: 攻撃 25 + ⌊111/4⌋ + 111×2 = 274、防御 30 + 111×2 = 252、魔力 20 + ⌊111/4⌋ + 111 = 158
+// 図鑑Lv30: 攻撃 25 + ⌊29/4⌋ + 29×2 = 90、防御 30 + 29×2 = 88、魔力 20 + ⌊29/4⌋ + 29 = 56
+const blackSkullInCastle: AppearingEnemy = {
+  country: "空中城",
+  map: "セクション Ｉ",
+  area: "#1",
+  unitName: "ブラックスカル",
+  lv: 112,
+  weapon: "ライトフレイル"
+};
+
+describe("通常攻撃で出現敵を反映する", () => {
+  it("Lv112 のブラックスカルを反映すると、Lv・登場Lvとも 112 になり、登場Lvは手入力でなくなる", () => {
+    const { input, checkbox } = selectNormalAttackAppearingEnemy(
+      normalAttackSide(),
+      blackSkullInCastle
+    );
+
+    expect(input).toMatchObject({
+      unitName: "ブラックスカル",
+      lv: 112,
+      appearanceLv: 112,
+      baseAttack: 274,
+      baseDefense: 252
+    });
+    expect(checkbox.appearanceLv).toBe(false);
+  });
+
+  it("Lv が分からない出現敵を反映すると、ユニットだけが変わり Lv は図鑑Lv になる", () => {
+    const { input } = selectNormalAttackAppearingEnemy(normalAttackSide(), {
+      ...blackSkullInCastle,
+      lv: null
+    });
+
+    expect(input).toMatchObject({
+      unitName: "ブラックスカル",
+      lv: 30,
+      appearanceLv: 30,
+      baseAttack: 90,
+      baseDefense: 88
+    });
+  });
+});
+
+describe("特殊能力で出現敵を反映する", () => {
+  it("Lv112 のブラックスカルを反映すると、基本魔力内部値も Lv112 の値になる", () => {
+    const { input, checkbox } = selectAbilityAttackAppearingEnemy(
+      abilityAttackSide(),
+      blackSkullInCastle
+    );
+
+    expect(input).toMatchObject({
+      unitName: "ブラックスカル",
+      lv: 112,
+      appearanceLv: 112,
+      baseAttack: 274,
+      baseDefense: 252,
+      baseMagic: 158
+    });
+    expect(checkbox.appearanceLv).toBe(false);
+  });
+
+  it("Lv が分からない出現敵を反映すると、Lv は図鑑Lv になる", () => {
+    const { input } = selectAbilityAttackAppearingEnemy(abilityAttackSide(), {
+      ...blackSkullInCastle,
+      lv: null
+    });
+
+    expect(input).toMatchObject({ lv: 30, appearanceLv: 30, baseMagic: 56 });
   });
 });

@@ -1,5 +1,5 @@
 import { reactive, computed } from "vue";
-import type { Side } from "@/types";
+import type { AppearingEnemy, Side } from "@/types";
 import type {
   AbilityAttackStateCheckboxInterface,
   AbilityAttackStateInterface,
@@ -9,6 +9,7 @@ import {
   calculateAbilityAttack,
   listSelectableAbilityNames,
   selectAbilityAttackUnit,
+  selectAbilityAttackAppearingEnemy,
   updateAbilityAttackLv,
   updateAbilityAttackAppearanceLv
 } from "@/domain/abilityAttack";
@@ -76,14 +77,34 @@ const linkedSideOf = (side: Side) => ({
   checkbox: state.checkbox[side]
 });
 
-const selectUnit = (side: Side, unitName: string): void => {
-  const updated = selectAbilityAttackUnit(linkedSideOf(side), unitName);
+// ユニットが変わると、攻撃側の特殊能力は選べるものの先頭に変える
+const assignSelectedUnit = (
+  side: Side,
+  updated: ReturnType<typeof selectAbilityAttackUnit>
+): void => {
   state.unitData[side] = updated.input;
   state.checkbox[side] = updated.checkbox;
 
   if (side === "attack") {
     state.unitData.attack.abilityName = selectableAbilityNames.value[0];
   }
+};
+
+const selectUnit = (side: Side, unitName: string): void => {
+  assignSelectedUnit(
+    side,
+    selectAbilityAttackUnit(linkedSideOf(side), unitName)
+  );
+};
+
+const selectAppearingEnemy = (
+  side: Side,
+  appearingEnemy: AppearingEnemy
+): void => {
+  assignSelectedUnit(
+    side,
+    selectAbilityAttackAppearingEnemy(linkedSideOf(side), appearingEnemy)
+  );
 };
 
 const updateLv = (side: Side, lv: number): void => {
@@ -124,6 +145,7 @@ export const useAbilityAttack = () => ({
   calculation,
   selectableAbilityNames,
   selectUnit,
+  selectAppearingEnemy,
   updateLv,
   updateAppearanceLv,
   swapSides,

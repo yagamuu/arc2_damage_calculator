@@ -30,7 +30,14 @@
               target="_blank"
               rel="noopener"
               >アークザラッド２データベース</a
-            >(ありのす様)
+            >(ありのす様)<br />
+            出現敵データ元:
+            <a
+              href="https://www.h-eba.jp/arc2/index.html"
+              target="_blank"
+              rel="noopener"
+              >アーク・ザ・ラッド&#x3000;マニアックデータ</a
+            >
           </p>
           計算機制作:
           <a href="https://twitter.com/yagamuu" target="_blank" rel="noopener"

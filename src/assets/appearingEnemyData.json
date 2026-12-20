@@ -1,0 +1,7106 @@
+[
+  {
+    "country": "東アルディア",
+    "map": "アルディア空港",
+    "area": null,
+    "unitName": "アルフレッド",
+    "lv": 1,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "飛行船甲板",
+    "area": null,
+    "unitName": "ジャイアントバット",
+    "lv": 1,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "飛行船甲板",
+    "area": null,
+    "unitName": "アルフレッド",
+    "lv": 2,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": null,
+    "unitName": "ファイター",
+    "lv": 8,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": null,
+    "unitName": "強盗",
+    "lv": 6,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": "廃屋",
+    "unitName": "スケルトン",
+    "lv": 6,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": "廃屋",
+    "unitName": "エレメンタル",
+    "lv": 8,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "下水道",
+    "unitName": "ジャイアントバット",
+    "lv": 3,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "下水道",
+    "unitName": "グリーンスライム",
+    "lv": 4,
+    "weapon": "パッド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "路地裏",
+    "unitName": "メイジ",
+    "lv": 4,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "路地裏",
+    "unitName": "エレメンタル",
+    "lv": 3,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "路地裏",
+    "unitName": "ファンタズム",
+    "lv": 3,
+    "weapon": "パッド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": "廃屋",
+    "unitName": "エレメンタル",
+    "lv": 7,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "宝石店",
+    "unitName": "スタンゴーレム",
+    "lv": 9,
+    "weapon": "クラブ"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "下水道",
+    "unitName": "グール",
+    "lv": 11,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "下水道",
+    "unitName": "ゾンビ",
+    "lv": 10,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "酒場",
+    "unitName": "強盗",
+    "lv": 10,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "洗脳研究室",
+    "area": null,
+    "unitName": "ゾンビ",
+    "lv": 36,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "洗脳研究室",
+    "area": null,
+    "unitName": "デスウィザード",
+    "lv": 38,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "洗脳研究室",
+    "area": null,
+    "unitName": "ダークウィザード",
+    "lv": 40,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ウィルの岩場",
+    "area": null,
+    "unitName": "ロック",
+    "lv": 11,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ウィルの岩場",
+    "area": null,
+    "unitName": "ロック",
+    "lv": 16,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ウィルの岩場",
+    "area": null,
+    "unitName": "風の魔人",
+    "lv": 12,
+    "weapon": "クロー"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ウィルの岩場",
+    "area": null,
+    "unitName": "風の魔人",
+    "lv": 17,
+    "weapon": "クロー"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "下水道",
+    "unitName": "スケルトン",
+    "lv": 17,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": "廃屋",
+    "unitName": "デスフレイム",
+    "lv": 17,
+    "weapon": "クロー"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": null,
+    "unitName": "強盗",
+    "lv": 17,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "廃墟の町",
+    "area": null,
+    "unitName": "ファイター",
+    "lv": 16,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "シュウのアパート",
+    "unitName": "メイジ",
+    "lv": 17,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "シュウのアパート",
+    "unitName": "オーク",
+    "lv": 16,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "シュウのアパート",
+    "unitName": "ジーン",
+    "lv": 18,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ガルアーノの屋敷",
+    "area": null,
+    "unitName": "強盗",
+    "lv": 17,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ガルアーノの屋敷",
+    "area": null,
+    "unitName": "ネクロマンサー",
+    "lv": 18,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ガルアーノの屋敷",
+    "area": null,
+    "unitName": "レッサーデーモン",
+    "lv": 19,
+    "weapon": "クラブ"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ガルアーノの屋敷",
+    "area": "大講堂",
+    "unitName": "ホブゴブリン",
+    "lv": 20,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ガルアーノの屋敷",
+    "area": "大講堂",
+    "unitName": "ジーン",
+    "lv": 21,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "ガルアーノの屋敷",
+    "area": "大講堂",
+    "unitName": "ガルアーノ",
+    "lv": 22,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "路上",
+    "unitName": "ファイター",
+    "lv": 22,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "路上",
+    "unitName": "マイティフライ",
+    "lv": 22,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "酒場",
+    "unitName": "バーバリアン",
+    "lv": 20,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "酒場",
+    "unitName": "闇法師",
+    "lv": 21,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "中央ホール",
+    "unitName": "グール",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "中央ホール",
+    "unitName": "ヴァンパイアバット",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端",
+    "unitName": "グール",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端",
+    "unitName": "ヴァンパイアバット",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端横",
+    "unitName": "グール",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端横",
+    "unitName": "ヴァンパイアバット",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端横",
+    "unitName": "グール",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端横",
+    "unitName": "ヴァンパイアバット",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端",
+    "unitName": "グール",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端",
+    "unitName": "ヴァンパイアバット",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "大講堂",
+    "unitName": "グール",
+    "lv": 20,
+    "weapon": "ファング"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "左端",
+    "unitName": "ウェアウルフ",
+    "lv": 21,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "左端",
+    "unitName": "ドールマスター",
+    "lv": 21,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "左端横",
+    "unitName": "ウェアウルフ",
+    "lv": 21,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "左端横",
+    "unitName": "ドールマスター",
+    "lv": 21,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "右端横",
+    "unitName": "ウェアウルフ",
+    "lv": 21,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "右端横",
+    "unitName": "ドールマスター",
+    "lv": 21,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "右端",
+    "unitName": "ウェアウルフ",
+    "lv": 21,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": "右端",
+    "unitName": "ドールマスター",
+    "lv": 21,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": null,
+    "unitName": "ウェアウルフ",
+    "lv": 21,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": null,
+    "unitName": "ドールマスター",
+    "lv": 21,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": null,
+    "unitName": "コボルト",
+    "lv": 21,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "Mr.デックスの館",
+    "area": null,
+    "unitName": "道化師",
+    "lv": 21,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端",
+    "unitName": "ネクロマンサー",
+    "lv": 18,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端",
+    "unitName": "レッサーデーモン",
+    "lv": 19,
+    "weapon": "クラブ"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端横",
+    "unitName": "強盗",
+    "lv": 17,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "左端横",
+    "unitName": "ネクロマンサー",
+    "lv": 18,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端横",
+    "unitName": "ネクロマンサー",
+    "lv": 18,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端横",
+    "unitName": "レッサーデーモン",
+    "lv": 19,
+    "weapon": "クラブ"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端",
+    "unitName": "強盗",
+    "lv": 17,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "空き家",
+    "area": "右端",
+    "unitName": "ネクロマンサー",
+    "lv": 18,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "東アルディア",
+    "map": "プロディアス路地裏",
+    "area": null,
+    "unitName": "ソーサラー",
+    "lv": 47,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "東アルディア",
+    "map": "プロディアス路地裏",
+    "area": null,
+    "unitName": "ガスクラウド",
+    "lv": 47,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "東アルディア",
+    "map": "アルディア橋",
+    "area": null,
+    "unitName": "強盗",
+    "lv": 47,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "アルディア橋",
+    "area": null,
+    "unitName": "ファイター",
+    "lv": 47,
+    "weapon": "ソード"
+  },
+  {
+    "country": "東アルディア",
+    "map": "アルディア橋",
+    "area": null,
+    "unitName": "ブラックナイト",
+    "lv": 48,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "宝石店",
+    "unitName": "ゴーレムマスター",
+    "lv": 47,
+    "weapon": "クロー"
+  },
+  {
+    "country": "東アルディア",
+    "map": "インディゴス",
+    "area": "宝石店",
+    "unitName": "アイアンゴーレム",
+    "lv": 44,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "ヴィルマー研究所",
+    "area": "作業室",
+    "unitName": "コボルト",
+    "lv": 16,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "ヴィルマー研究所",
+    "area": "作業室",
+    "unitName": "ニンジャ",
+    "lv": 17,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "1Ｆ中央",
+    "unitName": "ジャイアントバット",
+    "lv": 10,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "1Ｆ中央",
+    "unitName": "マミィ",
+    "lv": 12,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "1Ｆ左",
+    "unitName": "ジャイアントバット",
+    "lv": 10,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "1Ｆ左",
+    "unitName": "マミィ",
+    "lv": 12,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 11,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "マミィ",
+    "lv": 12,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 11,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 15,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "マミィ",
+    "lv": 12,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "マミィ",
+    "lv": 16,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 12,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "スケルトン",
+    "lv": 13,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 12,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "スケルトン",
+    "lv": 13,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 6Ｆ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 12,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 6Ｆ",
+    "unitName": "スケルトン",
+    "lv": 13,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "封印の遺跡",
+    "area": "Ｂ 7Ｆ",
+    "unitName": "ガーゴイル",
+    "lv": 14,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "最初の部屋(1Ｆ)",
+    "unitName": "スライムボンバー",
+    "lv": 98,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "最初の部屋(1Ｆ)",
+    "unitName": "ゴールデンスライム",
+    "lv": 102,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "最初の部屋(1Ｆ)",
+    "unitName": "フレッシュゴーレム",
+    "lv": 120,
+    "weapon": "クロー"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "ダークスライム",
+    "lv": 98,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "フレッシュゴーレム",
+    "lv": 100,
+    "weapon": "クロー"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "フリージー",
+    "lv": 102,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "アシッドスライム",
+    "lv": 102,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "スライムボンバー",
+    "lv": 102,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "ダークスライム",
+    "lv": 102,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "アースギガント",
+    "lv": 110,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・(1Ｆ)",
+    "unitName": "アースギガント",
+    "lv": 108,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・(1Ｆ)",
+    "unitName": "ＣＡＭ－６",
+    "lv": 102,
+    "weapon": "バレット"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・(1Ｆ)次の部屋",
+    "unitName": "フレッシュゴーレム",
+    "lv": 108,
+    "weapon": "クロー"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・(1Ｆ)次の部屋",
+    "unitName": "ＣＡＭ－６",
+    "lv": 103,
+    "weapon": "バレット"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・ワープ後最初",
+    "unitName": "フリージー",
+    "lv": 50,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・ワープ２回目",
+    "unitName": "ファイアゴーレム",
+    "lv": 48,
+    "weapon": ",50 クラブ"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・ワープ３回目",
+    "unitName": "ＣＡＡ－５",
+    "lv": 50,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ヤゴス島",
+    "map": "海底神殿",
+    "area": "東側・ワープ３回目",
+    "unitName": "フレッシュゴーレム",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "入り口",
+    "unitName": "マントラップ",
+    "lv": 23,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "入り口",
+    "unitName": "ロック",
+    "lv": 22,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "中央部",
+    "unitName": "マントラップ",
+    "lv": 23,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "中央部",
+    "unitName": "ロック",
+    "lv": 22,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "出口",
+    "unitName": "マントラップ",
+    "lv": 23,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "出口",
+    "unitName": "ロック",
+    "lv": 22,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "出口",
+    "unitName": "強盗",
+    "lv": 24,
+    "weapon": "ソード"
+  },
+  {
+    "country": "西アルディア",
+    "map": "サルバ砂漠",
+    "area": "中央部",
+    "unitName": "強盗",
+    "lv": 23,
+    "weapon": "ソード"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ａ",
+    "unitName": "フリージー",
+    "lv": 27,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ａ",
+    "unitName": "スケルトン",
+    "lv": 28,
+    "weapon": "ソード"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｂ",
+    "unitName": "ジャイアントバット",
+    "lv": 27,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｂ",
+    "unitName": "フリージー",
+    "lv": 27,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｃ",
+    "unitName": "スケルトン",
+    "lv": 28,
+    "weapon": "ソード"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｃ",
+    "unitName": "ジャイアントバット",
+    "lv": 28,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｄ",
+    "unitName": "スケルトン",
+    "lv": 28,
+    "weapon": "ソード"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｄ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 28,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｄ",
+    "unitName": "フリージー",
+    "lv": 27,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｅ",
+    "unitName": "フリージー",
+    "lv": 27,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｅ",
+    "unitName": "スケルトン",
+    "lv": 28,
+    "weapon": "ソード"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｅ",
+    "unitName": "ヴァンパイアバット",
+    "lv": 28,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "下水道・Ｅ",
+    "unitName": "ウィザード",
+    "lv": 29,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｆ",
+    "unitName": "キラードッグ",
+    "lv": 29,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｆ",
+    "unitName": "ウィッチクラフト",
+    "lv": 30,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｇ",
+    "unitName": "キラードッグ",
+    "lv": 29,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｇ",
+    "unitName": "ポイズンスモッグ",
+    "lv": 29,
+    "weapon": "パッド"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｇ",
+    "unitName": "ウィッチクラフト",
+    "lv": 30,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｈ",
+    "unitName": "キラードッグ",
+    "lv": 29,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｈ",
+    "unitName": "ポイズンスモッグ",
+    "lv": 29,
+    "weapon": "パッド"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・Ｈ",
+    "unitName": "ウィッチクラフト",
+    "lv": 30,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家(ボスルーム)",
+    "unitName": "エクトプラズム",
+    "lv": 15,
+    "weapon": "クロー"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家(ボスルーム)",
+    "unitName": "ガルムヘッド",
+    "lv": 28,
+    "weapon": "－"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家(ボスルーム)",
+    "unitName": "ガルムヘッド",
+    "lv": 32,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・実験室",
+    "unitName": "グール",
+    "lv": 31,
+    "weapon": "ファング"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・実験室",
+    "unitName": "ヒョウエンキ",
+    "lv": 30,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・公園",
+    "unitName": "レイス",
+    "lv": 32,
+    "weapon": "マスク"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・公園",
+    "unitName": "ソードマン",
+    "lv": 33,
+    "weapon": "ソード"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家・隠し部屋",
+    "unitName": "ミリル",
+    "lv": 35,
+    "weapon": "クロー"
+  },
+  {
+    "country": "西アルディア",
+    "map": "白い家",
+    "area": "白い家(アンデル追跡)",
+    "unitName": "キラードッグ",
+    "lv": null,
+    "weapon": "ファング"
+  },
+  {
+    "country": "クレニア",
+    "map": "鍛錬の岩場",
+    "area": null,
+    "unitName": "ファイアーバード",
+    "lv": 35,
+    "weapon": "ファング"
+  },
+  {
+    "country": "クレニア",
+    "map": "鍛錬の岩場",
+    "area": null,
+    "unitName": "野生ヘモジー",
+    "lv": 36,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "クレニア",
+    "map": "鍛錬の岩場",
+    "area": null,
+    "unitName": "ニンジャ",
+    "lv": 35,
+    "weapon": "ソード"
+  },
+  {
+    "country": "クレニア",
+    "map": "無人の館",
+    "area": "正面ホール",
+    "unitName": "ドラゴンフライ",
+    "lv": 35,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "クレニア",
+    "map": "無人の館",
+    "area": "正面ホール",
+    "unitName": "ウィザード",
+    "lv": 36,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "クレニア",
+    "map": "無人の館",
+    "area": "奥の部屋",
+    "unitName": "ナイトマスター",
+    "lv": 36,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "クレニア",
+    "map": "無人の館",
+    "area": "奥の部屋",
+    "unitName": "ウィザード",
+    "lv": 36,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "クレニア",
+    "map": "無人の館",
+    "area": null,
+    "unitName": "マイティフライ",
+    "lv": 58,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "クレニア",
+    "map": "無人の館",
+    "area": null,
+    "unitName": "グレートナイト",
+    "lv": 59,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "クレニア",
+    "map": "無人の館",
+    "area": null,
+    "unitName": "ハイウィザード",
+    "lv": 60,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "クレニア",
+    "map": "トココの村",
+    "area": null,
+    "unitName": "グリーンスライム",
+    "lv": 55,
+    "weapon": "パッド"
+  },
+  {
+    "country": "クレニア",
+    "map": "墓地",
+    "area": null,
+    "unitName": "リビングデッド",
+    "lv": 48,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "クレニア",
+    "map": "トココの村",
+    "area": null,
+    "unitName": "コープス",
+    "lv": 52,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "ニンジャ",
+    "lv": null,
+    "weapon": "ソード"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "アサッシン",
+    "lv": null,
+    "weapon": "ソード"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "スーパーシノビ",
+    "lv": null,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "ニンジャマスター",
+    "lv": null,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "シーフ",
+    "lv": null,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "アサッシンロード",
+    "lv": null,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "ファイター",
+    "lv": null,
+    "weapon": "ソード"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "ソードマン",
+    "lv": null,
+    "weapon": "ソード"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "ナイトマスター",
+    "lv": null,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "グレートナイト",
+    "lv": null,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "デスナイト",
+    "lv": null,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "連魔陣",
+    "unitName": "ブラックナイト",
+    "lv": null,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "クレニア",
+    "map": "闘技場",
+    "area": "内魔陣",
+    "unitName": "グリーンスライム",
+    "lv": 4,
+    "weapon": "パッド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "カルミオの丘",
+    "area": null,
+    "unitName": "イービルアイ",
+    "lv": 30,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "フォーレス",
+    "map": "カルミオの丘",
+    "area": null,
+    "unitName": "バーバリアン",
+    "lv": 31,
+    "weapon": "ソード"
+  },
+  {
+    "country": "フォーレス",
+    "map": "フェルス高原",
+    "area": null,
+    "unitName": "イービルアイ",
+    "lv": 31,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "フォーレス",
+    "map": "フェルス高原",
+    "area": null,
+    "unitName": "イービルアイ",
+    "lv": 30,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "フォーレス",
+    "map": "フェルス高原",
+    "area": null,
+    "unitName": "バーバリアン",
+    "lv": 31,
+    "weapon": "ソード"
+  },
+  {
+    "country": "フォーレス",
+    "map": "カルミオの丘",
+    "area": null,
+    "unitName": "グリムロック",
+    "lv": 48,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "カルミオの丘",
+    "area": null,
+    "unitName": "バーサーカー",
+    "lv": 48,
+    "weapon": "アックス"
+  },
+  {
+    "country": "フォーレス",
+    "map": "フェルス高原",
+    "area": null,
+    "unitName": "グリムロック",
+    "lv": 48,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "フェルス高原",
+    "area": null,
+    "unitName": "バーサーカー",
+    "lv": 48,
+    "weapon": "アックス"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ホルンのつり橋",
+    "area": null,
+    "unitName": "バーバリアン",
+    "lv": 30,
+    "weapon": "ソード"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ホルンのつり橋",
+    "area": null,
+    "unitName": "ナイトストーカー",
+    "lv": 32,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ホルンのつり橋",
+    "area": null,
+    "unitName": "ワイバーン",
+    "lv": 31,
+    "weapon": "パッド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "リーザの家",
+    "area": null,
+    "unitName": "ビーストマスター",
+    "lv": 36,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "リーザの家",
+    "area": null,
+    "unitName": "パラライズスモッグ",
+    "lv": 32,
+    "weapon": "パッド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "リーザの家",
+    "area": null,
+    "unitName": "デスドルイド",
+    "lv": 49,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "フォーレス",
+    "map": "街の広場",
+    "area": null,
+    "unitName": "マスターマミィ",
+    "lv": 49,
+    "weapon": "ひざあて"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ベリンガル笑劇場",
+    "area": null,
+    "unitName": "オーク",
+    "lv": 56,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ホルンのつり橋",
+    "area": null,
+    "unitName": "バーバリアン",
+    "lv": 56,
+    "weapon": "ソード"
+  },
+  {
+    "country": "フォーレス",
+    "map": "マザークレアの洞窟",
+    "area": null,
+    "unitName": "メイジバット",
+    "lv": 31,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "マザークレアの洞窟",
+    "area": null,
+    "unitName": "ブラックレイス",
+    "lv": 31,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "フォーレス",
+    "map": "マザークレアの洞窟",
+    "area": null,
+    "unitName": "ブラックレイス",
+    "lv": 30,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "フォーレス",
+    "map": "マザークレアの洞窟",
+    "area": null,
+    "unitName": "メイジバット",
+    "lv": 32,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "マザークレアの洞窟",
+    "area": null,
+    "unitName": "ブラックレイス",
+    "lv": 32,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "フォーレス",
+    "map": "マザークレアの洞窟",
+    "area": null,
+    "unitName": "メイジバット",
+    "lv": 52,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "マザークレアの洞窟",
+    "area": null,
+    "unitName": "ブラックレイス",
+    "lv": 52,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "1Ｆ左の部屋",
+    "unitName": "レッドスケルトン",
+    "lv": 34,
+    "weapon": "ソード"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "1Ｆ左の部屋",
+    "unitName": "グレートドラゴン",
+    "lv": 33,
+    "weapon": "ファング"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "1Ｆ右の部屋",
+    "unitName": "デスハウンド",
+    "lv": 33,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "1Ｆ右の部屋",
+    "unitName": "ソーサラー",
+    "lv": 34,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "2Ｆ左の部屋",
+    "unitName": "レッドスケルトン",
+    "lv": 34,
+    "weapon": "ソード"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "2Ｆ左の部屋",
+    "unitName": "デスハウンド",
+    "lv": 33,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "2Ｆ左の部屋",
+    "unitName": "ソーサラー",
+    "lv": 34,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "2Ｆ右の部屋",
+    "unitName": "デスハウンド",
+    "lv": 33,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "2Ｆ右の部屋",
+    "unitName": "ウィッチクラフト",
+    "lv": 36,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "2Ｆ右の部屋",
+    "unitName": "グレートドラゴン",
+    "lv": 33,
+    "weapon": "ファング"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "3Ｆ",
+    "unitName": "デスハウンド",
+    "lv": 33,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "3Ｆ",
+    "unitName": "グレートドラゴン",
+    "lv": 33,
+    "weapon": "ファング"
+  },
+  {
+    "country": "フォーレス",
+    "map": "キメラ研究所(フォーレス)",
+    "area": "3Ｆ・実験室",
+    "unitName": "シードレイク",
+    "lv": 34,
+    "weapon": "パッド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "1Ｆ左",
+    "unitName": "オーガン",
+    "lv": 50,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "1Ｆ左",
+    "unitName": "スケルトンロード",
+    "lv": 50,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "2Ｆ左",
+    "unitName": "オーガン",
+    "lv": 51,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "2Ｆ左",
+    "unitName": "スケルトンロード",
+    "lv": 51,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "3Ｆ右",
+    "unitName": "オーガン",
+    "lv": 51,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "3Ｆ右",
+    "unitName": "スケルトンロード",
+    "lv": 51,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "5Ｆ右",
+    "unitName": "オーガン",
+    "lv": 52,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "5Ｆ右",
+    "unitName": "スケルトンロード",
+    "lv": 52,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "中央階段",
+    "unitName": "オーガン",
+    "lv": 52,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "中央階段",
+    "unitName": "スケルトンロード",
+    "lv": 52,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "3Ｆ中央",
+    "unitName": "オーガン",
+    "lv": 53,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "3Ｆ中央",
+    "unitName": "スケルトンロード",
+    "lv": 53,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "3Ｆ右",
+    "unitName": "オーガン",
+    "lv": 54,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "3Ｆ右",
+    "unitName": "スケルトンロード",
+    "lv": 54,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "フォーレス",
+    "map": "ギーア寺院",
+    "area": "最上階",
+    "unitName": "メイジスモッグ",
+    "lv": 54,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "スメリア",
+    "map": "コルボ平原",
+    "area": null,
+    "unitName": "アシッドスライム",
+    "lv": 33,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "スメリア",
+    "map": "クイナの丘",
+    "area": null,
+    "unitName": "ワイバーン",
+    "lv": 35,
+    "weapon": "パッド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ラウス平野",
+    "area": null,
+    "unitName": "ヘルハウンド",
+    "lv": 34,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "スメリア",
+    "map": "コルボ平原",
+    "area": null,
+    "unitName": "アシッドスライム",
+    "lv": 44,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "スメリア",
+    "map": "コルボ平原",
+    "area": null,
+    "unitName": "ヌエ",
+    "lv": 45,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "スメリア",
+    "map": "クイナの丘",
+    "area": null,
+    "unitName": "ドラゴンゾンビ",
+    "lv": 47,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "スメリア",
+    "map": "クイナの丘",
+    "area": null,
+    "unitName": "ヌエ",
+    "lv": 46,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "スメリア",
+    "map": "ラウス平野",
+    "area": null,
+    "unitName": "ドラゴンゾンビ",
+    "lv": 46,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "スメリア",
+    "map": "ラウス平野",
+    "area": null,
+    "unitName": "アシッドスライム",
+    "lv": 45,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "スメリア",
+    "map": "ラウス平野",
+    "area": null,
+    "unitName": "あやし火",
+    "lv": 45,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "エレメンタルマスター",
+    "lv": 38,
+    "weapon": "クロー"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "エレメンタルマスター",
+    "lv": 44,
+    "weapon": "クロー"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "ダークレイス",
+    "lv": 38,
+    "weapon": "マスク"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "ダークレイス",
+    "lv": 44,
+    "weapon": "マスク"
+  },
+  {
+    "country": "スメリア",
+    "map": "エルクの夢",
+    "area": "ククル神殿",
+    "unitName": "ジーン",
+    "lv": null,
+    "weapon": "ソード"
+  },
+  {
+    "country": "スメリア",
+    "map": "エルクの夢",
+    "area": "ククル神殿",
+    "unitName": "ミリル",
+    "lv": null,
+    "weapon": "クロー"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下エレベーター跡",
+    "area": null,
+    "unitName": "ヴァンパイアバット",
+    "lv": 40,
+    "weapon": "ファング"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下エレベーター跡",
+    "area": null,
+    "unitName": "ストーンフライ",
+    "lv": 40,
+    "weapon": "クロー"
+  },
+  {
+    "country": "スメリア",
+    "map": "バイオ研究所跡",
+    "area": null,
+    "unitName": "ヘルハウンド",
+    "lv": 41,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー",
+    "area": "B2F",
+    "unitName": "メデューサリザード",
+    "lv": null,
+    "weapon": "パッド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー",
+    "area": "B2F",
+    "unitName": "メデューサリザード",
+    "lv": 43,
+    "weapon": "パッド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー",
+    "area": "B2F",
+    "unitName": "修験者",
+    "lv": null,
+    "weapon": "ホワイトビーズ"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー",
+    "area": "B2F",
+    "unitName": "修験者",
+    "lv": 44,
+    "weapon": "ホワイトビーズ"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー",
+    "area": "脱出部屋",
+    "unitName": "サンダーバード",
+    "lv": 40,
+    "weapon": "ファング"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー",
+    "area": "脱出部屋",
+    "unitName": "スーパーシノビ",
+    "lv": 42,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー後の洞窟",
+    "area": null,
+    "unitName": "ジャイアントバット",
+    "lv": null,
+    "weapon": "ファング"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー後の洞窟",
+    "area": null,
+    "unitName": "マンティコア",
+    "lv": null,
+    "weapon": "ファング"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー後の洞窟",
+    "area": null,
+    "unitName": "ポイズンバット",
+    "lv": 14,
+    "weapon": "ファング"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー後の洞窟",
+    "area": null,
+    "unitName": "ナイトメア",
+    "lv": 16,
+    "weapon": "ファング"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "ダークレイス",
+    "lv": 47,
+    "weapon": "マスク"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "デスフレイム",
+    "lv": 47,
+    "weapon": "クロー"
+  },
+  {
+    "country": "スメリア",
+    "map": "クイナの丘",
+    "area": null,
+    "unitName": "デスハウンド",
+    "lv": 47,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "ブルーファントム",
+    "lv": 48,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "ウィルオーウィスプ",
+    "lv": 47,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "スメリア",
+    "map": "ククルの神殿",
+    "area": null,
+    "unitName": "聖なる魔人",
+    "lv": 84,
+    "weapon": "クロー"
+  },
+  {
+    "country": "スメリア",
+    "map": "いにしえの神殿",
+    "area": null,
+    "unitName": "アーマーイーター",
+    "lv": 50,
+    "weapon": "クロー"
+  },
+  {
+    "country": "スメリア",
+    "map": "いにしえの神殿",
+    "area": null,
+    "unitName": "スペシャルヘモジー",
+    "lv": 50,
+    "weapon": "ソード"
+  },
+  {
+    "country": "スメリア",
+    "map": "いにしえの神殿",
+    "area": null,
+    "unitName": "ウルフアンデッド",
+    "lv": 51,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下倉庫跡",
+    "area": null,
+    "unitName": "ナイトマスター",
+    "lv": 51,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "地下エレベーター跡",
+    "area": null,
+    "unitName": "ファイアーバード",
+    "lv": 52,
+    "weapon": "ファング"
+  },
+  {
+    "country": "スメリア",
+    "map": "いにしえの神殿",
+    "area": null,
+    "unitName": "コボルト",
+    "lv": 60,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "３Ｆ・Ａ",
+    "unitName": "闇法師",
+    "lv": 35,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "３Ｆ・Ｂ",
+    "unitName": "イービルアイ",
+    "lv": 35,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "３Ｆ・Ｃ",
+    "unitName": "闇法師",
+    "lv": 35,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "３Ｆ・Ｃ",
+    "unitName": "イービルアイ",
+    "lv": 35,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "３Ｆ・Ｄ",
+    "unitName": "闇法師",
+    "lv": 35,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "３Ｆ・Ｄ",
+    "unitName": "イービルアイ",
+    "lv": 35,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "２Ｆ・Ｅ",
+    "unitName": "闇法師",
+    "lv": 35,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "２Ｆ・Ｅ",
+    "unitName": "イービルアイ",
+    "lv": 35,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "２Ｆ・Ｆ",
+    "unitName": "闇法師",
+    "lv": 35,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "２Ｆ・Ｆ",
+    "unitName": "イービルアイ",
+    "lv": 35,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "１Ｆ・Ｇ",
+    "unitName": "闇法師",
+    "lv": 35,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "１Ｆ・Ｇ",
+    "unitName": "イービルアイ",
+    "lv": 35,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "１Ｆ・Ｈ",
+    "unitName": "闇法師",
+    "lv": 35,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "１Ｆ・Ｈ",
+    "unitName": "イービルアイ",
+    "lv": 35,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "飛行船格納庫",
+    "unitName": "ポイズンスモッグ",
+    "lv": 35,
+    "weapon": "パッド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "飛行船格納庫",
+    "unitName": "アサッシン",
+    "lv": 35,
+    "weapon": "ソード"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "カタパルトデッキ",
+    "unitName": "ポイズンスモッグ",
+    "lv": 35,
+    "weapon": "パッド"
+  },
+  {
+    "country": "スメリア",
+    "map": "ロマリア戦艦",
+    "area": "カタパルトデッキ",
+    "unitName": "アサッシン",
+    "lv": 35,
+    "weapon": "ソード"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "1Ｆホール",
+    "unitName": "ＰＡ－１００",
+    "lv": 86,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "1Ｆホール",
+    "unitName": "コープス",
+    "lv": 86,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "30Ｆホール",
+    "unitName": "ＰＡ－１００",
+    "lv": 86,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "30Ｆホール",
+    "unitName": "コープス",
+    "lv": 86,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "31Ｆ東の部屋",
+    "unitName": "ＰＡ－１００",
+    "lv": 87,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "31Ｆ東の部屋",
+    "unitName": "コープス",
+    "lv": 87,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "31Ｆ東の部屋",
+    "unitName": "ネクロマンサー",
+    "lv": 87,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "31Ｆ西の部屋",
+    "unitName": "ＰＡ－１００",
+    "lv": 88,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "31Ｆ西の部屋",
+    "unitName": "コープス",
+    "lv": 88,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "31Ｆ西の部屋",
+    "unitName": "ネクロマンサー",
+    "lv": 88,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "32Ｆ西の部屋",
+    "unitName": "ＰＡ－１００",
+    "lv": 88,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "32Ｆ西の部屋",
+    "unitName": "コープス",
+    "lv": 88,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "32Ｆ西の部屋",
+    "unitName": "ネクロマンサー",
+    "lv": 88,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "34Ｆホール",
+    "unitName": "ＰＡ－１００",
+    "lv": 89,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "34Ｆホール",
+    "unitName": "コープス",
+    "lv": 89,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "34Ｆホール",
+    "unitName": "ネクロマンサー",
+    "lv": 89,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "35Ｆホール",
+    "unitName": "ＰＡ－１００",
+    "lv": 89,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "35Ｆホール",
+    "unitName": "コープス",
+    "lv": 89,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "35Ｆホール",
+    "unitName": "ネクロマンサー",
+    "lv": 89,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "36Ｆ西の部屋",
+    "unitName": "ＰＡ－１００",
+    "lv": 89,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "36Ｆ西の部屋",
+    "unitName": "コープス",
+    "lv": 89,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "36Ｆ西の部屋",
+    "unitName": "ネクロマンサー",
+    "lv": 89,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "37Ｆホール",
+    "unitName": "ＰＡ－１００",
+    "lv": 89,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "37Ｆホール",
+    "unitName": "コープス",
+    "lv": 89,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "37Ｆホール",
+    "unitName": "ネクロマンサー",
+    "lv": 89,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "44Ｆホール",
+    "unitName": "ＰＡ－１００",
+    "lv": 89,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "44Ｆホール",
+    "unitName": "コープス",
+    "lv": 89,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "44Ｆホール",
+    "unitName": "ネクロマンサー",
+    "lv": 89,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "最上階",
+    "unitName": "紋次",
+    "lv": null,
+    "weapon": "カタナ"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "最上階",
+    "unitName": "ネクロマンサー",
+    "lv": 95,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "スメリア",
+    "map": "パレンシアタワー紋次編",
+    "area": "最上階",
+    "unitName": "ＰＡ－２００",
+    "lv": 80,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ロマリア",
+    "map": "鉄クズ置き場",
+    "area": null,
+    "unitName": "ゾンビマスター",
+    "lv": 45,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "鉄クズ置き場",
+    "area": null,
+    "unitName": "メイジバット",
+    "lv": 44,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "鉄クズ置き場",
+    "area": null,
+    "unitName": "ブラックドラゴン",
+    "lv": 52,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "鉄クズ置き場",
+    "area": null,
+    "unitName": "メイジバット",
+    "lv": 50,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の町",
+    "area": "路上",
+    "unitName": "ニンジャマスター",
+    "lv": 38,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の町",
+    "area": "路上",
+    "unitName": "ウェアウルフ",
+    "lv": 36,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ロマリア",
+    "map": "鉄クズ置き場",
+    "area": null,
+    "unitName": "ブラックドラゴン",
+    "lv": 50,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "ダークストーカー",
+    "lv": 46,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "氷の魔人",
+    "lv": null,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "氷の魔人",
+    "lv": 46,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "レジスタンスアジト",
+    "area": null,
+    "unitName": "ＳＡ－１００",
+    "lv": null,
+    "weapon": "アイアンアックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "レジスタンスアジト",
+    "area": null,
+    "unitName": "ＳＡ－１００",
+    "lv": 46,
+    "weapon": "アイアンアックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "レジスタンスアジト",
+    "area": null,
+    "unitName": "ＳＡ－２００",
+    "lv": null,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "土の魔人",
+    "lv": null,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "マッドバトラー",
+    "lv": null,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "ファイアゴーレム",
+    "lv": 31,
+    "weapon": "クラブ"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "マジシャン",
+    "lv": 32,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "トッシュ&シュウ",
+    "unitName": "リビングデッド",
+    "lv": null,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "トッシュ&シュウ",
+    "unitName": "リビングデッド",
+    "lv": 48,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "ゴーゲン&リーザ",
+    "unitName": "マスターガーゴイル",
+    "lv": 48,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "ポコ&エルク",
+    "unitName": "リビングデッド",
+    "lv": null,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "ポコ&エルク",
+    "unitName": "リビングデッド",
+    "lv": 48,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "ポコ&エルク",
+    "unitName": "マスターガーゴイル",
+    "lv": null,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "ポコ&エルク",
+    "unitName": "マスターガーゴイル",
+    "lv": 48,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "グルガ&シャンテ",
+    "unitName": "リビングデッド",
+    "lv": 38,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "グルガ&シャンテ",
+    "unitName": "マスターガーゴイル",
+    "lv": 38,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "イーガ",
+    "unitName": "リビングデッド",
+    "lv": null,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "イーガ",
+    "unitName": "マスターガーゴイル",
+    "lv": null,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "左下",
+    "unitName": "コープス",
+    "lv": 49,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "右下",
+    "unitName": "リビングデッド",
+    "lv": 48,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "左上",
+    "unitName": "グール",
+    "lv": 49,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "右上",
+    "unitName": "ゾンビ",
+    "lv": 49,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "キメラ研究所",
+    "area": "実験室",
+    "unitName": "デスメイジ",
+    "lv": 48,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "再生品協会",
+    "area": null,
+    "unitName": "アシッドスライム",
+    "lv": 47,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の町",
+    "area": "路上",
+    "unitName": "ウェアジャッカル",
+    "lv": 48,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ａ",
+    "unitName": "キングドラゴン",
+    "lv": 38,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ａ",
+    "unitName": "スケルトンナイト",
+    "lv": 38,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ａ",
+    "unitName": "騎士の亡霊",
+    "lv": 38,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ａ",
+    "unitName": "サラマンダー",
+    "lv": 38,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｂ",
+    "unitName": "キングドラゴン",
+    "lv": 39,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｂ",
+    "unitName": "スケルトンナイト",
+    "lv": 39,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｂ",
+    "unitName": "騎士の亡霊",
+    "lv": 39,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｂ",
+    "unitName": "サラマンダー",
+    "lv": 39,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｃ",
+    "unitName": "キングドラゴン",
+    "lv": 40,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｃ",
+    "unitName": "スケルトンナイト",
+    "lv": 40,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｃ",
+    "unitName": "騎士の亡霊",
+    "lv": 40,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｃ",
+    "unitName": "サラマンダー",
+    "lv": 40,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｄ",
+    "unitName": "キングドラゴン",
+    "lv": 41,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｄ",
+    "unitName": "スケルトンナイト",
+    "lv": 41,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｄ",
+    "unitName": "騎士の亡霊",
+    "lv": 41,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｄ",
+    "unitName": "サラマンダー",
+    "lv": 41,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｅ",
+    "unitName": "キングドラゴン",
+    "lv": 41,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｅ",
+    "unitName": "スケルトンナイト",
+    "lv": 41,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｅ",
+    "unitName": "騎士の亡霊",
+    "lv": 41,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｅ",
+    "unitName": "サラマンダー",
+    "lv": 41,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｆ",
+    "unitName": "キングドラゴン",
+    "lv": 42,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｆ",
+    "unitName": "スケルトンナイト",
+    "lv": 42,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｆ",
+    "unitName": "騎士の亡霊",
+    "lv": 42,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｆ",
+    "unitName": "サラマンダー",
+    "lv": 42,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｇ",
+    "unitName": "キングドラゴン",
+    "lv": 42,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｇ",
+    "unitName": "スケルトンナイト",
+    "lv": 42,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｇ",
+    "unitName": "騎士の亡霊",
+    "lv": 42,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｇ",
+    "unitName": "サラマンダー",
+    "lv": 42,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｈ",
+    "unitName": "キングドラゴン",
+    "lv": 43,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｈ",
+    "unitName": "スケルトンナイト",
+    "lv": 43,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｈ",
+    "unitName": "騎士の亡霊",
+    "lv": 43,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｈ",
+    "unitName": "サラマンダー",
+    "lv": 43,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "＊",
+    "unitName": "騎士の亡霊",
+    "lv": 20,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｉ",
+    "unitName": "騎士の亡霊",
+    "lv": 44,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の大穴",
+    "area": "Ｉ",
+    "unitName": "サラマンダー",
+    "lv": 44,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ルタール平野",
+    "area": null,
+    "unitName": "デスウィザード",
+    "lv": 46,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ルタール平野",
+    "area": null,
+    "unitName": "ブラックナイト",
+    "lv": 47,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "アナン台地",
+    "area": null,
+    "unitName": "デスウィザード",
+    "lv": 45,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "アナン台地",
+    "area": null,
+    "unitName": "ブラックナイト",
+    "lv": 46,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ノヤム原野",
+    "area": null,
+    "unitName": "デスウィザード",
+    "lv": 45,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ノヤム原野",
+    "area": null,
+    "unitName": "ブラックナイト",
+    "lv": 44,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ寺",
+    "area": "修行",
+    "unitName": "騎士の亡霊",
+    "lv": null,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ寺",
+    "area": "修行",
+    "unitName": "アサッシンロード",
+    "lv": null,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ寺",
+    "area": "修行",
+    "unitName": "ブラックドラゴン",
+    "lv": null,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ノヤム原野",
+    "area": null,
+    "unitName": "ブラックナイト",
+    "lv": 47,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "アナン台地",
+    "area": null,
+    "unitName": "グレートナイト",
+    "lv": 48,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "アナン台地",
+    "area": null,
+    "unitName": "デスドルイド",
+    "lv": 49,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "国境",
+    "area": null,
+    "unitName": "デスフレイム",
+    "lv": 47,
+    "weapon": "クロー"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "国境",
+    "area": null,
+    "unitName": "スケルトンナイト",
+    "lv": 47,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ山",
+    "area": null,
+    "unitName": "レッドファントム",
+    "lv": 70,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ山",
+    "area": null,
+    "unitName": "あやし火",
+    "lv": 70,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ寺",
+    "area": null,
+    "unitName": "スモッグビースト",
+    "lv": 52,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ山",
+    "area": "小手調べ",
+    "unitName": "スペクター",
+    "lv": 53,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ山",
+    "area": "小手調べ",
+    "unitName": "ブルーファントム",
+    "lv": 53,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ山",
+    "area": null,
+    "unitName": "デスプリースト",
+    "lv": 54,
+    "weapon": "シックル"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ山",
+    "area": null,
+    "unitName": "ブルーファントム",
+    "lv": 53,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "ラマダ山",
+    "area": null,
+    "unitName": "レッドファントム",
+    "lv": 53,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "ゴースト",
+    "lv": 40,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 40,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "ゴースト",
+    "lv": 41,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 41,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "ゴースト",
+    "lv": 42,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 42,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "ゴースト",
+    "lv": 43,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 43,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "ゴースト",
+    "lv": 45,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 45,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 6Ｆ",
+    "unitName": "ゴースト",
+    "lv": 46,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 6Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 46,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 7Ｆ",
+    "unitName": "ゴースト",
+    "lv": 47,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 7Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 47,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 8Ｆ",
+    "unitName": "ゴースト",
+    "lv": 48,
+    "weapon": "マスク"
+  },
+  {
+    "country": "グレイシーヌ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 8Ｆ",
+    "unitName": "リビングアーマー",
+    "lv": 48,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ブラキア",
+    "map": "ザナグ平原",
+    "area": null,
+    "unitName": "ヒドラ",
+    "lv": 58,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ブラキア",
+    "map": "ザナグ平原",
+    "area": null,
+    "unitName": "ソードイーター",
+    "lv": 56,
+    "weapon": "クロー"
+  },
+  {
+    "country": "ブラキア",
+    "map": "ザナグ平原",
+    "area": null,
+    "unitName": "スフィンクス",
+    "lv": 57,
+    "weapon": "クロー"
+  },
+  {
+    "country": "ブラキア",
+    "map": "ルワガ村",
+    "area": null,
+    "unitName": "スペクター",
+    "lv": 55,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "最初の戦闘",
+    "unitName": "ダークメイジ",
+    "lv": 56,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "最初の戦闘",
+    "unitName": "アイアンゴーレム",
+    "lv": 56,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "右の部屋",
+    "unitName": "ダークメイジ",
+    "lv": 56,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "右の部屋",
+    "unitName": "アイアンゴーレム",
+    "lv": 56,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "領主部屋前",
+    "unitName": "ダークメイジ",
+    "lv": 57,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "領主部屋前",
+    "unitName": "アイアンゴーレム",
+    "lv": 57,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "入口すぐ",
+    "unitName": "ダークメイジ",
+    "lv": 55,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "領主の館",
+    "area": "入口すぐ",
+    "unitName": "アイアンゴーレム",
+    "lv": 55,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "1Ｆ",
+    "unitName": "ミノタウロス",
+    "lv": 58,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "2Ｆ",
+    "unitName": "ミノタウロス",
+    "lv": 59,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "3Ｆ",
+    "unitName": "マッドストーカー",
+    "lv": 60,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "3Ｆ",
+    "unitName": "マッドストーカー",
+    "lv": 59,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "4Ｆ",
+    "unitName": "マッドストーカー",
+    "lv": 61,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "5Ｆ",
+    "unitName": "ウェアタイガー",
+    "lv": 62,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "6Ｆ",
+    "unitName": "ウェアタイガー",
+    "lv": 62,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "6Ｆ",
+    "unitName": "ウェアタイガー",
+    "lv": 63,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "6Ｆ",
+    "unitName": "ウェアタイガー",
+    "lv": 64,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山頂上",
+    "area": null,
+    "unitName": "ガスクラウド",
+    "lv": 64,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "1Ｆ左側",
+    "unitName": "ファイアーバード",
+    "lv": 63,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "1Ｆ左側",
+    "unitName": "ブラックスカル",
+    "lv": 64,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "1Ｆ",
+    "unitName": "ファイアーバード",
+    "lv": 64,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "1Ｆ",
+    "unitName": "ブラックスカル",
+    "lv": 63,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "1Ｆ",
+    "unitName": "ファイアーバード",
+    "lv": 65,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ブラキア",
+    "map": "バンザ山",
+    "area": "1Ｆ",
+    "unitName": "ブラックスカル",
+    "lv": 65,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "ＰＡ－１００",
+    "lv": 54,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "ＳＡ－１００",
+    "lv": 54,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ左側",
+    "unitName": "ＰＡ－１００",
+    "lv": 56,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ左側",
+    "unitName": "ＳＡ－１００",
+    "lv": 56,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ右側",
+    "unitName": "ＰＡ－１００",
+    "lv": 55,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ右側",
+    "unitName": "ＳＡ－１００",
+    "lv": 55,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ左上",
+    "unitName": "ＰＡ－１００",
+    "lv": 59,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ左上",
+    "unitName": "ＳＡ－１００",
+    "lv": 59,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ右上",
+    "unitName": "ＰＡ－１００",
+    "lv": 60,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ右上",
+    "unitName": "ＳＡ－１００",
+    "lv": 60,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ右下",
+    "unitName": "ＰＡ－１００",
+    "lv": 57,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ右下",
+    "unitName": "ＳＡ－１００",
+    "lv": 57,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ左下",
+    "unitName": "ＰＡ－１００",
+    "lv": 58,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ左下",
+    "unitName": "ＳＡ－１００",
+    "lv": 58,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ上",
+    "unitName": "ＰＡ－２００",
+    "lv": 63,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ上",
+    "unitName": "ＳＡ－２００",
+    "lv": 63,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ右",
+    "unitName": "ＰＡ－２００",
+    "lv": 64,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ右",
+    "unitName": "ＳＡ－２００",
+    "lv": 64,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ下",
+    "unitName": "ＰＡ－２００",
+    "lv": 61,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ下",
+    "unitName": "ＳＡ－２００",
+    "lv": 61,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ左",
+    "unitName": "ＰＡ－２００",
+    "lv": 62,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ左",
+    "unitName": "ＳＡ－２００",
+    "lv": 62,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "ＰＡ－２００",
+    "lv": 65,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ブラキア",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "ＳＡ－２００",
+    "lv": 65,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ラゼンの沼",
+    "area": null,
+    "unitName": "スライムボンバー",
+    "lv": 63,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ラゼンの沼",
+    "area": null,
+    "unitName": "パラライズフライ",
+    "lv": 62,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ニカラスの森",
+    "area": null,
+    "unitName": "ウェアジャッカル",
+    "lv": 64,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ニカラスの森",
+    "area": null,
+    "unitName": "パラライズフライ",
+    "lv": 62,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ルワジの森",
+    "area": null,
+    "unitName": "スライムボンバー",
+    "lv": 63,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ルワジの森",
+    "area": null,
+    "unitName": "ウェアジャッカル",
+    "lv": 64,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ニエンの森",
+    "area": null,
+    "unitName": "マンイーター",
+    "lv": 62,
+    "weapon": "クロー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "ニエンの森",
+    "area": null,
+    "unitName": "ダークヘモジー",
+    "lv": 63,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "列車砲陣地",
+    "area": null,
+    "unitName": "オーガロード",
+    "lv": 63,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "列車砲陣地",
+    "area": null,
+    "unitName": "キングドラゴン",
+    "lv": 64,
+    "weapon": "パッド"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ潜入直後の部屋",
+    "unitName": "シーフ",
+    "lv": 63,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ左端の部屋",
+    "unitName": "シーフ",
+    "lv": 63,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ左端の部屋",
+    "unitName": "モンク",
+    "lv": 63,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ左２番目の部屋",
+    "unitName": "シーフ",
+    "lv": 63,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ左２番目の部屋",
+    "unitName": "モンク",
+    "lv": 63,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ通路",
+    "unitName": "シーフ",
+    "lv": 63,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ通路",
+    "unitName": "モンク",
+    "lv": 63,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ通路右の部屋",
+    "unitName": "シーフ",
+    "lv": 64,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ通路右の部屋の奥",
+    "unitName": "シーフ",
+    "lv": 64,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "５Ｆ通路右の部屋の奥",
+    "unitName": "モンク",
+    "lv": 64,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "４Ｆ最初に行ける右",
+    "unitName": "シーフ",
+    "lv": 65,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "４Ｆ最初に行ける左",
+    "unitName": "シーフ",
+    "lv": 65,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "４Ｆ左下入り口の部屋",
+    "unitName": "アサッシンロード",
+    "lv": 66,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "４Ｆ左下入り口の部屋",
+    "unitName": "下法師",
+    "lv": 66,
+    "weapon": "ホワイトビーズ"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "２Ｆ左上の部屋",
+    "unitName": "アサッシンロード",
+    "lv": 67,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "２Ｆ左上の部屋",
+    "unitName": "下法師",
+    "lv": 67,
+    "weapon": "ホワイトビーズ"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "２Ｆ中央下の部屋",
+    "unitName": "アサッシンロード",
+    "lv": 68,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "２Ｆ中央下の部屋",
+    "unitName": "下法師",
+    "lv": 68,
+    "weapon": "ホワイトビーズ"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "１Ｆ最初の部屋",
+    "unitName": "シーフ",
+    "lv": 68,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "１Ｆ最初の部屋",
+    "unitName": "グリムロック",
+    "lv": 68,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "グラウノルン",
+    "area": "グラウノルン操縦室",
+    "unitName": "グリムロック",
+    "lv": 68,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "最初の戦闘",
+    "unitName": "レッドファントム",
+    "lv": 68,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "最初の戦闘",
+    "unitName": "あやし火",
+    "lv": 68,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "２番目の戦闘",
+    "unitName": "レッドファントム",
+    "lv": 69,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "２番目の戦闘",
+    "unitName": "あやし火",
+    "lv": 69,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "３番目の戦闘",
+    "unitName": "レッドファントム",
+    "lv": 70,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "３番目の戦闘",
+    "unitName": "あやし火",
+    "lv": 70,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "３つの宝箱の手前",
+    "unitName": "バシリスク",
+    "lv": 72,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "２番目スイッチの手前",
+    "unitName": "バシリスク",
+    "lv": 72,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "洗脳装置前",
+    "unitName": "ピポグリフォ",
+    "lv": 71,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "洗脳装置前",
+    "unitName": "ヤグン",
+    "lv": 75,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・最初の戦闘",
+    "unitName": "レッドファントム",
+    "lv": 68,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・最初の戦闘",
+    "unitName": "あやし火",
+    "lv": 68,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・右の扉の先",
+    "unitName": "あやし火",
+    "lv": 68,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・右扉の果て",
+    "unitName": "レッドファントム",
+    "lv": 68,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・右扉の果て",
+    "unitName": "あやし火",
+    "lv": 68,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・左の扉の先",
+    "unitName": "レッドファントム",
+    "lv": 68,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・左の扉の先",
+    "unitName": "あやし火",
+    "lv": 68,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・格納庫前",
+    "unitName": "バシリスク",
+    "lv": 72,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "ミルマーナ",
+    "map": "海底油田",
+    "area": "脱出・格納庫前",
+    "unitName": "ダークパラディン",
+    "lv": 72,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "バルバラード",
+    "map": "カナラ砂漠",
+    "area": null,
+    "unitName": "ロック",
+    "lv": 78,
+    "weapon": "ファング"
+  },
+  {
+    "country": "バルバラード",
+    "map": "カナラ砂漠",
+    "area": null,
+    "unitName": "バーバリアン",
+    "lv": 78,
+    "weapon": "ソード"
+  },
+  {
+    "country": "バルバラード",
+    "map": "カナラ砂漠",
+    "area": null,
+    "unitName": "ロック",
+    "lv": 76,
+    "weapon": "ファング"
+  },
+  {
+    "country": "バルバラード",
+    "map": "カナラ砂漠",
+    "area": null,
+    "unitName": "レイブン",
+    "lv": 77,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "バルバラード",
+    "map": "カナラ砂漠",
+    "area": null,
+    "unitName": "バーバリアン",
+    "lv": 80,
+    "weapon": "ソード"
+  },
+  {
+    "country": "バルバラード",
+    "map": "カナラ砂漠",
+    "area": null,
+    "unitName": "強盗",
+    "lv": 80,
+    "weapon": "ソード"
+  },
+  {
+    "country": "バルバラード",
+    "map": "カナラ砂漠",
+    "area": null,
+    "unitName": "バーバリアン",
+    "lv": 81,
+    "weapon": "ソード"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ムハド",
+    "area": "宿屋",
+    "unitName": "ウィルオーウィスプ",
+    "lv": 80,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "テュケの洞窟",
+    "area": null,
+    "unitName": "パラライズバット",
+    "lv": 80,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "バルバラード",
+    "map": "テュケの洞窟",
+    "area": null,
+    "unitName": "サーペント",
+    "lv": 79,
+    "weapon": "ファング"
+  },
+  {
+    "country": "バルバラード",
+    "map": "テュケの洞窟",
+    "area": null,
+    "unitName": "リヴァイアサン",
+    "lv": 84,
+    "weapon": "パッド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "テュケの洞窟",
+    "area": null,
+    "unitName": "ウィルオーウィスプ",
+    "lv": 80,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "アヌビス",
+    "lv": 71,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 71,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "アヌビス",
+    "lv": 72,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 72,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "アヌビス",
+    "lv": 73,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 73,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "アヌビス",
+    "lv": 74,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 74,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "アヌビス",
+    "lv": 75,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 75,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "アヌビス",
+    "lv": 77,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 77,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "アヌビス",
+    "lv": 76,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 76,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "アヌビス",
+    "lv": 78,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 78,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "アヌビス",
+    "lv": 79,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 79,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "入り口前",
+    "unitName": "フレッシュゴーレム",
+    "lv": 81,
+    "weapon": "クロー"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "グレーターマミィ",
+    "lv": 83,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "1Ｆ",
+    "unitName": "スフィンクス",
+    "lv": 82,
+    "weapon": "クロー"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "2Ｆ",
+    "unitName": "スフィンクス",
+    "lv": 84,
+    "weapon": "クロー"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "2Ｆ",
+    "unitName": "スフィンクス",
+    "lv": 83,
+    "weapon": "クロー"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "2Ｆ",
+    "unitName": "キングマミィ",
+    "lv": 84,
+    "weapon": "クロー"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "4Ｆ",
+    "unitName": "アヌビス",
+    "lv": 85,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "バルバラード",
+    "map": "ピラミッド",
+    "area": "4Ｆ",
+    "unitName": "フレッシュゴーレム",
+    "lv": 85,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アミーグ",
+    "map": "マデータの丘",
+    "area": null,
+    "unitName": "アースギガント",
+    "lv": 72,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "マデータの丘",
+    "area": null,
+    "unitName": "ポイズンスモッグ",
+    "lv": 72,
+    "weapon": "パッド"
+  },
+  {
+    "country": "アミーグ",
+    "map": "アルトラパス荒野",
+    "area": null,
+    "unitName": "アースギガント",
+    "lv": 72,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "アルトラパス荒野",
+    "area": null,
+    "unitName": "ポイズンスモッグ",
+    "lv": 72,
+    "weapon": "パッド"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 66,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "マスターデーモン",
+    "lv": 66,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 67,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "マスターデーモン",
+    "lv": 67,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 68,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "マスターデーモン",
+    "lv": 68,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 69,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "マスターデーモン",
+    "lv": 69,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 70,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 4Ｆ",
+    "unitName": "マスターデーモン",
+    "lv": 70,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "2Ｆ",
+    "unitName": "ＳＡ－１００",
+    "lv": 73,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "2Ｆ",
+    "unitName": "ＳＡ－２００",
+    "lv": 73,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "3Ｆ",
+    "unitName": "ＳＡ－１００",
+    "lv": 73,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "3Ｆ",
+    "unitName": "ＳＡ－２００",
+    "lv": 73,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "6Ｆ",
+    "unitName": "ＳＡ－１００",
+    "lv": 74,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "6Ｆ",
+    "unitName": "ＳＡ－２００",
+    "lv": 74,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "8Ｆ",
+    "unitName": "ＳＡ－１００",
+    "lv": 75,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "8Ｆ",
+    "unitName": "ＳＡ－２００",
+    "lv": 75,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "9Ｆ",
+    "unitName": "ＳＡ－１００",
+    "lv": 75,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "9Ｆ",
+    "unitName": "ＳＡ－２００",
+    "lv": 75,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "11Ｆ",
+    "unitName": "ＳＡ－１００",
+    "lv": 76,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "11Ｆ",
+    "unitName": "ＳＡ－２００",
+    "lv": 76,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "12Ｆ(スイッチ間違える)",
+    "unitName": "ＳＡ－１００",
+    "lv": 77,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "最上階",
+    "unitName": "ＳＡ－１００",
+    "lv": 77,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "最上階",
+    "unitName": "ＳＡ－２００",
+    "lv": 77,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アミーグ",
+    "map": "神の塔",
+    "area": "最上階",
+    "unitName": "グロルガルデ",
+    "lv": 80,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "アゼンダ高地",
+    "area": null,
+    "unitName": "キングヘモジー",
+    "lv": 47,
+    "weapon": "パルチザン"
+  },
+  {
+    "country": "アララトス",
+    "map": "アゼンダ高地",
+    "area": null,
+    "unitName": "コカトリス",
+    "lv": 46,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "アララトス",
+    "map": "アゼンダ高地",
+    "area": null,
+    "unitName": "ポイズンオーク",
+    "lv": 45,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "アゼンダ高地",
+    "area": null,
+    "unitName": "スペシャルヘモジー",
+    "lv": 56,
+    "weapon": "ソード"
+  },
+  {
+    "country": "アララトス",
+    "map": "アゼンダ高地",
+    "area": null,
+    "unitName": "ソードイーター",
+    "lv": 56,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "アゼンダ高地",
+    "area": null,
+    "unitName": "フレッシュゴーレム",
+    "lv": 81,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "キラーウルフ",
+    "lv": 49,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "ウォーロック",
+    "lv": 50,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ・Ａ",
+    "unitName": "キラーウルフ",
+    "lv": 51,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ・Ａ",
+    "unitName": "ウォーロック",
+    "lv": 51,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ・Ｂ",
+    "unitName": "キラーウルフ",
+    "lv": 53,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ・Ｂ",
+    "unitName": "ウォーロック",
+    "lv": 53,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "キラーウルフ",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "ウォーロック",
+    "lv": 52,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ1Ｆ",
+    "unitName": "ファイター",
+    "lv": 45,
+    "weapon": "ソード"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ2Ｆ",
+    "unitName": "キラードッグ",
+    "lv": 45,
+    "weapon": "ファング"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ3Ｆ",
+    "unitName": "キラードッグ",
+    "lv": 45,
+    "weapon": "ファング"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ3Ｆ",
+    "unitName": "土の魔人",
+    "lv": 45,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ4Ｆ",
+    "unitName": "土の魔人",
+    "lv": 45,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ4Ｆ",
+    "unitName": "ファイター",
+    "lv": 45,
+    "weapon": "ソード"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ5Ｆ",
+    "unitName": "デスハウンド",
+    "lv": 45,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ5Ｆ",
+    "unitName": "ソードマン",
+    "lv": 45,
+    "weapon": "ソード"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ6Ｆ",
+    "unitName": "ソードマン",
+    "lv": 45,
+    "weapon": "ソード"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ6Ｆ",
+    "unitName": "氷の魔人",
+    "lv": 45,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ7Ｆ",
+    "unitName": "氷の魔人",
+    "lv": 45,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ7Ｆ",
+    "unitName": "デスハウンド",
+    "lv": 45,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ8Ｆ",
+    "unitName": "ナイトマスター",
+    "lv": 45,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ9Ｆ",
+    "unitName": "ヘルハウンド",
+    "lv": 45,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ9Ｆ",
+    "unitName": "風の魔人",
+    "lv": 45,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ11Ｆ",
+    "unitName": "風の魔人",
+    "lv": 46,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ11Ｆ",
+    "unitName": "ワイバーン",
+    "lv": 46,
+    "weapon": "パッド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ12Ｆ",
+    "unitName": "ワイバーン",
+    "lv": 46,
+    "weapon": "パッド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ12Ｆ",
+    "unitName": "グレートナイト",
+    "lv": 46,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ13Ｆ",
+    "unitName": "カッパードラゴン",
+    "lv": 46,
+    "weapon": "パッド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ13Ｆ",
+    "unitName": "聖なる魔人",
+    "lv": 46,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ14Ｆ",
+    "unitName": "聖なる魔人",
+    "lv": 46,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ14Ｆ",
+    "unitName": "キラーウルフ",
+    "lv": 46,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ15Ｆ",
+    "unitName": "聖なる魔人",
+    "lv": 46,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ15Ｆ",
+    "unitName": "グレートナイト",
+    "lv": 46,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ16Ｆ",
+    "unitName": "カッパードラゴン",
+    "lv": 46,
+    "weapon": "パッド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ16Ｆ",
+    "unitName": "キラーウルフ",
+    "lv": 46,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ17Ｆ",
+    "unitName": "ヌエ",
+    "lv": 46,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ18Ｆ",
+    "unitName": "死の魔人",
+    "lv": 46,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ18Ｆ",
+    "unitName": "デスナイト",
+    "lv": 46,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ19Ｆ",
+    "unitName": "ヌエ",
+    "lv": 46,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ19Ｆ",
+    "unitName": "レッドドラゴン",
+    "lv": 46,
+    "weapon": "ファング"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ21Ｆ",
+    "unitName": "ヒドラ",
+    "lv": 47,
+    "weapon": "ファング"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ22Ｆ",
+    "unitName": "死の魔人",
+    "lv": 47,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ22Ｆ",
+    "unitName": "ブラックナイト",
+    "lv": 47,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ23Ｆ",
+    "unitName": "ヒドラ",
+    "lv": 47,
+    "weapon": "ファング"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ23Ｆ",
+    "unitName": "ブラックナイト",
+    "lv": 47,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ24Ｆ",
+    "unitName": "ブラックナイト",
+    "lv": 47,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ24Ｆ",
+    "unitName": "ヌエ",
+    "lv": 47,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ25Ｆ",
+    "unitName": "ケルベロス",
+    "lv": 47,
+    "weapon": "ダイノファング"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ26Ｆ",
+    "unitName": "死の魔人",
+    "lv": 47,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ26Ｆ",
+    "unitName": "ドラゴンゾンビ",
+    "lv": 47,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ27Ｆ",
+    "unitName": "ブラックナイト",
+    "lv": 47,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ28Ｆ",
+    "unitName": "ブラックドラゴン",
+    "lv": 47,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ29Ｆ",
+    "unitName": "ブラックナイト",
+    "lv": 47,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ29Ｆ",
+    "unitName": "ブラックドラゴン",
+    "lv": 47,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ31Ｆ",
+    "unitName": "ガーゴイル",
+    "lv": 48,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ31Ｆ",
+    "unitName": "レッサーデーモン",
+    "lv": 48,
+    "weapon": "クラブ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ32Ｆ",
+    "unitName": "スモッグビースト",
+    "lv": 48,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ32Ｆ",
+    "unitName": "死神",
+    "lv": 48,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ33Ｆ",
+    "unitName": "ガーゴイル",
+    "lv": 48,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ33Ｆ",
+    "unitName": "死神",
+    "lv": 48,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ34Ｆ",
+    "unitName": "レッサーデーモン",
+    "lv": 48,
+    "weapon": "クラブ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ34Ｆ",
+    "unitName": "スモッグビースト",
+    "lv": 48,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ35Ｆ",
+    "unitName": "スペランカー",
+    "lv": 48,
+    "weapon": "スピア"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ35Ｆ",
+    "unitName": "イービルアイ",
+    "lv": 48,
+    "weapon": "ナイフ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ36Ｆ",
+    "unitName": "マッドバトラー",
+    "lv": 48,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ36Ｆ",
+    "unitName": "デスウィザード",
+    "lv": 48,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ37Ｆ",
+    "unitName": "マスターガーゴイル",
+    "lv": 48,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ37Ｆ",
+    "unitName": "デスウィザード",
+    "lv": 48,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ38Ｆ",
+    "unitName": "ナイトストーカー",
+    "lv": 48,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ38Ｆ",
+    "unitName": "マスターガーゴイル",
+    "lv": 48,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ39Ｆ",
+    "unitName": "デスメイジ",
+    "lv": 48,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ39Ｆ",
+    "unitName": "マスターデーモン",
+    "lv": 48,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ41Ｆ",
+    "unitName": "デスメイジ",
+    "lv": 49,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ41Ｆ",
+    "unitName": "マスターデーモン",
+    "lv": 49,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ42Ｆ",
+    "unitName": "ダークストーカー",
+    "lv": 49,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ42Ｆ",
+    "unitName": "マッドストーカー",
+    "lv": 49,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ43Ｆ",
+    "unitName": "デスメイジ",
+    "lv": 49,
+    "weapon": "ワンド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ43Ｆ",
+    "unitName": "グレートデーモン",
+    "lv": 49,
+    "weapon": "シックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ44Ｆ",
+    "unitName": "グレートデーモン",
+    "lv": 49,
+    "weapon": "シックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ44Ｆ",
+    "unitName": "デーモンロード",
+    "lv": 49,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ45Ｆ",
+    "unitName": "デーモンロード",
+    "lv": 49,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ45Ｆ",
+    "unitName": "デスドルイド",
+    "lv": 49,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ46Ｆ",
+    "unitName": "グリムロック",
+    "lv": 49,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ46Ｆ",
+    "unitName": "キングデーモン",
+    "lv": 49,
+    "weapon": "パルチザン"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ47Ｆ",
+    "unitName": "ブラックレイス",
+    "lv": 49,
+    "weapon": "ダガー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ47Ｆ",
+    "unitName": "デスプリースト",
+    "lv": 49,
+    "weapon": "シックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ48Ｆ",
+    "unitName": "デスプリースト",
+    "lv": 49,
+    "weapon": "シックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ48Ｆ",
+    "unitName": "エクトプラズム",
+    "lv": 49,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ48Ｆ",
+    "unitName": "サタン",
+    "lv": 49,
+    "weapon": "ボーパルサイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ49Ｆ",
+    "unitName": "リッチ",
+    "lv": 49,
+    "weapon": "ボーパルサイズ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ51Ｆ",
+    "unitName": "グリーンスライム",
+    "lv": 50,
+    "weapon": "パッド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ52Ｆ",
+    "unitName": "ゴーレムマスター",
+    "lv": 50,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ52Ｆ",
+    "unitName": "アイアンゴーレム",
+    "lv": 50,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ53Ｆ",
+    "unitName": "ゴーレムマスター",
+    "lv": 50,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ53Ｆ",
+    "unitName": "アイアンゴーレム",
+    "lv": 50,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ54Ｆ",
+    "unitName": "マントラップ",
+    "lv": 50,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ55Ｆ",
+    "unitName": "アシッドスライム",
+    "lv": 50,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ56Ｆ",
+    "unitName": "アシッドスライム",
+    "lv": 50,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ56Ｆ",
+    "unitName": "ポイズンオーク",
+    "lv": 50,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ57Ｆ",
+    "unitName": "ポイズンオーク",
+    "lv": 50,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ57Ｆ",
+    "unitName": "ビーストマスター",
+    "lv": 50,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ58Ｆ",
+    "unitName": "ビーストマスター",
+    "lv": 50,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ58Ｆ",
+    "unitName": "フロストギガント",
+    "lv": 50,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ59Ｆ",
+    "unitName": "マンイーター",
+    "lv": 50,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ59Ｆ",
+    "unitName": "フロストギガント",
+    "lv": 50,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ61Ｆ",
+    "unitName": "マンイーター",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ61Ｆ",
+    "unitName": "ピエロ",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ62Ｆ",
+    "unitName": "ピエロ",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ62Ｆ",
+    "unitName": "ダークスライム",
+    "lv": 52,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ63Ｆ",
+    "unitName": "ダークスライム",
+    "lv": 52,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ63Ｆ",
+    "unitName": "アースギガント",
+    "lv": 52,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ64Ｆ",
+    "unitName": "アーマーイーター",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ64Ｆ",
+    "unitName": "闇の道化師",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ65Ｆ",
+    "unitName": "アースギガント",
+    "lv": 52,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ65Ｆ",
+    "unitName": "闇の道化師",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ66Ｆ",
+    "unitName": "アースギガント",
+    "lv": 52,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ66Ｆ",
+    "unitName": "スライムボンバー",
+    "lv": 52,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ67Ｆ",
+    "unitName": "ソードイーター",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ67Ｆ",
+    "unitName": "スライムボンバー",
+    "lv": 52,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ68Ｆ",
+    "unitName": "ソードイーター",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ68Ｆ",
+    "unitName": "フレッシュゴーレム",
+    "lv": 52,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ69Ｆ",
+    "unitName": "ゴールデンスライム",
+    "lv": 52,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ71Ｆ",
+    "unitName": "スケルトンロード",
+    "lv": 52,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ71Ｆ",
+    "unitName": "騎士の亡霊",
+    "lv": 52,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ71Ｆ",
+    "unitName": "デスナイト",
+    "lv": 52,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "アララトス",
+    "map": "遺跡ダンジョン",
+    "area": "Ｂ71Ｆ",
+    "unitName": "ブラックナイト",
+    "lv": 52,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "アイアンゴーレム",
+    "lv": 48,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "ゴーレムマスター",
+    "lv": 48,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "サラ砂漠",
+    "area": null,
+    "unitName": "アシッドクラウド",
+    "lv": 46,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "サラ砂漠",
+    "area": null,
+    "unitName": "キングリザード",
+    "lv": 47,
+    "weapon": "ファング"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "サラ砂漠",
+    "area": null,
+    "unitName": "マンティコア",
+    "lv": 48,
+    "weapon": "ファング"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "レイデン遺跡",
+    "area": null,
+    "unitName": "アシッドクラウド",
+    "lv": 46,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "レイデン遺跡",
+    "area": null,
+    "unitName": "ジャイアントリザード",
+    "lv": 47,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "サリュ族の村跡",
+    "area": null,
+    "unitName": "アークデーモン",
+    "lv": 48,
+    "weapon": "シューズ"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "サリュ族の村跡",
+    "area": null,
+    "unitName": "ドワーフ",
+    "lv": 47,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "イシュマの岩場",
+    "area": null,
+    "unitName": "ジャイアントリザード",
+    "lv": 47,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "イシュマの岩場",
+    "area": null,
+    "unitName": "キメラ",
+    "lv": 47,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "バーサーカー",
+    "lv": 48,
+    "weapon": "アックス"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "ダークパラディン",
+    "lv": 48,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "レイデン遺跡",
+    "area": null,
+    "unitName": "バーサーカー",
+    "lv": 48,
+    "weapon": "アックス"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "レイデン遺跡",
+    "area": null,
+    "unitName": "ダークパラディン",
+    "lv": 48,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "アイアンゴーレム",
+    "lv": 58,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "アイアンゴーレム",
+    "lv": 59,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "ゴーレムマスター",
+    "lv": 58,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "水の神殿",
+    "area": null,
+    "unitName": "ゴーレムマスター",
+    "lv": 59,
+    "weapon": "クロー"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "サリュ族の村跡",
+    "area": null,
+    "unitName": "アークデーモン",
+    "lv": 57,
+    "weapon": "シューズ"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "サリュ族の村跡",
+    "area": null,
+    "unitName": "ドワーフ",
+    "lv": 57,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "1Ｆ",
+    "unitName": "マミィオブマミィ",
+    "lv": 80,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 1Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 81,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 2Ｆ",
+    "unitName": "マミィオブマミィ",
+    "lv": 82,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 3Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 83,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "マミィオブマミィ",
+    "lv": 84,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 84,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "マミィオブマミィ",
+    "lv": 86,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 86,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "マミィオブマミィ",
+    "lv": 85,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 85,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "マミィオブマミィ",
+    "lv": 87,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "アリバーシャ",
+    "map": "封印の遺跡",
+    "area": "Ｂ 5Ｆ",
+    "unitName": "アンデッドフライ",
+    "lv": 87,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": "控え室",
+    "unitName": "ダークウィザード",
+    "lv": 60,
+    "weapon": "ライトシックル"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "ブラックスカル",
+    "lv": 30,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "レッドスケルトン",
+    "lv": 26,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "マスターデーモン",
+    "lv": 55,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "スケルトン",
+    "lv": 60,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "レッドスケルトン",
+    "lv": 62,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "スケルトンナイト",
+    "lv": 64,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "マスターデーモン",
+    "lv": 64,
+    "weapon": "フレイムトライデント"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "スケルトンナイト",
+    "lv": null,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "ブラックスカル",
+    "lv": null,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "シュテンドウジ",
+    "lv": null,
+    "weapon": "ソード"
+  },
+  {
+    "country": "ニーデル",
+    "map": "ニーデル闘技場",
+    "area": null,
+    "unitName": "ウォーロック",
+    "lv": 55,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "2Ｆ",
+    "unitName": "アイスフライ",
+    "lv": 91,
+    "weapon": "クロー"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "2Ｆ",
+    "unitName": "フロストギガント",
+    "lv": 91,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "4Ｆ",
+    "unitName": "アイスフライ",
+    "lv": 92,
+    "weapon": "クロー"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "4Ｆ",
+    "unitName": "フロストギガント",
+    "lv": 92,
+    "weapon": "パワーグラブ"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "5Ｆ",
+    "unitName": "アイスフライ",
+    "lv": 93,
+    "weapon": "クロー"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "5Ｆ",
+    "unitName": "フロストギガント",
+    "lv": 93,
+    "weapon": "パワーグラブ"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "7Ｆ",
+    "unitName": "アイスフライ",
+    "lv": 94,
+    "weapon": "クロー"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "7Ｆ",
+    "unitName": "フロストギガント",
+    "lv": 94,
+    "weapon": "パワークラブ"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "9Ｆ",
+    "unitName": "ジャイアントリザード",
+    "lv": 95,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "北極・南極",
+    "map": "北の塔",
+    "area": "9Ｆ",
+    "unitName": "アンデル",
+    "lv": 97,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "4Ｆ",
+    "unitName": "ブルーファントム",
+    "lv": 91,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "4Ｆ",
+    "unitName": "氷の魔人",
+    "lv": 91,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "5Ｆ",
+    "unitName": "ブルーファントム",
+    "lv": 92,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "5Ｆ",
+    "unitName": "氷の魔人",
+    "lv": 92,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "6Ｆ",
+    "unitName": "ブルーファントム",
+    "lv": 93,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "6Ｆ",
+    "unitName": "氷の魔人",
+    "lv": 93,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "7Ｆ",
+    "unitName": "ブルーファントム",
+    "lv": 94,
+    "weapon": "メタルフェイス"
+  },
+  {
+    "country": "北極・南極",
+    "map": "南の塔",
+    "area": "7Ｆ",
+    "unitName": "氷の魔人",
+    "lv": 94,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "アースギガント",
+    "lv": 101,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリアトンネル",
+    "area": null,
+    "unitName": "ダークメイジ",
+    "lv": 101,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の町",
+    "area": "路上",
+    "unitName": "ウェアジャッカル",
+    "lv": 97,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "クズ鉄の町",
+    "area": "路上",
+    "unitName": "ニンジャマスター",
+    "lv": 98,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "レジスタンスアジト",
+    "area": null,
+    "unitName": "ＰＡ－１００",
+    "lv": 100,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ロマリア",
+    "map": "レジスタンスアジト",
+    "area": null,
+    "unitName": "ＳＡ－１００",
+    "lv": 100,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア城壁",
+    "area": "1F",
+    "unitName": "ドルイド",
+    "lv": 102,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア城壁",
+    "area": "1F",
+    "unitName": "ブラックナイト",
+    "lv": 102,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア城壁",
+    "area": "1F",
+    "unitName": "ダークメイジ",
+    "lv": 102,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア城壁",
+    "area": "2F",
+    "unitName": "ワーバット",
+    "lv": 102,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア城壁",
+    "area": "2F",
+    "unitName": "ゾンビマスター",
+    "lv": 103,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "街入口",
+    "unitName": "デスリザード",
+    "lv": 104,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "街入口",
+    "unitName": "アーチメイジ",
+    "lv": 104,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ａ",
+    "unitName": "デスリザード",
+    "lv": 104,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ａ",
+    "unitName": "アーチメイジ",
+    "lv": 104,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｂ",
+    "unitName": "デスリザード",
+    "lv": 105,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｂ",
+    "unitName": "アーチメイジ",
+    "lv": 105,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家アの中",
+    "unitName": "グレートデーモン",
+    "lv": 108,
+    "weapon": "シックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家アの中",
+    "unitName": "ドルイド",
+    "lv": 108,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家イの中",
+    "unitName": "グレートデーモン",
+    "lv": 107,
+    "weapon": "シックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家イの中",
+    "unitName": "ドルイド",
+    "lv": 107,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｃ",
+    "unitName": "デスリザード",
+    "lv": 105,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｄ",
+    "unitName": "デスリザード",
+    "lv": 106,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｄ",
+    "unitName": "アーチメイジ",
+    "lv": 106,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家ウの中",
+    "unitName": "グレートデーモン",
+    "lv": 108,
+    "weapon": "シックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家ウの中",
+    "unitName": "ドルイド",
+    "lv": 108,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家エの中",
+    "unitName": "グレートデーモン",
+    "lv": 107,
+    "weapon": "シックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "民家エの中",
+    "unitName": "ドルイド",
+    "lv": 107,
+    "weapon": "ロザリー"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｅ",
+    "unitName": "アーチメイジ",
+    "lv": 106,
+    "weapon": "フレイル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｅ",
+    "unitName": "デスリザード",
+    "lv": 106,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｆ",
+    "unitName": "ピポグリフォ",
+    "lv": 109,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｆ",
+    "unitName": "コカトリス",
+    "lv": 109,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｇ",
+    "unitName": "ＳＡ－２００",
+    "lv": 110,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｇ",
+    "unitName": "ＰＡ－２００",
+    "lv": 110,
+    "weapon": "マシンガン"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｈ",
+    "unitName": "オーガ",
+    "lv": 111,
+    "weapon": "ハンドアックス"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア",
+    "area": "Ｈ",
+    "unitName": "ヒドラ",
+    "lv": 111,
+    "weapon": "ファング"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ａ",
+    "unitName": "騎士の亡霊",
+    "lv": 109,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ａ",
+    "unitName": "サラマンダー",
+    "lv": 109,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｂ",
+    "unitName": "騎士の亡霊",
+    "lv": 109,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｂ",
+    "unitName": "サラマンダー",
+    "lv": 109,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｃ",
+    "unitName": "騎士の亡霊",
+    "lv": 109,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｃ",
+    "unitName": "サラマンダー",
+    "lv": 109,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｄ",
+    "unitName": "騎士の亡霊",
+    "lv": 110,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｄ",
+    "unitName": "サラマンダー",
+    "lv": 110,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｅ",
+    "unitName": "騎士の亡霊",
+    "lv": 110,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｅ",
+    "unitName": "サラマンダー",
+    "lv": 110,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｆ",
+    "unitName": "騎士の亡霊",
+    "lv": 110,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "ロマリア",
+    "map": "ロマリア地下道",
+    "area": "Ｆ",
+    "unitName": "サラマンダー",
+    "lv": 110,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション Ｉ",
+    "area": "#1",
+    "unitName": "ブラックスカル",
+    "lv": 112,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション Ｉ",
+    "area": "#2",
+    "unitName": "ブラックスカル",
+    "lv": 113,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション Ｉ",
+    "area": "#2",
+    "unitName": "デスプリースト",
+    "lv": 113,
+    "weapon": "シックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション Ｉ",
+    "area": "#3",
+    "unitName": "ブラックスカル",
+    "lv": 113,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション Ｉ",
+    "area": "#3",
+    "unitName": "デスプリースト",
+    "lv": 113,
+    "weapon": "シックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション Ｉ",
+    "area": "#4",
+    "unitName": "デスプリースト",
+    "lv": 114,
+    "weapon": "シックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#5",
+    "unitName": "ブラックナイト",
+    "lv": 114,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#5",
+    "unitName": "ブラックスカル",
+    "lv": 113,
+    "weapon": "ライトフレイル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#5",
+    "unitName": "デスプリースト",
+    "lv": 113,
+    "weapon": "シックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#6",
+    "unitName": "ブラックナイト",
+    "lv": 115,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#6",
+    "unitName": "デスプリースト",
+    "lv": 115,
+    "weapon": "シックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#7",
+    "unitName": "ブラックナイト",
+    "lv": 116,
+    "weapon": "ライトハンマー"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#7",
+    "unitName": "騎士の亡霊",
+    "lv": 115,
+    "weapon": "ブレイド"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#7",
+    "unitName": "デスプリースト",
+    "lv": 115,
+    "weapon": "シックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8アーク",
+    "unitName": "グレーターデーモン",
+    "lv": null,
+    "weapon": "シューズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8ポコ",
+    "unitName": "ウォーロック",
+    "lv": null,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8トッシュ",
+    "unitName": "オーガン",
+    "lv": null,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8トッシュ",
+    "unitName": "ウォーロック",
+    "lv": null,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8イーガ",
+    "unitName": "オーガン",
+    "lv": null,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8ゴーゲン",
+    "unitName": "アークデーモン",
+    "lv": null,
+    "weapon": "シューズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8エルク",
+    "unitName": "ウォーロック",
+    "lv": null,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8エルク",
+    "unitName": "ミリル",
+    "lv": null,
+    "weapon": "クロー"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8リーザ",
+    "unitName": "オーガン",
+    "lv": null,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8シャンテ",
+    "unitName": "アルフレッド",
+    "lv": null,
+    "weapon": "ソード"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8シュウ",
+    "unitName": "グレーターデーモン",
+    "lv": null,
+    "weapon": "シューズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8ヂークベック",
+    "unitName": "ウォーロック",
+    "lv": 1,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8サニア",
+    "unitName": "オーガン",
+    "lv": null,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8グルガ",
+    "unitName": "オーガン",
+    "lv": null,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション II",
+    "area": "#8ちょこ",
+    "unitName": "アークデーモン",
+    "lv": null,
+    "weapon": "シューズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#9",
+    "unitName": "キングドラゴン",
+    "lv": 116,
+    "weapon": "パッド"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#10",
+    "unitName": "ドラゴンゾンビ",
+    "lv": 117,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#11",
+    "unitName": "ドラゴンゾンビ",
+    "lv": 117,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#12",
+    "unitName": "ドラゴンゾンビ",
+    "lv": 117,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#13",
+    "unitName": "キングドラゴン",
+    "lv": 116,
+    "weapon": "パッド"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#14",
+    "unitName": "キングドラゴン",
+    "lv": 116,
+    "weapon": "パッド"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#15",
+    "unitName": "ブラックドラゴン",
+    "lv": 117,
+    "weapon": "ビートアタッカー"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#16",
+    "unitName": "ＣＡＭ－６",
+    "lv": 119,
+    "weapon": "バレット"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#16",
+    "unitName": "ＣＡＡ－５",
+    "lv": 119,
+    "weapon": "ナックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#16",
+    "unitName": "ビショップ",
+    "lv": 120,
+    "weapon": "サイズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#17",
+    "unitName": "イーフリート",
+    "lv": 120,
+    "weapon": "フィスト"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#17",
+    "unitName": "グリフォン",
+    "lv": 119,
+    "weapon": "アイアンナックル"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#18",
+    "unitName": "アークデーモン",
+    "lv": 118,
+    "weapon": "シューズ"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#19",
+    "unitName": "ゾンビマスター",
+    "lv": 118,
+    "weapon": "ビーク"
+  },
+  {
+    "country": "空中城",
+    "map": "セクション III",
+    "area": "#20",
+    "unitName": "ザルバド",
+    "lv": 122,
+    "weapon": null
+  }
+]

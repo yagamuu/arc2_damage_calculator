@@ -1,5 +1,5 @@
 import { reactive, computed } from "vue";
-import type { Side, StateCheckboxInterface } from "@/types";
+import type { AppearingEnemy, Side, StateCheckboxInterface } from "@/types";
 import type {
   NormalAttackStateInterface,
   NormalAttackStateUnitData
@@ -7,6 +7,7 @@ import type {
 import {
   calculateNormalAttack,
   selectNormalAttackUnit,
+  selectNormalAttackAppearingEnemy,
   updateNormalAttackLv,
   updateNormalAttackAppearanceLv
 } from "@/domain/normalAttack";
@@ -78,6 +79,18 @@ const selectUnit = (side: Side, unitName: string): void => {
   state.checkbox[side] = updated.checkbox;
 };
 
+const selectAppearingEnemy = (
+  side: Side,
+  appearingEnemy: AppearingEnemy
+): void => {
+  const updated = selectNormalAttackAppearingEnemy(
+    linkedSideOf(side),
+    appearingEnemy
+  );
+  state.unitData[side] = updated.input;
+  state.checkbox[side] = updated.checkbox;
+};
+
 const updateLv = (side: Side, lv: number): void => {
   state.unitData[side] = updateNormalAttackLv(linkedSideOf(side), lv);
 };
@@ -115,6 +128,7 @@ export const useNormalAttack = () => ({
   state,
   calculation,
   selectUnit,
+  selectAppearingEnemy,
   updateLv,
   updateAppearanceLv,
   swapSides,

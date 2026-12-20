@@ -82,3 +82,55 @@ export const expandUnitProfiles = async (page: Page): Promise<void> => {
   await expect(header).toHaveCount(1);
   await header.click();
 };
+
+// セレクトの一覧は見えている範囲の候補しか描画しない（仮想スクロール）ので、目的の候補が描画されるまで
+// 一覧の上でホイールを回す。一覧は選択中の候補の位置で開くため、先頭まで戻してから下へ送る
+const chooseFromVirtualList = async (
+  page: Page,
+  label: string,
+  option: string
+): Promise<void> => {
+  const listbox = page.getByRole("listbox", { name: label });
+  const target = listbox.getByRole("option", { name: option, exact: true });
+  await listbox.getByRole("option").first().hover();
+  await page.mouse.wheel(0, -10000);
+  for (let turns = 0; turns < 50 && (await target.count()) === 0; turns++) {
+    await page.mouse.wheel(0, 100);
+  }
+  await target.click();
+};
+
+// 「マップデータからユニットを選択」のダイアログを開き、国・マップ・エリア・出現敵を順に選んで、
+// 攻撃側・防御側のどちらかに反映する。エリアに分かれていないマップでは area を渡さない。
+// ボタンは両タブにあり、タブの切り替え中は両方が見えるため、見えるものが 1 つになってからクリックする
+// （expandUnitProfiles と同じ）
+export const applyAppearingEnemy = async (
+  page: Page,
+  location: { country: string; map: string; area?: string },
+  appearingEnemyLabel: string,
+  side: "攻撃側" | "防御側"
+): Promise<void> => {
+  const openButton = page
+    .getByRole("button", { name: "マップデータからユニットを選択" })
+    .filter({ visible: true });
+  await expect(openButton).toHaveCount(1);
+  await openButton.click();
+  const dialog = page.getByRole("dialog");
+  // Vuetify のセレクトは、選んだ値を表示する要素が入力欄の上に重なっていてクリックを受け取るため、
+  // force でクリックする（その位置の要素がクリックを受け取り、一覧が開く）。force は要素が止まるのを
+  // 待たないので、開くアニメーションの途中だと位置がずれる。先にダイアログのボタンが押せる状態
+  // （止まっている）になるのを trial で待つ
+  await dialog.getByRole("button", { name: "閉じる" }).click({ trial: true });
+  const choose = async (label: string, option: string) => {
+    await dialog.getByLabel(label, { exact: true }).click({ force: true });
+    await chooseFromVirtualList(page, label, option);
+  };
+  await choose("国", location.country);
+  await choose("マップ", location.map);
+  if (location.area !== undefined) {
+    await choose("エリア", location.area);
+  }
+  await choose("出現敵", appearingEnemyLabel);
+  await dialog.getByRole("button", { name: `${side}に反映` }).click();
+  await expect(dialog).toBeHidden();
+};
