@@ -23,14 +23,26 @@ export interface LvAndWeapon {
 }
 
 const lvAndWeaponPattern = /^(\d+|\*+)\s*(.*)$/;
-const noWeaponMarks = new Set(["−", "-"]);
+const noWeaponMarks = new Set(["−", "－", "-"]);
+const monsterTypeNotePattern = /^[(（](.+)・タイプ[)）]$/;
+
+const isMonsterNoteLine = (line: string): boolean =>
+  line.startsWith("(") || line.startsWith("（");
+
+// ピエール・ベロニカの (ネクロマンサー・タイプ) のように、同じ名前の敵の正体を書いた補足の行から、
+// 正体のユニット名を取り出す
+export const extractMonsterType = (lines: string[]): string | null =>
+  lines
+    .map(line => line.trim().match(monsterTypeNotePattern)?.[1])
+    .find(type => type !== undefined) ?? null;
 
 // 「**、46 アイアンナックル」の「**」のように武器を書いていない部分は、同じ武器を省略したものとみなし、
-// 同じ行の後ろの部分、無ければ前の行の武器で補う
+// 同じ行の後ろの部分、無ければ前の行の武器で補う。
+// Lv の行が無いもの（B50Ｆのちょこ）は、Lv も武器も分からない 1 体として扱う
 export const splitLvAndWeapon = (lines: string[]): LvAndWeapon[] => {
   const parts = lines
     // (ネクロマンサー・タイプ) のような補足の行は Lv を持たない
-    .filter(line => !line.startsWith("(") && !line.startsWith("（"))
+    .filter(line => !isMonsterNoteLine(line))
     .map(line =>
       line
         .split("、")
@@ -58,7 +70,7 @@ export const splitLvAndWeapon = (lines: string[]): LvAndWeapon[] => {
       previousWeapon = weapon;
     });
   }
-  return lvAndWeapons;
+  return lvAndWeapons.length > 0 ? lvAndWeapons : [{ lv: null, weapon: null }];
 };
 
 // 同じ場所での戦闘の区別（(最初の戦闘)・＃１４）や条件（(赤外線に触れる)・※…）を書いた行
@@ -128,9 +140,9 @@ export const resolveLocation = (
 };
 
 export interface UnitCatalog {
-  // 図鑑Lvを持つユニット。出現敵に対応づけられるのはこれだけ
+  // 図鑑Lvを持つユニット。対応表に無い出現敵は、名前がこれに一致するときだけ候補に出す
   enemyUnitNames: Set<string>;
-  // 加入する味方。同じ名前の敵は性能が違うことがあるので対応づけない
+  // 加入する味方。同じ名前の敵は性能が違うことがあるので、対応表で決めたときだけ対応づける
   allyUnitNames: Set<string>;
 }
 
@@ -139,8 +151,14 @@ export interface ConversionTables {
   locationOverrides: Record<string, MapAndArea>;
   // キーは `${国}|${規則や上書き表で決めたマップ名}`
   mapRenames: Record<string, string>;
-  // ユニット一覧にあっても、ダメージ計算の相手にならないので出さない名前
-  excludedUnitNames: Set<string>;
+  // ダメージ計算の相手にならないので出さない出現敵の名前
+  excludedEnemyNames: Set<string>;
+  // 出現敵の名前 → 反映するユニット
+  unitNamesByEnemyName: Record<string, string>;
+  // Lv で反映するユニットが変わる出現敵。キーは `${出現敵の名前}|${Lv。不明は null}`
+  unitNamesByEnemyNameAndLv: Record<string, string>;
+  // 元資料で Lv が分からない出現敵に補う Lv
+  lvsByEnemyName: Record<string, number>;
 }
 
 export interface ConvertedMonsterPage {
@@ -153,7 +171,12 @@ export interface ConvertedMonsterPage {
   usedAliases: string[];
   usedLocationOverrideKeys: string[];
   usedMapRenameKeys: string[];
+  usedUnitNameKeys: string[];
+  usedLvKeys: string[];
 }
+
+export const enemyNameAndLvKey = (enemyName: string, lv: number | null) =>
+  `${enemyName}|${lv}`;
 
 const pushUnique = (list: string[], value: string): void => {
   if (!list.includes(value)) {
@@ -174,7 +197,54 @@ export const convertMonsterPage = (
     excludedNames: [],
     usedAliases: [],
     usedLocationOverrideKeys: [],
-    usedMapRenameKeys: []
+    usedMapRenameKeys: [],
+    usedUnitNameKeys: [],
+    usedLvKeys: []
+  };
+
+  // タイプの補足行・Lv 別の表・名前の表のどれかで決めたユニットを返す。決めていなければ undefined
+  const resolveAssignedUnitName = (
+    enemyName: string,
+    monsterType: string | null,
+    lv: number | null
+  ): string | undefined => {
+    if (monsterType !== null) {
+      return monsterType;
+    }
+    const lvKey = enemyNameAndLvKey(enemyName, lv);
+    const byLv = tables.unitNamesByEnemyNameAndLv[lvKey];
+    if (byLv) {
+      pushUnique(converted.usedUnitNameKeys, lvKey);
+      return byLv;
+    }
+    const byName = tables.unitNamesByEnemyName[enemyName];
+    if (byName) {
+      pushUnique(converted.usedUnitNameKeys, enemyName);
+    }
+    return byName;
+  };
+
+  // 対応表で決めたユニットは味方でもよい。決めていない名前は図鑑Lvを持つユニットだけを候補にする
+  const isAppliableUnit = (unitName: string, isAssigned: boolean): boolean => {
+    if (isAssigned) {
+      if (
+        catalog.enemyUnitNames.has(unitName) ||
+        catalog.allyUnitNames.has(unitName)
+      ) {
+        return true;
+      }
+      pushUnique(converted.unknownNames, unitName);
+      return false;
+    }
+    if (catalog.allyUnitNames.has(unitName)) {
+      pushUnique(converted.allyNames, unitName);
+      return false;
+    }
+    if (!catalog.enemyUnitNames.has(unitName)) {
+      pushUnique(converted.unknownNames, unitName);
+      return false;
+    }
+    return true;
   };
 
   for (const section of sections) {
@@ -184,19 +254,13 @@ export const convertMonsterPage = (
       if (alias) {
         pushUnique(converted.usedAliases, strippedName);
       }
-      const unitName = alias ?? strippedName;
-      if (tables.excludedUnitNames.has(unitName)) {
-        pushUnique(converted.excludedNames, unitName);
+      const enemyName = alias ?? strippedName;
+      if (tables.excludedEnemyNames.has(enemyName)) {
+        pushUnique(converted.excludedNames, enemyName);
         continue;
       }
-      if (catalog.allyUnitNames.has(unitName)) {
-        pushUnique(converted.allyNames, unitName);
-        continue;
-      }
-      if (!catalog.enemyUnitNames.has(unitName)) {
-        pushUnique(converted.unknownNames, unitName);
-        continue;
-      }
+      const lvLines = row.monsterLines.slice(1);
+      const monsterType = extractMonsterType(lvLines);
 
       const overrideKey = locationOverrideKey(
         page,
@@ -218,15 +282,28 @@ export const convertMonsterPage = (
         pushUnique(converted.usedMapRenameKeys, mapRenameKey);
       }
       const map = renamedMap ?? resolvedMap;
-      for (const { lv, weapon } of splitLvAndWeapon(
-        row.monsterLines.slice(1)
-      )) {
+      for (const { lv: writtenLv, weapon } of splitLvAndWeapon(lvLines)) {
+        const assignedUnitName = resolveAssignedUnitName(
+          enemyName,
+          monsterType,
+          writtenLv
+        );
+        const unitName = assignedUnitName ?? enemyName;
+        if (!isAppliableUnit(unitName, assignedUnitName !== undefined)) {
+          continue;
+        }
+        const supplementedLv =
+          writtenLv === null ? tables.lvsByEnemyName[enemyName] : undefined;
+        if (supplementedLv !== undefined) {
+          pushUnique(converted.usedLvKeys, enemyName);
+        }
         converted.appearingEnemies.push({
           country: page.country,
           map,
           area,
+          enemyName,
           unitName,
-          lv,
+          lv: supplementedLv ?? writtenLv,
           weapon
         });
       }

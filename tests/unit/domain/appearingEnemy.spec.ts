@@ -6,8 +6,6 @@ import {
   listAppearingEnemies,
   formatAppearingEnemyLabel
 } from "@/domain/appearingEnemy";
-import initUnitLvList from "@/assets/initUnitLv.json";
-import appearingEnemyList from "@/assets/appearingEnemyData.json";
 import type { AppearingEnemy } from "@/types";
 
 // 期待値は元資料（アーク・ザ・ラッド マニアックデータの地域別モンスター）の表から読んだもの
@@ -69,6 +67,7 @@ describe("出現敵の一覧", () => {
         country: "空中城",
         map: "セクション Ｉ",
         area: "#1",
+        enemyName: "ブラックスカル",
         unitName: "ブラックスカル",
         lv: 112,
         weapon: "ライトフレイル"
@@ -76,11 +75,40 @@ describe("出現敵の一覧", () => {
     ]);
   });
 
-  it("味方と同じ名前の敵は出現敵に入らない", () => {
-    const allyNames = new Set(initUnitLvList.map(ally => ally.unitName));
+  it("ユニット一覧に無い名前の出現敵は、対応づけたユニットを添えて出す", () => {
     expect(
-      appearingEnemyList.filter(enemy => allyNames.has(enemy.unitName))
-    ).toEqual([]);
+      listAppearingEnemies("西アルディア", "サルバ砂漠", "中央部").map(
+        formatAppearingEnemyLabel
+      )
+    ).toContain("Lv24 用心棒ジェフリー［メイジ］（ワンド）");
+  });
+
+  it("ピエール・ベロニカは元資料のタイプのユニットに対応づける", () => {
+    expect(
+      listAppearingEnemies("東アルディア", "インディゴス", "下水道").map(
+        formatAppearingEnemyLabel
+      )
+    ).toContain("Lv18 ピエール・ベロニカ［ネクロマンサー］（ワンド）");
+  });
+
+  it("闇黒の支配者は Lv で１と２に分かれる", () => {
+    expect(
+      listAppearingEnemies("空中城", "セクション III", "#21").map(enemy => [
+        enemy.lv,
+        enemy.unitName
+      ])
+    ).toEqual([
+      [124, "闇黒の支配者１"],
+      [128, "闇黒の支配者２"]
+    ]);
+  });
+
+  it("味方と同じ名前の敵は、その味方のユニットに対応づけ、Lv が空欄のちょこは Lv64 にする", () => {
+    expect(
+      listAppearingEnemies("アララトス", "遺跡ダンジョン", "Ｂ50Ｆ").map(
+        formatAppearingEnemyLabel
+      )
+    ).toContain("Lv64 ちょこ");
   });
 });
 
@@ -89,12 +117,13 @@ describe("formatAppearingEnemyLabel", () => {
     country: "空中城",
     map: "セクション Ｉ",
     area: "#1",
+    enemyName: "ブラックスカル",
     unitName: "ブラックスカル",
     lv: 112,
     weapon: "ライトフレイル"
   };
 
-  it("Lv・ユニット名・武器を並べる", () => {
+  it("Lv・出現敵の名前・武器を並べる", () => {
     expect(formatAppearingEnemyLabel(blackSkull)).toBe(
       "Lv112 ブラックスカル（ライトフレイル）"
     );
@@ -110,5 +139,15 @@ describe("formatAppearingEnemyLabel", () => {
     expect(formatAppearingEnemyLabel({ ...blackSkull, weapon: null })).toBe(
       "Lv112 ブラックスカル"
     );
+  });
+
+  it("名前と反映するユニットが違うものは、ユニットを角括弧で添える", () => {
+    expect(
+      formatAppearingEnemyLabel({
+        ...blackSkull,
+        enemyName: "エルクの母",
+        lv: null
+      })
+    ).toBe("Lv不明 エルクの母［ブラックスカル］（ライトフレイル）");
   });
 });
