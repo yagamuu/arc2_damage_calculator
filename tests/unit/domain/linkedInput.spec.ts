@@ -328,9 +328,21 @@ const blackSkullInCastle: AppearingEnemy = {
   country: "空中城",
   map: "セクション Ｉ",
   area: "#1",
+  enemyName: "ブラックスカル",
   unitName: "ブラックスカル",
   lv: 112,
   weapon: "ライトフレイル"
+};
+
+// 味方のユニット（図鑑Lvを持たない）に対応づけた出現敵。加入時の Lv は 46
+const fakeToshInChimeraLab: AppearingEnemy = {
+  country: "ロマリア",
+  map: "キメラ研究所",
+  area: "奥の間#2",
+  enemyName: "にせトッシュ",
+  unitName: "トッシュ",
+  lv: 50,
+  weapon: "ソード"
 };
 
 describe("通常攻撃で出現敵を反映する", () => {
@@ -363,6 +375,32 @@ describe("通常攻撃で出現敵を反映する", () => {
       baseAttack: 90,
       baseDefense: 88
     });
+  });
+});
+
+describe("味方のユニットに対応づけた出現敵を反映する", () => {
+  it("敵として現れた Lv になり、登場Lvの手入力が外れて登場Lvも同じ値になる", () => {
+    const { input, checkbox } = selectNormalAttackAppearingEnemy(
+      normalAttackSide(),
+      fakeToshInChimeraLab
+    );
+
+    expect(input).toMatchObject({
+      unitName: "トッシュ",
+      lv: 50,
+      appearanceLv: 50
+    });
+    expect(checkbox.appearanceLv).toBe(false);
+  });
+
+  it("Lv が分からなければ加入時の Lv になり、登場Lvもそれに合わせる", () => {
+    const { input, checkbox } = selectAbilityAttackAppearingEnemy(
+      abilityAttackSide(),
+      { ...fakeToshInChimeraLab, lv: null }
+    );
+
+    expect(input).toMatchObject({ lv: 46, appearanceLv: 46 });
+    expect(checkbox.appearanceLv).toBe(false);
   });
 });
 

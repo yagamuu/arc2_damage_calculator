@@ -136,19 +136,20 @@ export const updateAbilityAttackLv = (
 ): AbilityAttackStateUnitData =>
   recalculateLinkedParameters({ ...side, input: applyLv(side, lv) });
 
-// 手でユニットと Lv を選んだときと同じ結果にするため、既存の 2 つの操作を組み合わせる
-// （selectNormalAttackAppearingEnemy と同じ）
+// 登場Lvの扱いは selectNormalAttackAppearingEnemy と同じ
 export const selectAbilityAttackAppearingEnemy = (
   side: AbilityAttackSide,
   appearingEnemy: AppearingEnemy
 ): AbilityAttackSide => {
   const selected = selectAbilityAttackUnit(side, appearingEnemy.unitName);
-  return appearingEnemy.lv === null
-    ? selected
-    : {
-        ...selected,
-        input: updateAbilityAttackLv(selected, appearingEnemy.lv)
-      };
+  const asEnemy = {
+    ...selected,
+    checkbox: { ...selected.checkbox, appearanceLv: false }
+  };
+  return {
+    ...asEnemy,
+    input: updateAbilityAttackLv(asEnemy, appearingEnemy.lv ?? asEnemy.input.lv)
+  };
 };
 
 export const updateAbilityAttackAppearanceLv = (

@@ -11,7 +11,7 @@
 //     sleep 1; curl -s -o $p.html https://www.h-eba.jp/arc2/arc2/monster/$p.html; done
 //
 // 実行: npm run build:appearing-enemy-data
-// 標準出力の「除外した名前」は wiki との照合（#124）の対象、「使われなかった表の項目」は
+// 標準出力の「除外した名前」は、対応表（overrides.mts）に入れるかを決める対象、「使われなかった表の項目」は
 // 元資料か規則が変わって不要になった項目、「マップとエリア」は上書き表を見直すための一覧
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -24,7 +24,10 @@ import {
   unitNameAliases,
   locationOverrides,
   mapRenames,
-  excludedUnitNames
+  excludedEnemyNames,
+  unitNamesByEnemyName,
+  unitNamesByEnemyNameAndLv,
+  lvsByEnemyName
 } from "./overrides.mts";
 
 const resolvePath = (relativePath: string): string =>
@@ -56,6 +59,7 @@ const appearingEnemyKey = (enemy: AppearingEnemy): string =>
     enemy.country,
     enemy.map,
     enemy.area,
+    enemy.enemyName,
     enemy.unitName,
     enemy.lv,
     enemy.weapon
@@ -66,7 +70,10 @@ const tables = {
   aliases: unitNameAliases,
   locationOverrides,
   mapRenames,
-  excludedUnitNames
+  excludedEnemyNames,
+  unitNamesByEnemyName,
+  unitNamesByEnemyNameAndLv,
+  lvsByEnemyName
 };
 const appearingEnemies = new Map<string, AppearingEnemy>();
 const allyNames = new Set<string>();
@@ -75,6 +82,8 @@ const excludedNames = new Set<string>();
 const usedMapRenameKeys = new Set<string>();
 const usedAliases = new Set<string>();
 const usedLocationOverrideKeys = new Set<string>();
+const usedUnitNameKeys = new Set<string>();
+const usedLvKeys = new Set<string>();
 
 for (const page of monsterPages) {
   const html = shiftJisDecoder.decode(
@@ -100,6 +109,8 @@ for (const page of monsterPages) {
   converted.usedLocationOverrideKeys.forEach(key =>
     usedLocationOverrideKeys.add(key)
   );
+  converted.usedUnitNameKeys.forEach(key => usedUnitNameKeys.add(key));
+  converted.usedLvKeys.forEach(key => usedLvKeys.add(key));
 }
 
 const appearingEnemyList = [...appearingEnemies.values()];
@@ -126,14 +137,23 @@ const unusedOverrideKeys = Object.keys(locationOverrides).filter(
 const unusedMapRenameKeys = Object.keys(mapRenames).filter(
   key => !usedMapRenameKeys.has(key)
 );
-const unusedExcludedNames = [...excludedUnitNames].filter(
+const unusedExcludedNames = [...excludedEnemyNames].filter(
   name => !excludedNames.has(name)
+);
+const unusedUnitNameKeys = [
+  ...Object.keys(unitNamesByEnemyName),
+  ...Object.keys(unitNamesByEnemyNameAndLv)
+].filter(key => !usedUnitNameKeys.has(key));
+const unusedLvKeys = Object.keys(lvsByEnemyName).filter(
+  name => !usedLvKeys.has(name)
 );
 const unusedTableItems = [
   ...unusedAliases,
   ...unusedOverrideKeys,
   ...unusedMapRenameKeys,
-  ...unusedExcludedNames
+  ...unusedExcludedNames,
+  ...unusedUnitNameKeys,
+  ...unusedLvKeys
 ];
 if (unusedTableItems.length > 0) {
   console.log("\n使われなかった表の項目:");

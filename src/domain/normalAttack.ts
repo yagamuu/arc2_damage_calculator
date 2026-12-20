@@ -339,17 +339,22 @@ export const updateNormalAttackLv = (
 ): NormalAttackStateUnitData =>
   recalculateLinkedParameters({ ...side, input: applyLv(side, lv) });
 
-// 出現敵はすべて図鑑Lvを持つユニットなので、ユニットを選ぶと登場Lvの手入力が外れ、
-// 続けて Lv を入れると登場Lvも同じ値になる。手でユニットと Lv を選んだときと同じ結果にするため、
-// 既存の 2 つの操作を組み合わせる
+// 手でユニットと Lv を選んだときと同じ結果にするため、既存の 2 つの操作を組み合わせる。
+// 出現敵は敵として現れた時点の Lv なので、味方のユニット（にせ者など）に対応づけたものでも
+// 登場Lvの手入力を外し、登場Lv を Lv と同じ値にする。Lv 不明なら Lv はユニットを選んだときの初期値のまま
 export const selectNormalAttackAppearingEnemy = (
   side: NormalAttackSide,
   appearingEnemy: AppearingEnemy
 ): NormalAttackSide => {
   const selected = selectNormalAttackUnit(side, appearingEnemy.unitName);
-  return appearingEnemy.lv === null
-    ? selected
-    : { ...selected, input: updateNormalAttackLv(selected, appearingEnemy.lv) };
+  const asEnemy = {
+    ...selected,
+    checkbox: { ...selected.checkbox, appearanceLv: false }
+  };
+  return {
+    ...asEnemy,
+    input: updateNormalAttackLv(asEnemy, appearingEnemy.lv ?? asEnemy.input.lv)
+  };
 };
 
 export const updateNormalAttackAppearanceLv = (

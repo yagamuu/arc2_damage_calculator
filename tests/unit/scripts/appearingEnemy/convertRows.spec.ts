@@ -2,10 +2,12 @@ import { describe, it, expect } from "vitest";
 import {
   stripMonsterNameNotes,
   splitLvAndWeapon,
+  extractMonsterType,
   resolveLocation,
   convertMonsterPage,
   type UnitCatalog,
-  type ConversionTables
+  type ConversionTables,
+  type ConvertedMonsterPage
 } from "../../../../scripts/appearingEnemy/convertRows.mts";
 import type { MonsterPage } from "../../../../scripts/appearingEnemy/pages.mts";
 
@@ -45,6 +47,8 @@ describe("splitLvAndWeapon", () => {
     [["***シューズ"], [{ lv: null, weapon: "シューズ" }]],
     [["** -"], [{ lv: null, weapon: null }]],
     [["18−"], [{ lv: 18, weapon: null }]],
+    [["52－"], [{ lv: 52, weapon: null }]],
+    [[], [{ lv: null, weapon: null }]],
     [
       ["**、46 アイアンナックル"],
       [
@@ -69,6 +73,18 @@ describe("splitLvAndWeapon", () => {
     [["(ヨミの使い)", "49サイズ"], [{ lv: 49, weapon: "サイズ" }]]
   ])("%j → %j", (lines, expected) => {
     expect(splitLvAndWeapon(lines)).toEqual(expected);
+  });
+});
+
+describe("extractMonsterType", () => {
+  it("補足の行 (〜・タイプ) からタイプを取り出す", () => {
+    expect(extractMonsterType(["(ネクロマンサー・タイプ)", "18 ワンド"])).toBe(
+      "ネクロマンサー"
+    );
+  });
+
+  it("タイプの補足が無ければ null", () => {
+    expect(extractMonsterType(["(ヨミの使い)", "49サイズ"])).toBeNull();
   });
 });
 
@@ -178,7 +194,10 @@ describe("convertMonsterPage", () => {
     aliases: {},
     locationOverrides: {},
     mapRenames: {},
-    excludedUnitNames: new Set()
+    excludedEnemyNames: new Set(),
+    unitNamesByEnemyName: {},
+    unitNamesByEnemyNameAndLv: {},
+    lvsByEnemyName: {}
   };
   const catalog: UnitCatalog = {
     enemyUnitNames: new Set(["シーフ", "モンク", "ミリル"]),
@@ -220,6 +239,7 @@ describe("convertMonsterPage", () => {
         country: "ミルマーナ",
         map: "グラウノルン",
         area: "５Ｆ左端の部屋",
+        enemyName: "シーフ",
         unitName: "シーフ",
         lv: 63,
         weapon: "ダガー"
@@ -228,6 +248,7 @@ describe("convertMonsterPage", () => {
         country: "ミルマーナ",
         map: "グラウノルン",
         area: "５Ｆ左端の部屋",
+        enemyName: "シーフ",
         unitName: "シーフ",
         lv: 65,
         weapon: "ダガー"
@@ -236,6 +257,7 @@ describe("convertMonsterPage", () => {
         country: "ミルマーナ",
         map: "グラウノルン",
         area: "５Ｆ通路",
+        enemyName: "ミリル",
         unitName: "ミリル",
         lv: null,
         weapon: "クロー"
@@ -327,10 +349,122 @@ describe("convertMonsterPage", () => {
         }
       ],
       catalog,
-      { ...emptyTables, excludedUnitNames: new Set(["シーフ"]) }
+      { ...emptyTables, excludedEnemyNames: new Set(["シーフ"]) }
     );
 
     expect(converted.appearingEnemies).toEqual([]);
     expect(converted.excludedNames).toEqual(["シーフ"]);
+  });
+
+  const lab = (rows: { monsterLines: string[] }[]) => [
+    {
+      heading: "ミルマーナ",
+      rows: rows.map(row => ({ ...row, locationLines: ["ラゼンの沼"] }))
+    }
+  ];
+  const toNameAndUnitAndLv = (converted: ConvertedMonsterPage) =>
+    converted.appearingEnemies.map(enemy => [
+      enemy.enemyName,
+      enemy.unitName,
+      enemy.lv
+    ]);
+
+  it("対応表で、ユニット一覧に無い名前の敵と味方と同じ名前の敵をユニットに対応づける", () => {
+    const converted = convertMonsterPage(
+      millmana,
+      lab([
+        { monsterLines: ["用心棒ジェフリー", "24 ワンド"] },
+        { monsterLines: ["B トッシュ", "46 ソード"] },
+        { monsterLines: ["にせアーク", "** ソード"] }
+      ]),
+      catalog,
+      {
+        ...emptyTables,
+        unitNamesByEnemyName: {
+          用心棒ジェフリー: "シーフ",
+          トッシュ: "トッシュ",
+          にせアーク: "アーク"
+        }
+      }
+    );
+
+    expect(toNameAndUnitAndLv(converted)).toEqual([
+      ["用心棒ジェフリー", "シーフ", 24],
+      ["トッシュ", "トッシュ", 46]
+    ]);
+    // 対応づけた先がユニット一覧にも味方にも無ければ、候補に出さず一覧にする
+    expect(converted.unknownNames).toEqual(["アーク"]);
+    expect(converted.allyNames).toEqual([]);
+    expect(converted.usedUnitNameKeys).toEqual([
+      "用心棒ジェフリー",
+      "トッシュ",
+      "にせアーク"
+    ]);
+  });
+
+  it("Lv 別の表で、同じ名前の敵を Lv ごとに別のユニットに対応づける", () => {
+    const converted = convertMonsterPage(
+      millmana,
+      lab([
+        { monsterLines: ["B 闇黒の支配者", "***-"] },
+        { monsterLines: ["B 闇黒の支配者", "124ミレニアム"] },
+        { monsterLines: ["B 闇黒の支配者", "128キル・ザ・***"] }
+      ]),
+      catalog,
+      {
+        ...emptyTables,
+        unitNamesByEnemyNameAndLv: {
+          "闇黒の支配者|null": "シーフ",
+          "闇黒の支配者|124": "シーフ",
+          "闇黒の支配者|128": "モンク"
+        }
+      }
+    );
+
+    expect(toNameAndUnitAndLv(converted)).toEqual([
+      ["闇黒の支配者", "シーフ", null],
+      ["闇黒の支配者", "シーフ", 124],
+      ["闇黒の支配者", "モンク", 128]
+    ]);
+  });
+
+  it("補足の行のタイプを、反映するユニットにする", () => {
+    const converted = convertMonsterPage(
+      millmana,
+      lab([
+        {
+          monsterLines: [
+            "G ピエール・ベロニカ",
+            "(モンク・タイプ)",
+            "18 ワンド"
+          ]
+        }
+      ]),
+      catalog,
+      emptyTables
+    );
+
+    expect(toNameAndUnitAndLv(converted)).toEqual([
+      ["ピエール・ベロニカ", "モンク", 18]
+    ]);
+  });
+
+  it("Lv が空欄の敵に、Lv の表の Lv を補う", () => {
+    const converted = convertMonsterPage(
+      millmana,
+      lab([{ monsterLines: ["B ちょこ"] }, { monsterLines: ["シーフ", "**"] }]),
+      { ...catalog, allyUnitNames: new Set(["ちょこ"]) },
+      {
+        ...emptyTables,
+        unitNamesByEnemyName: { ちょこ: "ちょこ" },
+        lvsByEnemyName: { ちょこ: 64 }
+      }
+    );
+
+    expect(toNameAndUnitAndLv(converted)).toEqual([
+      ["ちょこ", "ちょこ", 64],
+      ["シーフ", "シーフ", null]
+    ]);
+    expect(converted.usedLvKeys).toEqual(["ちょこ"]);
   });
 });

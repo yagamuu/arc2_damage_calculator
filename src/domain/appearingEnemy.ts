@@ -36,11 +36,16 @@ export const listAppearingEnemies = (
       enemy.country === country && enemy.map === map && enemy.area === area
   );
 
+// 名前と反映するユニットが違うときは、反映したら画面のユニット名が変わる理由が分かるようにユニットを添える
 export const formatAppearingEnemyLabel = (
   appearingEnemy: AppearingEnemy
 ): string => {
   const lv = appearingEnemy.lv === null ? "Lv不明" : `Lv${appearingEnemy.lv}`;
+  const unit =
+    appearingEnemy.enemyName === appearingEnemy.unitName
+      ? ""
+      : `［${appearingEnemy.unitName}］`;
   const weapon =
     appearingEnemy.weapon === null ? "" : `（${appearingEnemy.weapon}）`;
-  return `${lv} ${appearingEnemy.unitName}${weapon}`;
+  return `${lv} ${appearingEnemy.enemyName}${unit}${weapon}`;
 };
