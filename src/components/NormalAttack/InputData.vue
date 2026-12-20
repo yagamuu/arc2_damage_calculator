@@ -5,10 +5,7 @@
          ボタン行の下に余白を足す -->
     <!-- 狭い画面でボタンがはみ出して切れないよう折り返す -->
     <v-card-actions class="flex-wrap mb-3">
-      <v-btn color="info" variant="elevated" disabled
-        ><v-icon start>mdi-magnify</v-icon
-        >マップデータからユニットを選択(未実装)</v-btn
-      >
+      <appearing-enemy-dialog @select="selectAppearingEnemy" />
       <v-btn color="info" variant="elevated" @click="resetSides"
         ><v-icon start>mdi-autorenew</v-icon>入力項目のリセット</v-btn
       >
@@ -72,9 +69,11 @@
 import { ref, computed } from "vue";
 import InputDataForm from "./InputData/InputDataForm.vue";
 import SavedDataCard from "@/components/Common/SavedDataCard.vue";
+import AppearingEnemyDialog from "@/components/Common/AppearingEnemyDialog.vue";
 import { useNormalAttack } from "@/composables/useNormalAttack";
 
-const { state, calculation, resetSides, applySavedData } = useNormalAttack();
+const { state, calculation, resetSides, applySavedData, selectAppearingEnemy } =
+  useNormalAttack();
 
 // 保存データに含めない、このタブだけの入力
 const damageThreshold = ref(0);

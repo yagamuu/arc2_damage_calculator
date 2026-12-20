@@ -6,7 +6,8 @@ import {
   chooseOption,
   enterManually,
   unitProfileCard,
-  expandUnitProfiles
+  expandUnitProfiles,
+  applyAppearingEnemy
 } from "./helpers";
 
 const openAbilityAttack = async (page: Page) => {
@@ -73,5 +74,25 @@ test.describe("特殊能力", () => {
     await enterManually(attackSide, "基本魔力内部値", "90");
 
     await expect(attackProfile).toContainText("防御力21魔力18敏捷力");
+  });
+
+  test("マップデータから出現敵を攻撃側に反映すると、基本魔力内部値と特殊能力も変わる", async ({
+    page
+  }) => {
+    const { attackSide } = await openAbilityAttack(page);
+
+    await applyAppearingEnemy(
+      page,
+      { country: "空中城", map: "セクション Ｉ", area: "#1" },
+      "Lv112 ブラックスカル（ライトフレイル）",
+      "攻撃側"
+    );
+
+    // 期待値はクラス（ソードマン系）の値から手計算したもの: 20 + ⌊111 / 4⌋ + 111 = 158。
+    // 特殊能力はブラックスカルが持つもののうち、ダメージを計算できる最初のもの
+    await expect(field(attackSide, "ユニット")).toHaveValue("ブラックスカル");
+    await expect(field(attackSide, "Lv")).toHaveValue("112");
+    await expect(field(attackSide, "基本魔力内部値")).toHaveValue("158");
+    await expect(field(attackSide, "特殊能力")).toHaveValue("振り下ろし");
   });
 });

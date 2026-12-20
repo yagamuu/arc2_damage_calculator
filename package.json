@@ -11,7 +11,8 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:build": "npm run build:temp && E2E_SERVED_DIR=.ci-build playwright test",
-    "type-check": "vue-tsc --noEmit"
+    "type-check": "vue-tsc --noEmit",
+    "build:appearing-enemy-data": "node scripts/appearingEnemy/buildAppearingEnemyData.mts"
   },
   "dependencies": {
     "vue": "^3.5.46",

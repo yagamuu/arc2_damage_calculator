@@ -27,3 +27,6 @@ yarn-error.log*
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# 出現敵データの元 HTML。他サイトのページそのものなので再配布しない（#123）
+/scripts/appearingEnemy/source/

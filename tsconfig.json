@@ -11,13 +11,20 @@
     "isolatedModules": true,
     "noEmit": true,
     "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
     "types": ["vite/client", "vuetify", "node"],
     "paths": {
       "@/*": ["./src/*"]
     },
     "lib": ["ESNext", "DOM", "DOM.Iterable"]
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "tests/**/*.ts", "*.config.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "tests/**/*.ts",
+    "scripts/**/*.mts",
+    "*.config.ts"
+  ],
   "exclude": ["node_modules"],
   "vueCompilerOptions": {
     "target": 3.5

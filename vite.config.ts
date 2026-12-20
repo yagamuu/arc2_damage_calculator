@@ -61,6 +61,10 @@ export default defineConfig({
           ) {
             return "vue";
           }
+          // 出現敵データは約 165 kB あり、マスターデータのチャンクに入れると上限を超えるため分ける（#123）
+          if (moduleId.endsWith("/src/assets/appearingEnemyData.json")) {
+            return "appearing-enemy-data";
+          }
           if (moduleId.includes("/src/assets/") && moduleId.endsWith(".json")) {
             return "master-data";
           }

@@ -1,4 +1,9 @@
-import type { ClassData, StateCheckboxInterface, UnitData } from "@/types";
+import type {
+  AppearingEnemy,
+  ClassData,
+  StateCheckboxInterface,
+  UnitData
+} from "@/types";
 import type { NormalAttackStateUnitData } from "@/types/NormalAttack/State";
 import { isArmorWorn } from "./armor";
 import {
@@ -333,6 +338,19 @@ export const updateNormalAttackLv = (
   lv: number
 ): NormalAttackStateUnitData =>
   recalculateLinkedParameters({ ...side, input: applyLv(side, lv) });
+
+// 出現敵はすべて図鑑Lvを持つユニットなので、ユニットを選ぶと登場Lvの手入力が外れ、
+// 続けて Lv を入れると登場Lvも同じ値になる。手でユニットと Lv を選んだときと同じ結果にするため、
+// 既存の 2 つの操作を組み合わせる
+export const selectNormalAttackAppearingEnemy = (
+  side: NormalAttackSide,
+  appearingEnemy: AppearingEnemy
+): NormalAttackSide => {
+  const selected = selectNormalAttackUnit(side, appearingEnemy.unitName);
+  return appearingEnemy.lv === null
+    ? selected
+    : { ...selected, input: updateNormalAttackLv(selected, appearingEnemy.lv) };
+};
 
 export const updateNormalAttackAppearanceLv = (
   side: NormalAttackSide,
