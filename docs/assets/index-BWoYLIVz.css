@@ -1,0 +1,1 @@
+.v-container:not(.v-container--fluid){max-width:100%}@media(min-width:960px){.v-container:not(.v-container--fluid){max-width:900px}}@media(min-width:1264px){.v-container:not(.v-container--fluid){max-width:1185px}}@media(min-width:1904px){.v-container:not(.v-container--fluid){max-width:1785px}}.v-switch .v-selection-control .v-label{padding-inline-start:4px}
